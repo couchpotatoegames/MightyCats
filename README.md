@@ -20,6 +20,9 @@ python3 -m http.server 8000 --bind 0.0.0.0
 # dann: http://localhost:8000/
 ```
 
+Den QR-Code gibt es unter `qr.html` (bzw. `http://localhost:8000/katzen-generator/qr.html`),
+die Bilddateien liegen als `qr-code.svg` und `qr-code.png` daneben.
+
 ## Was passiert beim Generieren
 
 - **Alter** steuert die Proportionen: `0` = Kätzchen (großer Kopf, kleiner
@@ -45,6 +48,8 @@ zusammengesetzt – es gibt keine Bild-Assets.
 ```
 katzen-generator/
 ├── index.html            # das Spiel (HTML + CSS + JS in einer Datei)
+├── qr.html               # Seite, die den QR-Code groß anzeigt
+├── qr-code.svg/.png      # QR-Code auf die Spiel-URL
 ├── docs/                 # Screenshots für die Doku
 ├── tools/
 │   ├── capture.js        # führt den Spiel-Code in Node aus, schreibt SVGs nach out/
@@ -72,6 +77,26 @@ make serve      # lokaler Server auf Port 8000
 - Screenshots der Seite selbst wurden mit Chrome headless erzeugt:
   `chrome --headless=new --screenshot=... --window-size=1280,1010 index.html?demo=1`
   (`?demo=1` erzeugt beim Laden sofort eine Zufallskatze).
+
+## QR-Code
+
+`qr-code.svg` wird aus `http://localhost:8000/katzen-generator/` erzeugt
+(Fehlerkorrektur M, Version 3, 29 × 29 Module, 4 Module Ruhezone). Neu erzeugen:
+
+```bash
+pip install qrcode            # reine Python-Bibliothek, kein Pillow nötig
+python3 - <<'PY'
+import qrcode, qrcode.image.svg
+url = "http://localhost:8000/katzen-generator/"
+qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=12, border=4)
+qr.add_data(url); qr.make(fit=True)
+qr.make_image(image_factory=qrcode.image.svg.SvgPathImage).save("qr-code.svg")
+PY
+```
+
+Für ein anderes Ziel (z. B. die LAN-IP) einfach `url` austauschen und
+`qr-code.png` neu rastern (`python3 tools/svg2png.py` arbeitet allerdings auf
+`out/`; für den QR genügt ein beliebiger SVG-zu-PNG-Konverter).
 
 ## Hinweise
 

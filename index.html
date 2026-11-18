@@ -45,6 +45,9 @@
   .ico{width:1.05em;height:1.05em;flex:none;display:inline-block;vertical-align:-.13em;fill:currentColor}
   h1 .paw{width:.8em;height:.8em;color:#eaa4c0;vertical-align:0}
   .placeholder .ring .ico{width:76px;height:76px;color:#d7aac8}
+  .qr-link{display:inline-block;margin-top:10px;font-size:.86rem;font-weight:600;color:#a98bb2;
+           text-decoration:none;border-bottom:2px dashed #f0d5e4;padding-bottom:1px}
+  .qr-link:hover{color:#7d6390;border-bottom-color:#e2b9d3}
 
   .layout{display:grid;grid-template-columns:360px 1fr;gap:22px;align-items:start}
   @media (max-width:880px){.layout{grid-template-columns:1fr}}
@@ -182,6 +185,7 @@
   <header>
     <h1><span class="grad">Katzen-Generator</span> <svg class="ico paw" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><ellipse cx="7.2" cy="7.8" rx="2.5" ry="3"/><ellipse cx="12" cy="6.2" rx="2.6" ry="3.2"/><ellipse cx="16.8" cy="7.8" rx="2.5" ry="3"/><ellipse cx="4.4" cy="13" rx="2" ry="2.4" transform="rotate(-28 4.4 13)"/><ellipse cx="19.6" cy="13" rx="2" ry="2.4" transform="rotate(28 19.6 13)"/><path d="M12 11.2c3.3 0 5.9 2.4 5.9 5.1 0 2.2-1.6 3.4-3.6 3.4-.9 0-1.6-.3-2.3-.3-.7 0-1.4.3-2.3.3-2 0-3.6-1.2-3.6-3.4 0-2.7 2.6-5.1 5.9-5.1z"/></g></svg></h1>
     <p>Name, Alter, Geschlecht eingeben – und deine Katze wird gezeichnet.</p>
+    <a class="qr-link" href="qr.html">QR-Code zum Teilen</a>
   </header>
 
   <div class="layout">

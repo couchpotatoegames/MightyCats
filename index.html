@@ -269,8 +269,9 @@
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
   .eyes{animation:blink 4.6s infinite;transform-box:fill-box;transform-origin:center}
   @keyframes blink{0%,90%,100%{transform:scaleY(1)}94%,96%{transform:scaleY(.08)}}
-  .tail-wag{animation:wag 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:5% 85%}
-  @keyframes wag{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-12deg)}}
+  .tail-wag{transform-box:fill-box;transform-origin:5% 85%}
+  #scene svg.purring .tail-wag{animation:wag 0.9s ease-in-out infinite}
+  @keyframes wag{0%,100%{transform:rotate(10deg)}50%{transform:rotate(-14deg)}}
   .sparkle{animation:twinkle 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
   @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:1;transform:scale(1.08)}}
 

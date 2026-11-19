@@ -1,8 +1,8 @@
-# Katzen-Generator
+# Mighty Cats
 
-Ein kleines Browser-Spiel: Name, Alter und Geschlecht eingeben – der Generator
-zeichnet daraus eine Katze als SVG. Jedes Mal mit anderem Fell, Muster,
-Augenfarbe und Accessoire.
+Ein kleines Browser-Spiel (Katzen-Trumpf-Stil): Name, Alter, Geschlecht und Wesen
+eingeben – der Generator zeichnet daraus eine Katze als SVG. Jedes Mal mit
+anderem Fell, Muster, Augenfarbe, Accessoire, Steckbrief und Spezialfähigkeit.
 
 ![Vorschau](docs/vorschau.png)
 
@@ -25,23 +25,27 @@ die Bilddateien liegen als `qr-code.svg` und `qr-code.png` daneben.
 
 ## Was passiert beim Generieren
 
-- **Alter** steuert die Proportionen: `0` = Kätzchen (großer Kopf, kleiner
-  Körper, größere Augen), `1–7` = erwachsen, ab `8` = Senior mit halb
-  geschlossenen Lidern.
-- **Zufall**: 8 Fellfarben, 5 Muster (getigert, gefleckt, Smoking, einfarbig,
-  Söckchen), 6 Augenfarben, 7 Accessoires (Schleife, Blume, Schal, Brille, keins).
-  Die Halsbandfarbe wird so gewählt, dass sie sich vom Fell abhebt.
-- **Name/Alter/Geschlecht** landen in der Beschriftung, inklusive umgerechneter
-  Katzenjahre nach der üblichen Formel (1. Jahr ≈ 15, 2. Jahr ≈ +9, danach +4).
-- **Animationen** sind reines CSS: sanftes Wippen, Blinzeln, Schwanzwedeln,
-  funkelnde Sterne.
-- **Bild speichern** serialisiert das SVG, rastert es über ein `<canvas>` und
-  lädt es als PNG herunter.
-- **Schnurren** erzeugt einen kurzen Purr-Sound per Web Audio (gefiltertes
-  Rauschen, mit 24 Hz amplitudenmoduliert).
+- **Alter & Wesen** prägen Aussehen, Proportionen, Werte (Gewicht, Geschwindigkeit,
+  Ausdauer, Stärke) und Verhalten: z. B. Kätzchen (großer Kopf, große Augen),
+  Senioren (gemütlicher), wesenstypische Mimik und Eigenheiten.
+- **Zufall & Vielfalt**: Fellfarben, Muster, Augenfarben, Accessoires, Sauberkeit
+  und mehr werden variiert; Gold-Katzen (super) erhalten verstärkte Werte.
+- **Spezialfähigkeiten**: Jede Katze kann jede Spezialfähigkeit bekommen (u. a.
+  Ausweichen, Standhaft, Unfairer Angriff, Verfressen), mit wesenabhängigen
+  Begünstigungen.
+- **Spielmodus**: Oben neben dem Logo umschaltbar – zeigt Katze, Werte und
+  Spezialfähigkeit als Spielkarte (oberer Teil Katze, unterer Teil Werte/Fähigkeit);
+  neue Katzen lassen sich weiter generieren. Grauer Rahmen = normal, goldener Rahmen
+  = super (immer sichtbar).
+- **Interaktion & Sound**: Streicheln (klicken/ziehen) lässt die Katze reagieren und
+  schnurren (Augen schließen, Köpfchen neigen, Web-Audio-Schnurren). „Miauen“
+  spielt ein echtes Katzenlaut-Sample ab (`sounds/meow.*`, leicht angepasst).
+- **Animationen** sind reines CSS (u. a. Wippen, Blinzeln, Schwanzwedeln, Funkeln).
+  Der Tipp im Formular ist einblendbar. Die Katzenweisheit erscheint unten.
 
 Die Katze ist komplett vektorbasiert und wird zur Laufzeit aus Formeln
-zusammengesetzt – es gibt keine Bild-Assets.
+zusammengesetzt – es gibt keine Bild-Assets. Für das Miauen wird ein kleines
+Audio-Sample verwendet.
 
 ## Projektstruktur
 
@@ -50,6 +54,8 @@ katzen-generator/
 ├── index.html            # das Spiel (HTML + CSS + JS in einer Datei)
 ├── qr.html               # Seite, die den QR-Code groß anzeigt
 ├── qr-code.svg/.png      # QR-Code auf die Spiel-URL
+├── sounds/
+│   └── meow.ogg/.mp3     # Miau-Sample für den Miauen-Button
 ├── docs/                 # Screenshots für die Doku
 ├── tools/
 │   ├── capture.js        # führt den Spiel-Code in Node aus, schreibt SVGs nach out/
@@ -105,5 +111,8 @@ Für ein anderes Ziel (z. B. die LAN-IP) einfach `url` austauschen und
   leere Kästchen erscheinen.
 - `prefers-reduced-motion` ist nicht gesondert behandelt; die Animationen sind
   aber rein dekorativ und blockieren keine Bedienung.
-- Die Datei ist bewusst ein Single-File-Projekt: einfach weitergeben oder
-  irgendwo statisch hosten.
+- HTML, CSS und JavaScript liegen größtenteils in einer Datei (`index.html`); für
+  das Miauen wird zusätzlich ein kleines Audio-Sample aus `sounds/` geladen.
+- Miau-Sample: „[Meow.ogg](https://commons.wikimedia.org/wiki/File:Meow.ogg)“
+  von Dcrosby (Dan Crosby), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/),
+  via Wikimedia Commons.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Katzen-Generator 🐾</title>
+<title>Mighty Cats 🐾</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -29,38 +29,53 @@
     min-height:100vh;
     -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:1060px;margin:0 auto;padding:28px 18px 56px}
-  header{text-align:center;margin-bottom:22px}
+  .wrap{max-width:1060px;margin:0 auto;padding:18px 16px 28px}
+  header{text-align:center;margin-bottom:14px}
   h1{
-    font-size:clamp(1.9rem,4.5vw,2.9rem);
+    font-size:clamp(1.8rem,4.2vw,2.6rem);
     font-weight:800;
-    margin:0 0 6px;
+    margin:0 0 4px;
     letter-spacing:.5px;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
   }
   h1 .grad{
     background:linear-gradient(95deg,#ff7fa8,#ff9e6b 45%,#8f7bff);
     -webkit-background-clip:text;background-clip:text;color:transparent;
   }
-  header p{margin:0;color:var(--muted);font-size:1.02rem}
+  header p{margin:0;color:var(--muted);font-size:.98rem}
   .ico{width:1.05em;height:1.05em;flex:none;display:inline-block;vertical-align:-.13em;fill:currentColor}
   h1 .paw{width:.8em;height:.8em;color:#eaa4c0;vertical-align:0}
+  .game-mode-btn{
+    font:inherit;font-size:.78rem;font-weight:700;letter-spacing:.2px;
+    display:inline-flex;align-items:center;gap:6px;
+    padding:6px 10px;border-radius:999px;cursor:pointer;
+    border:2px solid #d7dbe3;background:#fff;color:#6d5d78;
+    box-shadow:0 4px 10px -8px rgba(90,70,120,.5);
+    transition:all .18s;vertical-align:middle;
+  }
+  .game-mode-btn:hover{border-color:#bfc6d4;transform:translateY(-1px)}
+  .game-mode-btn[aria-pressed="true"]{
+    background:linear-gradient(120deg,#5b6575,#7a879b);color:#fff;border-color:#5b6575;
+    box-shadow:0 6px 14px -8px rgba(60,70,90,.7);
+  }
+  .game-mode-btn .ico{width:1.1em;height:1.1em}
   .placeholder .ring .ico{width:76px;height:76px;color:#d7aac8}
-  .qr-link{display:inline-block;margin-top:10px;font-size:.86rem;font-weight:600;color:#a98bb2;
+  .qr-link{display:inline-block;margin-top:6px;font-size:.84rem;font-weight:600;color:#a98bb2;
            text-decoration:none;border-bottom:2px dashed #f0d5e4;padding-bottom:1px}
   .qr-link:hover{color:#7d6390;border-bottom-color:#e2b9d3}
 
-  .layout{display:grid;grid-template-columns:360px 1fr;gap:22px;align-items:start}
+  .layout{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
   @media (max-width:880px){.layout{grid-template-columns:1fr}}
 
   .card{
     background:var(--card);
     border:1px solid rgba(255,255,255,.9);
-    border-radius:26px;
+    border-radius:24px;
     box-shadow:0 18px 40px -18px rgba(122,86,140,.35), 0 2px 0 rgba(255,255,255,.8) inset;
     backdrop-filter:blur(10px);
-    padding:22px;
+    padding:16px 18px;
   }
-  .card h2{margin:0 0 16px;font-size:1.12rem;font-weight:700;letter-spacing:.3px}
+  .card h2{margin:0 0 12px;font-size:1.08rem;font-weight:700;letter-spacing:.3px}
 
   label{display:block;font-size:.86rem;font-weight:700;color:var(--muted);margin:0 0 5px 4px;letter-spacing:.3px}
   .field{margin-bottom:14px}
@@ -110,24 +125,48 @@
 
   .stage{
     position:relative;
-    min-height:560px;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    min-height:0;
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
     overflow:hidden;
-    padding:18px 20px 24px;
+    padding:12px 14px 14px;
+    gap:8px;
   }
   .stage::before{
     content:"";
     position:absolute;
-    left:50%; top:40%;
-    width:min(420px,74%);
+    left:50%; top:34%;
+    width:min(360px,70%);
     aspect-ratio:1;
     transform:translate(-50%,-50%);
     border-radius:50%;
-    background:radial-gradient(circle at 50% 45%, rgba(255,203,227,.75), rgba(255,222,238,.35) 58%, rgba(255,255,255,0) 72%);
+    background:radial-gradient(circle at 50% 45%, rgba(255,203,227,.6), rgba(255,222,238,.25) 58%, rgba(255,255,255,0) 72%);
     pointer-events:none;
   }
-  #scene{position:relative;z-index:1;width:100%;max-width:430px;aspect-ratio:320/340;display:grid;place-items:center}
-  #scene svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 22px 26px rgba(150,110,160,.22))}
+  .cat-card{
+    position:relative;z-index:1;
+    width:100%;max-width:420px;
+    border:3px solid #b7beca;
+    border-radius:18px;
+    background:rgba(255,255,255,.35);
+    padding:8px 10px 10px;
+    box-shadow:0 6px 16px -12px rgba(80,90,110,.35);
+    transition:border-color .25s, box-shadow .25s, background .25s;
+  }
+  .stage.gold .cat-card{
+    border-color:#efc75e;
+    box-shadow:0 0 0 3px rgba(255,214,120,.28), 0 0 22px rgba(255,200,80,.22), 0 8px 20px -12px rgba(140,100,30,.35);
+  }
+  .card-info{width:100%}
+  #scene{position:relative;z-index:1;width:100%;max-width:320px;margin:0 auto;aspect-ratio:320/340;display:grid;place-items:center}
+  #scene svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 14px 18px rgba(150,110,160,.18));cursor:pointer;touch-action:none}
+  #scene svg.petting{animation:pet .45s ease-in-out}
+  @keyframes pet{
+    0%{transform:translateY(0) rotate(0deg) scale(1)}
+    20%{transform:translateY(-2px) rotate(-2deg) scale(1.01)}
+    50%{transform:translateY(1px) rotate(2.5deg) scale(1.015)}
+    80%{transform:translateY(-1px) rotate(-1deg) scale(1.01)}
+    100%{transform:translateY(0) rotate(0deg) scale(1)}
+  }
 
   .placeholder{
     position:relative;z-index:1;text-align:center;color:#8d7c99;font-weight:500;
@@ -145,39 +184,68 @@
   .caption{
     position:relative;z-index:1;
     text-align:center;
-    margin-top:6px;
-    font-size:1.18rem;
-    line-height:1.45;
-    min-height:64px;
+    margin-top:2px;
+    font-size:1.02rem;
+    line-height:1.3;
+    min-height:0;
   }
-  .caption .sub{font-size:.94rem;color:var(--muted)}
-  .caption .fact{display:block;margin-top:6px;font-size:.9rem;color:#9a8aa6;max-width:420px}
+  .caption .sub{font-size:.86rem;color:var(--muted)}
+  .cat-fact{
+    position:relative;z-index:1;
+    text-align:center;
+    margin-top:2px;
+    font-size:.84rem;color:#9a8aa6;max-width:420px;
+  }
+  .cat-fact:empty{display:none}
 
-  .steckbrief{position:relative;z-index:1;width:100%;max-width:420px;margin:10px auto 0;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9)}
+  .steckbrief{position:relative;z-index:1;width:100%;max-width:420px;margin:6px auto 0;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9)}
   .steckbrief[hidden]{display:none}
-  .steckbrief h3{margin:0 0 8px;font-size:.92rem;letter-spacing:.2px;color:#6d5d78;display:flex;align-items:center;justify-content:space-between;gap:8px}
-  .gold-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:linear-gradient(120deg,#ffe08a,#ffcf5c);color:#6b4a00;border:1px solid #e6b84c;font-size:.76rem;font-weight:800;box-shadow:0 2px 8px rgba(230,170,40,.25)}
-  .stats{display:grid;grid-template-columns:1fr;gap:8px}
-  .stat{font-size:.84rem}
+  .steckbrief h3{margin:0 0 6px;font-size:.86rem;letter-spacing:.2px;color:#6d5d78;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .gold-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:linear-gradient(120deg,#ffe08a,#ffcf5c);color:#6b4a00;border:1px solid #e6b84c;font-size:.72rem;font-weight:800;box-shadow:0 2px 8px rgba(230,170,40,.25)}
+  .stats{display:grid;grid-template-columns:1fr;gap:5px}
+  .stat{font-size:.8rem}
   .stat .label{display:flex;justify-content:space-between;gap:8px;color:#6f607a;font-weight:700}
   .stat .label span:last-child{color:var(--ink);font-weight:800}
   .stat.gold .label span:last-child{color:#8a5a00}
-  .bar{position:relative;height:8px;border-radius:999px;background:#efe6f4;overflow:visible;margin-top:4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+  .bar{position:relative;height:7px;border-radius:999px;background:#efe6f4;overflow:visible;margin-top:3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
   .bar::after{content:"";position:absolute;left:100%;top:-2px;bottom:-2px;width:1px;background:rgba(120,90,140,.0)}
-  .bar > i{display:block;height:100%;max-width:150%;border-radius:999px;background:linear-gradient(90deg,#ff9fba,#ffbf7a);box-shadow:0 0 0 1px rgba(255,255,255,.25) inset}
+  .bar > i{display:block;height:100%;max-width:100%;border-radius:999px;background:linear-gradient(90deg,#ff9fba,#ffbf7a);box-shadow:0 0 0 1px rgba(255,255,255,.25) inset}
   .bar.gold > i{background:linear-gradient(90deg,#ffd76a,#ffb347,#ff9f43)}
   .bar .mark{position:absolute;top:-2px;bottom:-2px;width:2px;background:rgba(120,90,140,.35);border-radius:2px}
   .bar.gold .mark{background:rgba(140,95,0,.45)}
-  .ability{margin-top:10px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:8px 10px;border-radius:14px;background:linear-gradient(120deg,#fff3c9,#ffe2ef);border:1px solid #ffdca8;color:#7a5a2b;font-size:.82rem;font-weight:700}
-  .ability .eff{font-weight:700;color:#6a4a63;font-size:.8rem}
+  .ability{margin-top:7px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:6px 8px;border-radius:12px;background:linear-gradient(120deg,#fff3c9,#ffe2ef);border:1px solid #ffdca8;color:#7a5a2b;font-size:.8rem;font-weight:700}
+  .ability .eff{font-weight:700;color:#6a4a63;font-size:.78rem}
   .ability[hidden]{display:none}
 
-  .stage.gold{border:3px solid #efc75e;box-shadow:0 0 0 4px rgba(255,214,120,.28), 0 0 28px rgba(255,200,80,.22), 0 18px 40px -18px rgba(122,86,140,.35), 0 2px 0 rgba(255,255,255,.8) inset}
+  .stage.gold{border:3px solid #efc75e;box-shadow:0 0 0 4px rgba(255,214,120,.22), 0 0 22px rgba(255,200,80,.18), 0 18px 40px -18px rgba(122,86,140,.35), 0 2px 0 rgba(255,255,255,.8) inset}
 
-  .toolbar{position:relative;z-index:1;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+  .toolbar{position:relative;z-index:1;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px}
   .toolbar[hidden]{display:none}
 
-  .hint{margin-top:14px;font-size:.8rem;color:#b0a2ba;text-align:center}
+  .hint-wrap{margin-top:10px;text-align:center}
+  .hint-toggle{font:inherit;font-size:.78rem;font-weight:700;color:#8a7c93;background:transparent;border:1px dashed #e4cfdd;border-radius:999px;padding:4px 10px;cursor:pointer}
+  .hint-toggle:hover{color:#6d5d78;border-color:#d8b9cd}
+  .hint{margin-top:8px;font-size:.8rem;color:#b0a2ba;text-align:center;overflow:hidden;max-height:120px;opacity:1;transition:max-height .25s ease, opacity .25s ease, margin-top .25s ease}
+  .hint[hidden]{display:block;max-height:0;opacity:0;margin-top:0}
+
+  /* Spielmodus: Spielkarten-Ansicht */
+  .stage.game-mode .cat-card{max-width:330px;padding:0;overflow:hidden;border-width:4px;border-radius:16px;background:#f6f8fb;display:flex;flex-direction:column}
+  .stage.game-mode #scene{max-width:100%;aspect-ratio:4/3.5;padding:8px 10px 2px;background:radial-gradient(circle at 50% 45%, rgba(255,230,240,.75), rgba(236,244,255,.45) 70%, rgba(255,255,255,0))}
+  .stage.game-mode .card-info{padding:8px 10px 10px;background:linear-gradient(#fdfefe,#eef2f7);border-top:3px solid #b7beca}
+  .stage.game-mode .caption{font-size:.98rem;margin:0 0 4px;line-height:1.2}
+  .stage.game-mode .caption .sub{display:none}
+  .stage.game-mode .steckbrief{margin:0;padding:4px 6px;border:0;border-radius:10px;background:transparent}
+  .stage.game-mode .steckbrief h3{display:none}
+  .stage.game-mode .stats{gap:4px}
+  .stage.game-mode .ability{margin-top:6px}
+  .stage.game-mode .toolbar,.stage.game-mode .cat-fact{display:none !important}
+  .stage.gold.game-mode .card-info{border-top-color:#efc75e;background:linear-gradient(#fffdf5,#fff3d4)}
+
+  /* Schnurren: Augen zu, Köpfchen geneigt */
+  #scene svg .head{transition:transform .45s ease;transform-box:fill-box}
+  #scene svg.purring .head{transform:rotate(-8deg)}
+  #scene svg .eyes{transform-box:fill-box;transform-origin:center}
+  #scene svg.purring .eyes{animation:none !important;transform:scaleY(0.08)}
 
   /* SVG animationen */
   .cat{animation:bob 3.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
@@ -204,7 +272,7 @@
 <body>
 <div class="wrap">
   <header>
-    <h1><span class="grad">Katzen-Generator</span> <svg class="ico paw" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><ellipse cx="7.2" cy="7.8" rx="2.5" ry="3"/><ellipse cx="12" cy="6.2" rx="2.6" ry="3.2"/><ellipse cx="16.8" cy="7.8" rx="2.5" ry="3"/><ellipse cx="4.4" cy="13" rx="2" ry="2.4" transform="rotate(-28 4.4 13)"/><ellipse cx="19.6" cy="13" rx="2" ry="2.4" transform="rotate(28 19.6 13)"/><path d="M12 11.2c3.3 0 5.9 2.4 5.9 5.1 0 2.2-1.6 3.4-3.6 3.4-.9 0-1.6-.3-2.3-.3-.7 0-1.4.3-2.3.3-2 0-3.6-1.2-3.6-3.4 0-2.7 2.6-5.1 5.9-5.1z"/></g></svg></h1>
+    <h1><span class="grad">Mighty Cats</span> <svg class="ico paw" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><ellipse cx="7.2" cy="7.8" rx="2.5" ry="3"/><ellipse cx="12" cy="6.2" rx="2.6" ry="3.2"/><ellipse cx="16.8" cy="7.8" rx="2.5" ry="3"/><ellipse cx="4.4" cy="13" rx="2" ry="2.4" transform="rotate(-28 4.4 13)"/><ellipse cx="19.6" cy="13" rx="2" ry="2.4" transform="rotate(28 19.6 13)"/><path d="M12 11.2c3.3 0 5.9 2.4 5.9 5.1 0 2.2-1.6 3.4-3.6 3.4-.9 0-1.6-.3-2.3-.3-.7 0-1.4.3-2.3.3-2 0-3.6-1.2-3.6-3.4 0-2.7 2.6-5.1 5.9-5.1z"/></g></svg> <button type="button" id="gameModeBtn" class="game-mode-btn" aria-pressed="false" title="Spielmodus ein/aus"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="5" y="3.5" width="11" height="15" rx="2.2"/><rect x="8" y="5.5" width="11" height="15" rx="2.2" fill="currentColor" fill-opacity=".08"/></g></svg><span>Spielmodus</span></button></h1>
     <p>Name, Alter, Geschlecht, Wesen eingeben – und deine Katze wird gezeichnet. Name und Alter prägen ihr Aussehen.</p>
     <a class="qr-link" href="qr.html">QR-Code zum Teilen</a>
   </header>
@@ -253,34 +321,36 @@
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2Q13.1 9.4 20.8 12 13.1 14.6 12 21.8 10.9 14.6 3.2 12 10.9 9.4 12 2.2Z"/></svg>
         </button>
       </div>
-      <p class="hint">Tipp: Alter 0 ergibt ein winziges Kätzchen, ab 8 Jahren wird sie gemütlich.</p>
+      <div class="hint-wrap">
+        <button type="button" class="hint-toggle" id="hintToggle" aria-expanded="false" aria-controls="hintText">Tipp anzeigen</button>
+        <p class="hint" id="hintText" hidden>Tipp: Alter 0 ergibt ein winziges Kätzchen, ab 8 Jahren wird sie gemütlich. Streichele die Katze zum Schnurren.</p>
+      </div>
     </section>
 
     <section class="card stage" id="stageCard">
-      <div id="scene">
-        <div class="placeholder" id="placeholder">
-          <div class="ring">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><ellipse cx="7.2" cy="7.8" rx="2.5" ry="3"/><ellipse cx="12" cy="6.2" rx="2.6" ry="3.2"/><ellipse cx="16.8" cy="7.8" rx="2.5" ry="3"/><ellipse cx="4.4" cy="13" rx="2" ry="2.4" transform="rotate(-28 4.4 13)"/><ellipse cx="19.6" cy="13" rx="2" ry="2.4" transform="rotate(28 19.6 13)"/><path d="M12 11.2c3.3 0 5.9 2.4 5.9 5.1 0 2.2-1.6 3.4-3.6 3.4-.9 0-1.6-.3-2.3-.3-.7 0-1.4.3-2.3.3-2 0-3.6-1.2-3.6-3.4 0-2.7 2.6-5.1 5.9-5.1z"/></g></svg>
+      <div class="cat-card" id="catCard">
+        <div id="scene">
+          <div class="placeholder" id="placeholder">
+            <div class="ring">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><ellipse cx="7.2" cy="7.8" rx="2.5" ry="3"/><ellipse cx="12" cy="6.2" rx="2.6" ry="3.2"/><ellipse cx="16.8" cy="7.8" rx="2.5" ry="3"/><ellipse cx="4.4" cy="13" rx="2" ry="2.4" transform="rotate(-28 4.4 13)"/><ellipse cx="19.6" cy="13" rx="2" ry="2.4" transform="rotate(28 19.6 13)"/><path d="M12 11.2c3.3 0 5.9 2.4 5.9 5.1 0 2.2-1.6 3.4-3.6 3.4-.9 0-1.6-.3-2.3-.3-.7 0-1.4.3-2.3.3-2 0-3.6-1.2-3.6-3.4 0-2.7 2.6-5.1 5.9-5.1z"/></g></svg>
+            </div>
+            <div>Hier erscheint deine Katze.</div>
           </div>
-          <div>Hier erscheint deine Katze.</div>
+        </div>
+        <div class="card-info">
+          <div class="caption" id="caption" aria-live="polite"></div>
+          <div class="steckbrief" id="steckbrief" hidden aria-live="polite"></div>
         </div>
       </div>
-      <div class="caption" id="caption" aria-live="polite"></div>
-      <div class="steckbrief" id="steckbrief" hidden aria-live="polite"></div>
       <div class="toolbar" id="toolbar" hidden>
         <button class="btn ghost" type="button" id="again">Neu würfeln
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 14.6a9 9 0 1 1-2-9.4"/><path d="M22 4v6h-6"/></g></svg>
-        </button>
-        <button class="btn ghost" type="button" id="save">Bild speichern
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></g></svg>
-        </button>
-        <button class="btn ghost" type="button" id="purr">Schnurren
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9.2h3.2L12 5.6v12.8L7.2 14.8H4z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.4 8.8a5.2 5.2 0 0 1 0 6.4M18.2 6.2a8.8 8.8 0 0 1 0 11.6"/></svg>
         </button>
         <button class="btn ghost" type="button" id="meow">Miauen
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 10.5c0-3 2.4-5.4 5.4-5.4h.2c1.7 0 3.3.8 4.3 2.2l.9 1.3c.4.6 1 1 1.7 1.1l2.5.4c.6.1 1 .6 1 1.2 0 .5-.3 1-.8 1.2l-1.6.6c-.8.3-1.4 1-1.6 1.8l-.2.9c-.4 1.7-1.9 2.9-3.6 2.9-2 0-3.6-1.6-3.6-3.6v-1.1c-.6.4-1.4.7-2.2.7C5.6 14.7 4 12.8 4 10.5z"/></svg>
         </button>
       </div>
+      <div class="cat-fact" id="catFact" aria-live="polite"></div>
     </section>
   </div>
 </div>
@@ -720,14 +790,31 @@
         </g>
       `;
     } else if (accessories === "baseballcap") {
-      const capY = headCY - 0.78 * headR;
-      const capW = headR * 1.15;
+      const capBaseY = headCY - 0.60 * headR;
+      const capW = headR * 1.08;
+      const capTopY = headCY - 1.18 * headR;
+      const brimY = headCY - 0.30 * headR;
       accLayer = `
         <g>
-          <ellipse cx="${cx}" cy="${capY}" rx="${capW * 0.48}" ry="${headR * 0.28}" fill="${accent}" stroke="${accentDark}" stroke-width="2"/>
-          <rect x="${cx - capW * 0.46}" y="${capY - 2}" width="${capW * 0.92}" height="${headR * 0.18}" rx="${headR * 0.09}" fill="${accentDark}"/>
-          <path d="M ${cx - capW * 0.10} ${capY + headR * 0.05} Q ${cx + capW * 0.18} ${capY + headR * 0.22} ${cx + capW * 0.55} ${capY + headR * 0.18} Q ${cx + capW * 0.25} ${capY + headR * 0.30} ${cx - capW * 0.05} ${capY + headR * 0.18} Z" fill="${accent}" stroke="${accentDark}" stroke-width="2"/>
-          <path d="M ${cx - 2} ${capY - headR * 0.22} q 8 10 16 4" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M ${cx - capW*0.52} ${capBaseY}
+                   Q ${cx - capW*0.48} ${capTopY + headR*0.10} ${cx} ${capTopY}
+                   Q ${cx + capW*0.48} ${capTopY + headR*0.10} ${cx + capW*0.52} ${capBaseY}
+                   Q ${cx} ${capBaseY + headR*0.08} ${cx - capW*0.52} ${capBaseY} Z"
+                fill="${accent}" stroke="${accentDark}" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M ${cx} ${capTopY + headR*0.02} Q ${cx + headR*0.02} ${capBaseY - headR*0.20} ${cx} ${capBaseY - headR*0.02}"
+                fill="none" stroke="${accentDark}" stroke-width="1.8" opacity=".45" stroke-linecap="round"/>
+          <circle cx="${cx}" cy="${capTopY + headR*0.03}" r="${headR*0.045}" fill="${accentDark}" stroke="rgba(0,0,0,.12)" stroke-width="1"/>
+          <path d="M ${cx - capW*0.54} ${capBaseY}
+                   Q ${cx} ${capBaseY + headR*0.09} ${cx + capW*0.54} ${capBaseY}
+                   L ${cx + capW*0.52} ${capBaseY + headR*0.07}
+                   Q ${cx} ${capBaseY + headR*0.15} ${cx - capW*0.52} ${capBaseY + headR*0.07} Z"
+                fill="${accentDark}" opacity=".92"/>
+          <path d="M ${cx - capW*0.50} ${capBaseY + headR*0.02}
+                   Q ${cx} ${brimY} ${cx + capW*0.50} ${capBaseY + headR*0.02}
+                   Q ${cx} ${capBaseY - headR*0.02} ${cx - capW*0.50} ${capBaseY + headR*0.02} Z"
+                fill="${accent}" stroke="${accentDark}" stroke-width="2.1" stroke-linejoin="round"/>
+          <path d="M ${cx - capW*0.32} ${capBaseY + headR*0.04} Q ${cx} ${brimY - headR*0.05} ${cx + capW*0.32} ${capBaseY + headR*0.04}"
+                fill="none" stroke="rgba(255,255,255,.2)" stroke-width="2" stroke-linecap="round"/>
         </g>
       `;
     } else if (accessories === "augenklappe") {
@@ -941,6 +1028,10 @@
 
     const collarVisible = accessories !== "scarf" && accessories !== "bandana";
     const eyeClip = (ex) => `<ellipse cx="${ex}" cy="${eyeY}" rx="${eyeRX}" ry="${eyeRY}"/>`;
+    const isHeadAcc = ["bow", "flower", "glasses", "baseballcap", "augenklappe"].includes(accessories);
+    const headAcc = isHeadAcc ? accLayer : "";
+    const bodyAcc = isHeadAcc ? "" : accLayer;
+    const headPivotY = headCY + 0.82 * headR;
 
     return `
 <svg viewBox="0 0 320 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Süße Katze">
@@ -972,32 +1063,38 @@
     ${paw(cx - pawX, false)}
     ${paw(cx + pawX, accessories === "holzbein")}
 
-    <polygon points="${earL.a[0]},${earL.a[1]} ${earL.b[0]},${earL.b[1]} ${earL.c[0]},${earL.c[1]}" fill="${fur}" stroke="${fur}" stroke-width="12" stroke-linejoin="round"/>
-    <polygon points="${earR.a[0]},${earR.a[1]} ${earR.b[0]},${earR.b[1]} ${earR.c[0]},${earR.c[1]}" fill="${fur}" stroke="${fur}" stroke-width="12" stroke-linejoin="round"/>
-    <polygon points="${innerEar(earL).a[0]},${innerEar(earL).a[1]} ${innerEar(earL).b[0]},${innerEar(earL).b[1]} ${innerEar(earL).c[0]},${innerEar(earL).c[1]}" fill="#f7a8b8" opacity=".85"/>
-    <polygon points="${innerEar(earR).a[0]},${innerEar(earR).a[1]} ${innerEar(earR).b[0]},${innerEar(earR).b[1]} ${innerEar(earR).c[0]},${innerEar(earR).c[1]}" fill="#f7a8b8" opacity=".85"/>
+    <g class="head" style="transform-box:fill-box;transform-origin:${cx}px ${headPivotY}px">
+      <polygon points="${earL.a[0]},${earL.a[1]} ${earL.b[0]},${earL.b[1]} ${earL.c[0]},${earL.c[1]}" fill="${fur}" stroke="${fur}" stroke-width="12" stroke-linejoin="round"/>
+      <polygon points="${earR.a[0]},${earR.a[1]} ${earR.b[0]},${earR.b[1]} ${earR.c[0]},${earR.c[1]}" fill="${fur}" stroke="${fur}" stroke-width="12" stroke-linejoin="round"/>
+      <polygon points="${innerEar(earL).a[0]},${innerEar(earL).a[1]} ${innerEar(earL).b[0]},${innerEar(earL).b[1]} ${innerEar(earL).c[0]},${innerEar(earL).c[1]}" fill="#f7a8b8" opacity=".85"/>
+      <polygon points="${innerEar(earR).a[0]},${innerEar(earR).a[1]} ${innerEar(earR).b[0]},${innerEar(earR).b[1]} ${innerEar(earR).c[0]},${innerEar(earR).c[1]}" fill="#f7a8b8" opacity=".85"/>
 
-    <circle cx="${cx}" cy="${headCY}" r="${headR}" fill="${fur}"/>
-    <circle cx="${cx}" cy="${headCY}" r="${headR}" fill="url(#furGrad)"/>
+      <circle cx="${cx}" cy="${headCY}" r="${headR}" fill="${fur}"/>
+      <circle cx="${cx}" cy="${headCY}" r="${headR}" fill="url(#furGrad)"/>
 
-    <g clip-path="url(#headClip)">
-      ${pattern === "tuxedo" || pattern === "plain" ? "" : `<ellipse cx="${cx}" cy="${headCY + 0.46 * headR}" rx="${0.40 * headR}" ry="${0.30 * headR}" fill="${light}" opacity=".35"/>`}
+      <g clip-path="url(#headClip)">
+        ${pattern === "tuxedo" || pattern === "plain" ? "" : `<ellipse cx="${cx}" cy="${headCY + 0.46 * headR}" rx="${0.40 * headR}" ry="${0.30 * headR}" fill="${light}" opacity=".35"/>`}
+      </g>
+      ${headPattern}
+      ${ageMarks}
+
+      ${blush}
+      <g class="eyes">
+        ${eye(cx - eyeDX, 0)}
+        ${eye(cx + eyeDX, 1)}
+      </g>
+      ${mouth}
+      ${whiskers}
+
+      ${marks}
+      ${headAcc}
     </g>
-    ${headPattern}
-    ${ageMarks}
 
-    ${blush}
-    ${eye(cx - eyeDX, 0)}
-    ${eye(cx + eyeDX, 1)}
-    ${mouth}
-    ${whiskers}
-
-    ${marks}
     ${dirtLayer}
     ${scruffLayer}
 
     ${collarVisible ? collar : ""}
-    ${accLayer}
+    ${bodyAcc}
     ${poopLayer}
     ${sparkle}
   </g>
@@ -1008,13 +1105,38 @@
   function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
   function round1(v) { return Math.round(v * 10) / 10; }
 
-  const ABILITIES = [
+  const ALL_ABILITIES = [
     { id: "power", name: "Power-Pfote", effect: "Stärke +3", type: "self", apply: (s) => { s.strength += 3; } },
     { id: "superpurr", name: "Super-Schnurren", effect: "Ausdauer +2 · besonders starkes Schnurren", type: "self", apply: (s) => { s.endurance += 2; } },
-    { id: "weisheit", name: "Straßenweisheit", effect: "Effekt: senkt gegnerische Stärke", type: "opponent", apply: null },
+    { id: "weisheit", name: "Straßenweisheit", effect: "Effekt: senkt gegnerische Stärke um 2", type: "opponent", apply: null },
     { id: "ninja", name: "Ninja-Sprung", effect: "Aktion: Ausweichen & neu positionieren, danach Direktangriff", type: "action", apply: null },
-    { id: "turbo", name: "Turbo-Zoomies", effect: "Aktion: neuer Angriff", type: "action", apply: null }
+    { id: "turbo", name: "Turbo-Zoomies", effect: "Aktion: neuer Angriff", type: "action", apply: null },
+    { id: "ausweichen", name: "Ausweichen", effect: "Weicht Angriffen geschickt aus, danach immer neuer Angriff", type: "defense", apply: null },
+    { id: "standhaft", name: "Standhaft", effect: "Ein Angriff mit Stärke geht ins Leere", type: "defense", apply: null },
+    { id: "unfairer-angriff", name: "Unfairer Angriff", type: "self", make: () => { const bonus = 2 + Math.floor(Math.random() * 3); return { effect: `Stärke +${bonus}`, apply: (s) => { s.strength += bonus; } }; } },
+    { id: "verfressen", name: "Verfressen", effect: "Alle anderen Katzen verlieren", type: "special", apply: null }
   ];
+
+  function rollAbility(wesen) {
+    // Jede Katze kann jede Spezialfähigkeit bekommen, Begünstigungen bleiben bestehen
+    const favored = { "ängstlich": "ausweichen", "unruhig": "ausweichen", "faul": "standhaft", "frech": "unfairer-angriff" };
+    const bonus = { "ängstlich": 10, "unruhig": 5, "faul": 6, "frech": 6 };
+    const overallChance = 0.22;
+    if (Math.random() > overallChance) return null;
+    const weights = ALL_ABILITIES.map((a) => {
+      let w = 1;
+      if (favored[wesen] === a.id) w += (bonus[wesen] || 0);
+      return w;
+    });
+    const total = weights.reduce((s, w) => s + w, 0);
+    let r = Math.random() * total;
+    let idx = 0;
+    for (let i = 0; i < weights.length; i++) { r -= weights[i]; if (r <= 0) { idx = i; break; } }
+    const base = ALL_ABILITIES[idx];
+    const inst = base.make ? { ...base, ...base.make() } : { ...base };
+    delete inst.make;
+    return inst;
+  }
 
   function pickAccessories(wesen) {
     if (wesen === "Street approved") {
@@ -1082,9 +1204,9 @@
 
     caption.innerHTML = `
       <div><strong>${esc(base.name)}</strong> · ${ageText} (${base.ageInfo.label}) · ${genderLabel} · ${esc(base.wesen)}</div>
-      <div class="sub">${visuals.pal.adj} Katze, ${patternLabel}, ${base.build.label}, ${cleanLabel} · ${yearsText}</div>
-      <span class="fact">${fact}</span>
+      <div class="sub">${visuals.pal.adj} Katze, ${patternLabel}, ${base.build.label}, ${cleanLabel} · ${yearsText} · zum Schnurren streicheln</div>
     `;
+    if (catFact) catFact.textContent = fact;
 
     renderSteckbrief(base.stats);
     spawnHearts();
@@ -1134,10 +1256,7 @@
     endurance = clamp(endurance + rnd(-0.7, 0.7), 1, 10);
     strength = clamp(strength + rnd(-0.7, 0.7), 1, 10);
 
-    let ability = null;
-    if (Math.random() < 0.08) {
-      ability = { ...pick(ABILITIES) };
-    }
+    let ability = rollAbility(wesen);
     if (ability && ability.apply) {
       const tmp = { speed, endurance, strength };
       ability.apply(tmp);
@@ -1163,11 +1282,11 @@
 
   function computeAudioProfile({ stage, build, wesen, stats }) {
     const sizeFactor = clamp((build.size * (build.w + build.h) / 2), 0.75, 1.35);
-    let purrDur = 1.8 - (sizeFactor - 1) * 0.35;
+    let purrDur = 1.9 - (sizeFactor - 1) * 0.35;
     let purrLfo = 24 - (sizeFactor - 1) * 7;
-    let purrLow = 70 - (sizeFactor - 1) * 15;
-    let purrHigh = 300 - (sizeFactor - 1) * 90;
-    let purrGain = 0.12 + (build.key === "dick" || build.key === "groß" ? 0.015 : 0);
+    let purrLow = 55 - (sizeFactor - 1) * 12;
+    let purrHigh = 320 - (sizeFactor - 1) * 70;
+    let purrGain = 0.18 + (build.key === "dick" || build.key === "groß" ? 0.02 : 0);
     let meowBase = 520 + (1.1 - sizeFactor) * 260;
     let meowEnd = meowBase * 0.72;
     let meowMid = meowBase * 1.08;
@@ -1183,20 +1302,20 @@
     if (wesen === "faul") { purrLfo -= 3; purrDur += 0.3; meowDur += 0.08; meowBase -= 20; meowMid -= 15; }
     if (wesen === "unruhig") { purrLfo += 2.5; meowDur -= 0.05; meowBase += 20; meowMid += 30; }
     if (wesen === "frech" || wesen === "trollig") { purrLfo += 1.5; meowMid += 35; meowBase += 15; }
-    if (wesen === "ängstlich" || wesen === "schüchtern") { purrGain -= 0.02; meowVib = 5.5; meowDur -= 0.04; meowGain -= 0.015; meowBase += 20; }
+    if (wesen === "ängstlich" || wesen === "schüchtern") { purrGain -= 0.015; meowVib = 5.5; meowDur -= 0.04; meowGain -= 0.015; meowBase += 20; }
     if (wesen === "Haudegen" || wesen === "Street approved") { purrHigh -= 35; purrGain += 0.012; meowBase -= 45; meowMid -= 25; meowEnd -= 35; meowGain += 0.01; }
 
     const superPurr = stats && stats.ability && (stats.ability.id === "superpurr" || stats.ability.name === "Super-Schnurren");
-    if (superPurr) { purrGain += 0.035; purrDur += 0.35; purrLfo += 1; }
+    if (superPurr) { purrGain += 0.04; purrDur += 0.35; purrLfo += 1; }
 
     return {
       purr: {
-        dur: clamp(purrDur, 1.3, 3.0),
+        dur: clamp(purrDur, 1.4, 3.2),
         lfo: clamp(purrLfo, 18, 30),
-        lfoDepth: 0.55,
-        low: clamp(purrLow, 40, 110),
-        high: clamp(purrHigh, 160, 420),
-        gain: clamp(purrGain, 0.07, 0.18)
+        lfoDepth: 0.6,
+        low: clamp(purrLow, 35, 100),
+        high: clamp(purrHigh, 180, 450),
+        gain: clamp(purrGain, 0.12, 0.28)
       },
       meow: {
         base: clamp(meowBase, 260, 900),
@@ -1214,14 +1333,15 @@
     if (!stats) { steckbrief.hidden = true; steckbrief.innerHTML = ""; return; }
     const isGold = !!stats.isGold;
     const fmtKg = (v) => v.toFixed(1).replace(".", ",") + " kg";
-    const row = (label, baseText, value, isWeight) => {
+    const markPct = (10 / 15) * 100;
+    const row = (label, baseText, value) => {
       const valText = isGold ? `${baseText} <span style="color:#8a5a00;font-weight:800">(×1,5 Gold)</span>` : baseText;
-      const pct = clamp((value / 10) * 100, 5, 150);
+      const pct = clamp((value / 15) * 100, 3, 100);
       const goldClass = isGold ? " gold" : "";
       return `
         <div class="stat${goldClass}">
           <div class="label"><span>${label}</span><span>${valText}</span></div>
-          <div class="bar${goldClass}"><span class="mark" style="left:100%"></span><i style="width:${pct}%"></i></div>
+          <div class="bar${goldClass}"><span class="mark" style="left:${markPct}%"></span><i style="width:${pct}%"></i></div>
         </div>`;
     };
     let abilityHtml = `<div class="ability" hidden></div>`;
@@ -1236,10 +1356,10 @@
     steckbrief.innerHTML = `
       <h3>Steckbrief ${goldBadge}</h3>
       <div class="stats">
-        ${row("Gewicht", fmtKg(stats.gewicht), (stats.gewicht / 0.9), true)}
-        ${row("Geschwindigkeit", stats.speed + "/10", stats.speed, false)}
-        ${row("Ausdauer", stats.endurance + "/10", stats.endurance, false)}
-        ${row("Stärke", stats.strength + "/10", stats.strength, false)}
+        ${row("Gewicht", fmtKg(stats.gewicht), (stats.gewicht / 0.9))}
+        ${row("Geschwindigkeit", stats.speed + "/10", stats.speed)}
+        ${row("Ausdauer", stats.endurance + "/10", stats.endurance)}
+        ${row("Stärke", stats.strength + "/10", stats.strength)}
       </div>
       ${abilityHtml}
     `;
@@ -1253,8 +1373,10 @@
   const placeholder = $("#placeholder");
   const toolbar = $("#toolbar");
   const stageCard = $("#stageCard");
+  const catFact = $("#catFact");
   let currentName = "Mimi";
   let currentCat = null;
+  let purrTimer = null;
 
   const WESEN = ["schüchtern", "frech", "trollig", "faul", "unruhig", "ängstlich", "Haudegen", "Street approved"];
 
@@ -1349,37 +1471,6 @@
     generate({ name, age, gender, wesen });
   });
 
-  // ---------- Bild speichern ----------
-  $("#save").addEventListener("click", async () => {
-    const svg = scene.querySelector("svg");
-    if (!svg) return;
-    const clone = svg.cloneNode(true);
-    clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
-    clone.setAttribute("width", "640");
-    clone.setAttribute("height", "680");
-    const data = new XMLSerializer().serializeToString(clone);
-    const img = new Image();
-    const url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(data);
-    try {
-      await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = url; });
-      const c = document.createElement("canvas");
-      c.width = 640; c.height = 680;
-      const ctx = c.getContext("2d");
-      const grd = ctx.createLinearGradient(0, 0, 640, 680);
-      grd.addColorStop(0, "#fff1f6");
-      grd.addColorStop(1, "#e6f2ff");
-      ctx.fillStyle = grd;
-      ctx.fillRect(0, 0, 640, 680);
-      ctx.drawImage(img, 0, 0, 640, 680);
-      const a = document.createElement("a");
-      a.download = currentName.toLowerCase().replace(/[^a-z0-9äöüß-]/gi, "") + "-katze.png";
-      a.href = c.toDataURL("image/png");
-      a.click();
-    } catch (err) {
-      console.error(err);
-    }
-  });
-
   // ---------- Audio: Schnurren & Miauen ----------
   let audioCtx = null;
   function ensureAudio() {
@@ -1390,7 +1481,7 @@
 
   function playPurr(profile) {
     const ctx = ensureAudio();
-    const p = (profile && profile.purr) || { dur: 1.8, lfo: 24, lfoDepth: 0.55, low: 70, high: 280, gain: 0.08 };
+    const p = (profile && profile.purr) || { dur: 1.8, lfo: 24, lfoDepth: 0.6, low: 55, high: 320, gain: 0.18 };
     const dur = p.dur;
     const now = ctx.currentTime;
 
@@ -1399,127 +1490,177 @@
     let last = 0;
     for (let i = 0; i < d.length; i++) {
       const white = Math.random() * 2 - 1;
-      last = (last + 0.02 * white) / 1.02;
-      d[i] = last * 0.6;
+      last = (last + 0.035 * white) / 1.035;
+      d[i] = last * 0.85;
     }
     const src = ctx.createBufferSource();
     src.buffer = buf;
 
     const hp = ctx.createBiquadFilter();
     hp.type = "highpass";
-    hp.frequency.value = p.low || 70;
+    hp.frequency.value = p.low || 55;
+    const bp = ctx.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.value = ((p.low || 55) + (p.high || 320)) / 2;
+    bp.Q.value = 0.8;
     const lp = ctx.createBiquadFilter();
     lp.type = "lowpass";
-    lp.frequency.value = p.high || 280;
+    lp.frequency.value = p.high || 320;
     lp.Q.value = 0.7;
 
     const gain = ctx.createGain();
-    const base = p.gain || 0.08;
-    const depth = base * (p.lfoDepth != null ? p.lfoDepth : 0.55);
+    const base = p.gain || 0.18;
+    const depth = base * (p.lfoDepth != null ? p.lfoDepth : 0.6);
 
     const lfo = ctx.createOscillator();
     lfo.type = "sine";
     lfo.frequency.value = p.lfo || 24;
     const lfoGain = ctx.createGain();
     lfoGain.gain.setValueAtTime(0.0001, now);
-    lfoGain.gain.linearRampToValueAtTime(depth, now + 0.35);
+    lfoGain.gain.linearRampToValueAtTime(depth, now + 0.3);
     lfo.connect(lfoGain).connect(gain.gain);
+
+    // leichte, natürliche Schwankung
+    const lfo2 = ctx.createOscillator();
+    lfo2.type = "sine";
+    lfo2.frequency.value = 3.2;
+    const lfo2Gain = ctx.createGain();
+    lfo2Gain.gain.value = base * 0.12;
+    lfo2.connect(lfo2Gain).connect(gain.gain);
 
     const tone = ctx.createOscillator();
     tone.type = "sine";
-    tone.frequency.value = Math.max(30, (p.lfo || 24) * 1.05);
+    tone.frequency.value = Math.max(28, (p.lfo || 24) * 1.0);
     const toneGain = ctx.createGain();
-    toneGain.gain.value = base * 0.18;
+    toneGain.gain.value = base * 0.22;
 
-    src.connect(hp).connect(lp).connect(gain).connect(ctx.destination);
+    const tone2 = ctx.createOscillator();
+    tone2.type = "triangle";
+    tone2.frequency.value = Math.max(40, (p.lfo || 24) * 2.02);
+    const tone2Gain = ctx.createGain();
+    tone2Gain.gain.value = base * 0.08;
+
+    src.connect(hp).connect(bp).connect(lp).connect(gain).connect(ctx.destination);
     tone.connect(toneGain).connect(gain);
+    tone2.connect(tone2Gain).connect(gain);
 
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(base, now + 0.35);
-    gain.gain.setValueAtTime(base, now + Math.max(0.4, dur - 0.45));
+    gain.gain.linearRampToValueAtTime(base, now + 0.3);
+    gain.gain.setValueAtTime(base, now + Math.max(0.5, dur - 0.5));
     gain.gain.linearRampToValueAtTime(0.0001, now + dur);
 
     src.start(now);
     tone.start(now);
+    tone2.start(now);
     lfo.start(now);
+    lfo2.start(now);
     src.stop(now + dur + 0.05);
     tone.stop(now + dur + 0.05);
+    tone2.stop(now + dur + 0.05);
     lfo.stop(now + dur + 0.05);
+    lfo2.stop(now + dur + 0.05);
+  }
+
+  // Echtes Miau-Sample (Wikimedia Commons, CC BY-SA 3.0, Dan Crosby/Dcrosby)
+  const meowSample = (typeof Audio !== "undefined") ? new Audio() : null;
+  if (meowSample) {
+    meowSample.preload = "auto";
+    meowSample.src = meowSample.canPlayType('audio/ogg; codecs="vorbis"') ? "sounds/meow.ogg" : "sounds/meow.mp3";
   }
 
   function playMeow(profile) {
-    const ctx = ensureAudio();
-    const m = (profile && profile.meow) || { base: 520, mid: 560, end: 360, dur: 0.58, vib: 0, gain: 0.11 };
-    const now = ctx.currentTime;
-    const dur = m.dur;
-    const base = Math.max(140, m.base || 520);
-    const mid = Math.max(140, m.mid || base * 1.05);
-    const end = Math.max(120, m.end || base * 0.7);
-
-    const master = ctx.createGain();
-    master.gain.setValueAtTime(0.0001, now);
-    master.gain.linearRampToValueAtTime(m.gain || 0.11, now + 0.05);
-    master.gain.linearRampToValueAtTime((m.gain || 0.11) * 0.85, now + dur * 0.45);
-    master.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-    master.connect(ctx.destination);
-
-    const mkOsc = (type, detune, amp) => {
-      const o = ctx.createOscillator();
-      o.type = type;
-      o.detune.value = detune;
-      o.frequency.setValueAtTime(base * 0.95, now);
-      o.frequency.exponentialRampToValueAtTime(mid, now + dur * 0.35);
-      o.frequency.exponentialRampToValueAtTime(end, now + dur);
-      const g = ctx.createGain();
-      g.gain.value = amp;
-      o.connect(g);
-      o.start(now);
-      o.stop(now + dur + 0.05);
-      return g;
-    };
-
-    const srcMix = ctx.createGain();
-    mkOsc("triangle", -6, 0.7).connect(srcMix);
-    mkOsc("sawtooth", 6, 0.35).connect(srcMix);
-
-    if (m.vib > 0) {
-      const vib = ctx.createOscillator();
-      vib.type = "sine";
-      vib.frequency.value = m.vib;
-      const vg = ctx.createGain();
-      vg.gain.value = (m.gain || 0.11) * 0.18;
-      vib.connect(vg);
-      // sanftes Amplituden-Vibrato
-      vg.connect(master.gain);
-      vib.start(now);
-      vib.stop(now + dur + 0.05);
+    const m = (profile && profile.meow) || { base: 520, gain: 0.11 };
+    const rate = clamp((m.base || 520) / 520, 0.7, 1.6);
+    const vol = clamp(((m.gain || 0.11) / 0.11) * 0.85, 0.2, 1);
+    try {
+      if (!meowSample) return;
+      const a = meowSample.cloneNode();
+      a.playbackRate = rate;
+      if ("preservesPitch" in a) a.preservesPitch = false;
+      else if ("mozPreservesPitch" in a) a.mozPreservesPitch = false;
+      a.volume = vol;
+      const p = a.play();
+      if (p && p.catch) p.catch(() => {});
+    } catch (err) {
+      console.error("Miau nicht verfügbar", err);
     }
-
-    const f1 = ctx.createBiquadFilter();
-    f1.type = "bandpass";
-    f1.Q.value = 2.2;
-    f1.frequency.setValueAtTime(Math.min(1200, base * 1.6), now);
-    f1.frequency.exponentialRampToValueAtTime(Math.max(350, end * 1.5), now + dur);
-    const g1 = ctx.createGain(); g1.gain.value = 0.9;
-
-    const f2 = ctx.createBiquadFilter();
-    f2.type = "bandpass";
-    f2.Q.value = 3.0;
-    f2.frequency.setValueAtTime(Math.min(2600, base * 2.8), now);
-    f2.frequency.exponentialRampToValueAtTime(Math.max(700, end * 2.2), now + dur);
-    const g2 = ctx.createGain(); g2.gain.value = 0.45;
-
-    srcMix.connect(f1).connect(g1).connect(master);
-    srcMix.connect(f2).connect(g2).connect(master);
   }
 
-  $("#purr").addEventListener("click", () => {
-    try { playPurr(currentCat && currentCat.base && currentCat.base.audioProfile); } catch (err) { console.error("Audio nicht verfügbar", err); }
+  // ---------- Streicheln ----------
+  let petting = false, petLastX = 0, petLastY = 0, petDist = 0, lastPurrAt = 0, lastHeartAt = 0;
+  const nowMs = () => (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
+
+  function triggerPet() {
+    const svg = scene.querySelector("svg");
+    if (!svg) return;
+    svg.classList.remove("petting");
+    if (typeof svg.offsetWidth === "number") void svg.offsetWidth;
+    svg.classList.add("petting");
+    setTimeout(() => { if (svg.classList) svg.classList.remove("petting"); }, 500);
+    const now = nowMs();
+    if (now - lastPurrAt > 700) {
+      lastPurrAt = now;
+      try { playPurr(currentCat && currentCat.base && currentCat.base.audioProfile); } catch (err) {}
+      const dur = (currentCat && currentCat.base && currentCat.base.audioProfile && currentCat.base.audioProfile.purr && currentCat.base.audioProfile.purr.dur) || 1.8;
+      svg.classList.add("purring");
+      if (purrTimer) clearTimeout(purrTimer);
+      purrTimer = setTimeout(() => { if (svg && svg.classList) svg.classList.remove("purring"); purrTimer = null; }, Math.round(dur * 1000));
+    }
+    if (now - lastHeartAt > 900) {
+      lastHeartAt = now;
+      spawnHearts();
+    }
+  }
+
+  scene.addEventListener("pointerdown", (e) => {
+    if (!scene.querySelector("svg")) return;
+    petting = true;
+    petLastX = e.clientX;
+    petLastY = e.clientY;
+    petDist = 0;
+    if (scene.setPointerCapture) {
+      try { scene.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    triggerPet();
   });
+  scene.addEventListener("pointermove", (e) => {
+    if (!petting) return;
+    petDist += Math.hypot(e.clientX - petLastX, e.clientY - petLastY);
+    petLastX = e.clientX;
+    petLastY = e.clientY;
+    if (petDist > 35) {
+      petDist = 0;
+      triggerPet();
+    }
+  });
+  const stopPet = () => { petting = false; };
+  scene.addEventListener("pointerup", stopPet);
+  scene.addEventListener("pointercancel", stopPet);
+  scene.addEventListener("pointerleave", stopPet);
 
   $("#meow").addEventListener("click", () => {
     try { playMeow(currentCat && currentCat.base && currentCat.base.audioProfile); } catch (err) { console.error("Audio nicht verfügbar", err); }
   });
+
+  // ---------- UI: Tipp & Spielmodus ----------
+  const hintToggle = $("#hintToggle");
+  const hintText = $("#hintText");
+  if (hintToggle && hintText) {
+    hintToggle.addEventListener("click", () => {
+      const show = hintText.hidden;
+      hintText.hidden = !show;
+      hintToggle.setAttribute("aria-expanded", show ? "true" : "false");
+      hintToggle.textContent = show ? "Tipp ausblenden" : "Tipp anzeigen";
+    });
+  }
+
+  const gameModeBtn = $("#gameModeBtn");
+  if (gameModeBtn && stageCard) {
+    gameModeBtn.addEventListener("click", () => {
+      const active = stageCard.classList.toggle("game-mode");
+      gameModeBtn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  }
 
   // ---------- Demo beim Laden (?demo) ----------
   if (new URLSearchParams(location.search).has("demo")) {

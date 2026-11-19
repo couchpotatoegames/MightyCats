@@ -1,0 +1,88 @@
+diff --git a/index.html b/index.html
+index 02cf134..683ee5a 100644
+--- a/index.html
++++ b/index.html
+@@ -184,7 +184,7 @@
+ <div class="wrap">
+   <header>
+     <h1><span class="grad">Katzen-Generator</span> <svg class="ico paw" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><ellipse cx="7.2" cy="7.8" rx="2.5" ry="3"/><ellipse cx="12" cy="6.2" rx="2.6" ry="3.2"/><ellipse cx="16.8" cy="7.8" rx="2.5" ry="3"/><ellipse cx="4.4" cy="13" rx="2" ry="2.4" transform="rotate(-28 4.4 13)"/><ellipse cx="19.6" cy="13" rx="2" ry="2.4" transform="rotate(28 19.6 13)"/><path d="M12 11.2c3.3 0 5.9 2.4 5.9 5.1 0 2.2-1.6 3.4-3.6 3.4-.9 0-1.6-.3-2.3-.3-.7 0-1.4.3-2.3.3-2 0-3.6-1.2-3.6-3.4 0-2.7 2.6-5.1 5.9-5.1z"/></g></svg></h1>
+-    <p>Name, Alter, Geschlecht eingeben – und deine Katze wird gezeichnet.</p>
++    <p>Name, Alter, Geschlecht, Wesen eingeben – und deine Katze wird gezeichnet.</p>
+     <a class="qr-link" href="qr.html">QR-Code zum Teilen</a>
+   </header>
+ 
+@@ -210,6 +210,17 @@
+             </select>
+           </div>
+         </div>
++        <div class="field">
++          <label for="wesen">Wesen</label>
++          <select id="wesen" name="wesen">
++            <option value="schüchtern">schüchtern</option>
++            <option value="frech">frech</option>
++            <option value="trollig">trollig</option>
++            <option value="faul">faul</option>
++            <option value="unruhig">unruhig</option>
++            <option value="ängstlich">ängstlich</option>
++          </select>
++        </div>
+         <button class="btn" type="submit">Katze generieren
+           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2Q13.1 9.4 20.8 12 13.1 14.6 12 21.8 10.9 14.6 3.2 12 10.9 9.4 12 2.2Z"/></svg>
+         </button>
+@@ -565,10 +576,13 @@
+   const toolbar = $("#toolbar");
+   let currentName = "Mimi";
+ 
++  const WESEN = ["schüchtern", "frech", "trollig", "faul", "unruhig", "ängstlich"];
++
+   function generate(input) {
+     const name = (input.name || "").trim().slice(0, 18) || "Mimi";
+     const age = Math.min(25, Math.max(0, Number(input.age) || 0));
+     const gender = input.gender || "w";
++    const wesen = WESEN.includes(input.wesen) ? input.wesen : pick(WESEN);
+     const stage = age < 1 ? "kitten" : age < 8 ? "adult" : "senior";
+ 
+     const pal = pick(PALETTES);
+@@ -596,7 +610,7 @@
+     const ageText = age === 0 ? "Baby" : `${age} ${age === 1 ? "Jahr" : "Jahre"} alt`;
+ 
+     caption.innerHTML = `
+-      <div><strong>${esc(name)}</strong> · ${ageText} · ${genderLabel}</div>
++      <div><strong>${esc(name)}</strong> · ${ageText} · ${genderLabel} · ${esc(wesen)}</div>
+       <div class="sub">${pal.adj} Katze, ${patternLabel} · ${yearsText}</div>
+       <span class="fact">${fact}</span>
+     `;
+@@ -644,7 +658,8 @@
+     const data = {
+       name: $("#name").value,
+       age: $("#age").value,
+-      gender: $("#gender").value
++      gender: $("#gender").value,
++      wesen: $("#wesen").value
+     };
+     generate(data);
+   });
+@@ -653,7 +668,8 @@
+     generate({
+       name: $("#name").value,
+       age: $("#age").value,
+-      gender: $("#gender").value
++      gender: $("#gender").value,
++      wesen: $("#wesen").value
+     });
+   });
+ 
+@@ -662,10 +678,12 @@
+     const name = pick(names);
+     const age = pick([0, 0.5, 1, 2, 3, 4, 6, 9, 12, 15]);
+     const gender = pick(["w", "m", "d"]);
++    const wesen = pick(WESEN);
+     $("#name").value = name;
+     $("#age").value = age;
+     $("#gender").value = gender;
+-    generate({ name, age, gender });
++    $("#wesen").value = wesen;
++    generate({ name, age, gender, wesen });
+   });
+ 
+   // ---------- Bild speichern ----------

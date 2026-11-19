@@ -13,6 +13,19 @@ const root = path.join(__dirname, "..");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const code = html.slice(html.indexOf("<script>") + 8, html.indexOf("</script>"));
 
+function makeClassList() {
+  const set = new Set();
+  return {
+    add(...xs) { xs.forEach(x => set.add(x)); },
+    remove(...xs) { xs.forEach(x => set.delete(x)); },
+    toggle(x, force) {
+      const on = force === undefined ? !set.has(x) : !!force;
+      if (on) set.add(x); else set.delete(x);
+      return on;
+    },
+    contains(x) { return set.has(x); }
+  };
+}
 function makeEl(id) {
   return {
     id,
@@ -20,13 +33,17 @@ function makeEl(id) {
     innerHTML: "",
     textContent: "",
     hidden: true,
+    disabled: false,
     style: {},
     events: {},
     addEventListener(type, fn) { this.events[type] = fn; },
     remove() {},
     appendChild() {},
     querySelector() { return null; },
-    classList: { add() {}, remove() {} },
+    querySelectorAll() { return []; },
+    classList: makeClassList(),
+    closest() { return null; },
+    setAttribute() {},
     click() { if (this.events.click) this.events.click({ preventDefault() {} }); }
   };
 }
@@ -38,7 +55,7 @@ const document = {
   body: makeEl("body")
 };
 
-const sandbox = { document, location: { search: "" }, setTimeout, console, URLSearchParams };
+const sandbox = { document, location: { search: "" }, setTimeout, clearTimeout, console, URLSearchParams, Math, Date, performance: { now: () => 0 } };
 vm.runInNewContext(code, sandbox);
 
 const form = store["#form"];

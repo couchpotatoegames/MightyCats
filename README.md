@@ -116,3 +116,11 @@ Für ein anderes Ziel (z. B. die LAN-IP) einfach `url` austauschen und
 - Miau-Sample: „[Meow.ogg](https://commons.wikimedia.org/wiki/File:Meow.ogg)“
   von Dcrosby (Dan Crosby), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/),
   via Wikimedia Commons.
+
+## Deployment (Raspberry Pi, lokal)
+
+- Host: `pi@192.168.178.24` (Standard-Login)
+- Pfad: `/home/pi/katzen-generator`
+- Server: läuft über `python3 /home/pi/katzen-generator/serve_dual.py` (Port `8000`, Arbeitsverzeichnis im Projektordner)
+- URL im LAN: `http://192.168.178.24:8000/`
+- Update: geänderte Dateien (mind. `index.html`, ggf. `tools/`) per `scp` in den Projektordner kopieren; bei laufendem Server sind Änderungen sofort verfügbar.

@@ -258,11 +258,13 @@
   .stage.silver.game-mode .card-info{border-top-color:#bfc7d3;background:linear-gradient(#fcfdff,#eef2f8)}
   .stage.gold.game-mode .card-info{border-top-color:#efc75e;background:linear-gradient(#fffdf5,#fff3d4)}
 
-  /* Schnurren: Augen zu, Köpfchen geneigt */
+  /* Schnurren/Streicheln: Augen zu, Köpfchen geneigt, rechte Pfote leicht heben */
   #scene svg .head{transition:transform .45s ease;transform-box:fill-box}
   #scene svg.purring .head{transform:rotate(-8deg)}
   #scene svg .eyes{transform-box:fill-box;transform-origin:center}
   #scene svg.purring .eyes{animation:none !important;transform:scaleY(0.08)}
+  #scene svg .paw-r{transition:transform .35s ease;transform-box:fill-box;transform-origin:50% 20%}
+  #scene svg.purring .paw-r{transform:translateY(-7px) rotate(-10deg)}
 
   /* SVG animationen */
   .cat{animation:bob 3.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
@@ -736,7 +738,7 @@
     // Pfoten
     const pawY = bodyCY + 0.80 * bodyRY;
     const pawX = 0.42 * bodyRX;
-    const paw = (px, wooden = false) => {
+    const paw = (px, wooden = false, side = "") => {
       if (wooden) {
         const topY = pawY - 0.30 * bodyRY;
         const wTop = 0.14 * bodyRX;
@@ -744,7 +746,7 @@
         const h = 0.50 * bodyRY;
         const footY = topY + h;
         return `
-          <g>
+          <g class="paw paw-${side}">
             <rect x="${px - wTop - 2}" y="${topY - 3}" width="${(wTop + 2) * 2}" height="${0.10 * bodyRY}" rx="3" fill="#6b4a2e" stroke="#4a311d" stroke-width="1.5"/>
             <path d="M ${px - wTop} ${topY + 2} L ${px + wTop} ${topY + 2} L ${px + wBot} ${footY} L ${px - wBot} ${footY} Z" fill="#b8834a" stroke="#7a4f2a" stroke-width="2.2"/>
             <line x1="${px - wTop * 0.2}" y1="${topY + 8}" x2="${px - wBot * 0.2}" y2="${footY - 4}" stroke="#8b5a33" stroke-width="1.8" opacity=".55"/>
@@ -755,9 +757,11 @@
         `;
       }
       return `
-        <ellipse cx="${px}" cy="${pawY}" rx="${0.26 * bodyRX}" ry="${0.16 * bodyRY}" fill="${pattern === "socks" || pattern === "tuxedo" ? "#fffdfb" : light}"/>
-        <path d="M ${px - 0.08 * bodyRX} ${pawY + 0.04 * bodyRY} q 0.03 ${bodyRX * 0.05} 0.06 ${bodyRX * 0.01}" fill="none" stroke="rgba(90,70,90,.25)" stroke-width="1.6" stroke-linecap="round"/>
-        <path d="M ${px + 0.07 * bodyRX} ${pawY + 0.04 * bodyRY} q 0.03 ${bodyRX * 0.05} 0.06 -${bodyRX * 0.01}" fill="none" stroke="rgba(90,70,90,.25)" stroke-width="1.6" stroke-linecap="round"/>
+        <g class="paw paw-${side}">
+          <ellipse cx="${px}" cy="${pawY}" rx="${0.26 * bodyRX}" ry="${0.16 * bodyRY}" fill="${pattern === "socks" || pattern === "tuxedo" ? "#fffdfb" : light}"/>
+          <path d="M ${px - 0.08 * bodyRX} ${pawY + 0.04 * bodyRY} q 0.03 ${bodyRX * 0.05} 0.06 ${bodyRX * 0.01}" fill="none" stroke="rgba(90,70,90,.25)" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M ${px + 0.07 * bodyRX} ${pawY + 0.04 * bodyRY} q 0.03 ${bodyRX * 0.05} 0.06 -${bodyRX * 0.01}" fill="none" stroke="rgba(90,70,90,.25)" stroke-width="1.6" stroke-linecap="round"/>
+        </g>
       `;
     };
 
@@ -1145,8 +1149,8 @@
     ${tattooLayer}
     ${bodyAcc}
 
-    ${paw(cx - pawX, false)}
-    ${paw(cx + pawX, acc.leg === "holzbein")}
+    ${paw(cx - pawX, false, "l")}
+    ${paw(cx + pawX, acc.leg === "holzbein", "r")}
 
     <g class="head" style="transform-box:fill-box;transform-origin:${cx}px ${headPivotY}px">
       ${look.missingEar === "L" ? "" : `<polygon points="${earL.a[0]},${earL.a[1]} ${earL.b[0]},${earL.b[1]} ${earL.c[0]},${earL.c[1]}" fill="${fur}" stroke="${fur}" stroke-width="12" stroke-linejoin="round"/><polygon points="${innerEar(earL).a[0]},${innerEar(earL).a[1]} ${innerEar(earL).b[0]},${innerEar(earL).b[1]} ${innerEar(earL).c[0]},${innerEar(earL).c[1]}" fill="#f7a8b8" opacity=".85"/>`}

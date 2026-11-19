@@ -269,8 +269,8 @@
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
   .eyes{animation:blink 4.6s infinite;transform-box:fill-box;transform-origin:center}
   @keyframes blink{0%,90%,100%{transform:scaleY(1)}94%,96%{transform:scaleY(.08)}}
-  .tail-wag{animation:wag 2.6s ease-in-out infinite}
-  @keyframes wag{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-7deg)}}
+  .tail-wag{animation:wag 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:5% 85%}
+  @keyframes wag{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-12deg)}}
   .sparkle{animation:twinkle 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
   @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:1;transform:scale(1.08)}}
 
@@ -1133,7 +1133,7 @@
   <ellipse cx="160" cy="${bodyCY + bodyRY + 4}" rx="${Math.max(28, 0.60 * bodyRX + 7)}" ry="7" fill="#a98cbb" opacity=".22"/>
 
   <g class="cat">
-    <g class="tail-wag" style="transform-box:view-box;transform-origin:${tx}px ${ty}px">
+    <g class="tail-wag">
       <path d="${tailD}" fill="none" stroke="${fur}" stroke-width="${tailW}" stroke-linecap="round"/>
       <path d="${tipD}" fill="none" stroke="${dark}" stroke-width="${tailW}" stroke-linecap="round"/>
     </g>

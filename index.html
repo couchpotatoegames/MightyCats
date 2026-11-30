@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>Mighty Cats 🐾</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -161,8 +164,8 @@
     box-shadow:0 0 0 3px rgba(255,214,120,.28), 0 0 22px rgba(255,200,80,.22), 0 8px 20px -12px rgba(140,100,30,.35);
   }
   .card-info{width:100%}
-  #scene{position:relative;z-index:1;width:100%;max-width:320px;margin:0 auto 4px;aspect-ratio:320/340;display:grid;place-items:center;overflow:hidden;border-radius:14px}
-  #scene svg{width:100%;height:100%;overflow:hidden;display:block;filter:drop-shadow(0 14px 18px rgba(150,110,160,.18));cursor:pointer;touch-action:none}
+  #scene{position:relative;z-index:1;width:100%;max-width:320px;margin:0 auto 4px;aspect-ratio:320/340;display:grid;place-items:center;overflow:hidden;border-radius:14px;touch-action:auto}
+  #scene svg{width:100%;height:100%;overflow:hidden;display:block;filter:drop-shadow(0 14px 18px rgba(150,110,160,.18));cursor:pointer;touch-action:auto}
   #scene svg.petting{animation:pet .45s ease-in-out}
   @keyframes pet{
     0%{transform:translateY(0) rotate(0deg) scale(1)}
@@ -225,7 +228,7 @@
   .bar.gold .mark{background:rgba(140,95,0,.45)}
   .ability{margin-top:7px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:6px 8px;border-radius:12px;background:linear-gradient(120deg,#fff3c9,#ffe2ef);border:1px solid #ffdca8;color:#7a5a2b;font-size:.8rem;font-weight:700}
   .ability .eff{font-weight:700;color:#6a4a63;font-size:.78rem}
-  .ability[hidden]{display:none}
+  .ability[hidden], .ability-empty{display:none}
 
   .stage.silver{border:3px solid #bfc7d3;box-shadow:0 0 0 4px rgba(210,220,235,.22), 0 0 20px rgba(170,190,215,.16), 0 18px 40px -18px rgba(122,86,140,.35), 0 2px 0 rgba(255,255,255,.8) inset}
   .stage.gold{border:3px solid #efc75e;box-shadow:0 0 0 4px rgba(255,214,120,.22), 0 0 22px rgba(255,200,80,.18), 0 18px 40px -18px rgba(122,86,140,.35), 0 2px 0 rgba(255,255,255,.8) inset}
@@ -242,21 +245,46 @@
   body.game-mode-active .manual-only{display:none !important}
   body.game-mode-active #form fieldset, body.game-mode-active #form .field, body.game-mode-active #form .row{opacity:.55}
   .mode-note{display:none;margin-top:8px;font-size:.82rem;color:#6d5d78;text-align:center}
-  body.game-mode-active .mode-note{display:block}
+  body.game-mode-active .mode-note{display:block;margin-top:4px;font-size:.78rem}
+  body.game-mode-active .wrap{padding:8px 8px 8px;gap:8px}
+  body.game-mode-active header{margin:0 0 6px}
+  body.game-mode-active header p{display:none}
+  body.game-mode-active .hint-wrap{display:none}
+  body.game-mode-active .layout{gap:10px;grid-template-columns:1fr}
+  body.game-mode-active .stage{max-width:560px;margin:0 auto;width:100%}
+  body.game-mode-active .card{padding:12px 14px;border-radius:20px}
+  body.game-mode-active .stage{padding:4px 6px;gap:4px}
+  body.game-mode-active #form .toolbar, body.game-mode-active .toolbar[style]{margin-top:8px !important}
+  body.game-mode-active .layout > .card:first-child{display:none !important}
+  .game-card-btn{display:none;position:absolute;top:8px;right:8px;z-index:6;border:1px solid #d7deea;background:rgba(255,255,255,.94);color:#5b4a68;border-radius:999px;padding:5px 9px;font:inherit;font-size:.72rem;font-weight:800;line-height:1;cursor:pointer;align-items:center;gap:4px;box-shadow:0 4px 10px -6px rgba(70,50,90,.35)}
+  .game-card-btn:hover{border-color:#bfc6d4;transform:translateY(-1px)}
+  .game-card-btn .ico{width:.95em;height:.95em}
+  .stage.game-mode .game-card-btn{display:inline-flex}
 
   /* Spielmodus: Spielkarten-Ansicht */
-  .stage.game-mode .cat-card{max-width:330px;padding:0;overflow:hidden;border-width:4px;border-radius:16px;background:#f6f8fb;display:flex;flex-direction:column}
-  .stage.game-mode #scene{max-width:100%;aspect-ratio:4/3.5;padding:8px 10px 2px;background:radial-gradient(circle at 50% 45%, rgba(255,230,240,.75), rgba(236,244,255,.45) 70%, rgba(255,255,255,0))}
-  .stage.game-mode .card-info{padding:8px 10px 10px;background:linear-gradient(#fdfefe,#eef2f7);border-top:3px solid #6fbf73}
-  .stage.game-mode .caption{font-size:.98rem;margin:0 0 4px;line-height:1.2}
+  .stage.game-mode .cat-card{position:relative;max-width:min(560px,100%);width:100%;padding:0;overflow:hidden;border-width:4px;border-radius:16px;background:#f6f8fb;display:flex;flex-direction:column;height:calc(100vh - 16px);height:calc(100dvh - 16px)}
+  .stage.game-mode #scene{max-width:100%;width:100%;flex:1 1 auto;min-height:0;aspect-ratio:auto;padding:4px 6px 0;background:radial-gradient(circle at 50% 45%, rgba(255,230,240,.75), rgba(236,244,255,.45) 70%, rgba(255,255,255,0))}
+  .stage.game-mode .card-info{padding:6px 10px 8px;background:linear-gradient(#fdfefe,#eef2f7);border-top:3px solid #6fbf73;overflow:hidden;flex:0 0 auto}
+  .stage.game-mode .caption{font-size:.9rem;margin:0 0 2px;line-height:1.15}
   .stage.game-mode .caption .sub{display:none}
-  .stage.game-mode .steckbrief{margin:0;padding:4px 6px;border:0;border-radius:10px;background:transparent}
+  .stage.game-mode .steckbrief{margin:0;padding:2px 2px 0;border:0;border-radius:10px;background:transparent}
   .stage.game-mode .steckbrief h3{display:none}
-  .stage.game-mode .stats{gap:4px}
-  .stage.game-mode .ability{margin-top:6px}
+  .stage.game-mode .stats{gap:2px}
+  .stage.game-mode .stat{font-size:.72rem}
+  .stage.game-mode .stat .label{gap:6px}
+  .stage.game-mode .stat .label .stat-note{font-size:.9em}
+  .stage.game-mode .bar{height:5px;margin-top:1px}
+  .stage.game-mode .ability{margin-top:4px;padding:4px 7px;font-size:.72rem;min-height:44px;gap:2px}
+  .stage.game-mode .ability .eff{font-size:.68rem}
+  .stage.game-mode .ability-empty{display:flex;visibility:hidden}
   .stage.game-mode .toolbar,.stage.game-mode .cat-fact{display:none !important}
   .stage.silver.game-mode .card-info{border-top-color:#bfc7d3;background:linear-gradient(#fcfdff,#eef2f8)}
   .stage.gold.game-mode .card-info{border-top-color:#efc75e;background:linear-gradient(#fffdf5,#fff3d4)}
+  @media (max-width:859px){
+    body.game-mode-active .wrap{padding:6px 8px 10px;gap:6px}
+    body.game-mode-active h1{font-size:1.45rem}
+    .stage.game-mode .cat-card{height:calc(100vh - 12px);height:calc(100dvh - 12px);max-width:100%}
+  }
 
   /* Schnurren/Streicheln: Augen zu, Köpfchen geneigt, rechte Pfote leicht heben */
   #scene svg .head{transition:transform .45s ease;transform-box:fill-box}
@@ -265,6 +293,10 @@
   #scene svg.purring .eyes{animation:none !important;transform:scaleY(0.08)}
   #scene svg .paw-r{transition:transform .35s ease;transform-box:fill-box;transform-origin:50% 20%}
   #scene svg.purring .paw-r{transform:translateY(-7px) rotate(-10deg)}
+  #scene svg .mouth-open{opacity:0;transition:opacity .08s ease}
+  #scene svg .mouth-closed{transition:opacity .08s ease}
+  #scene svg.meowing .mouth-open{opacity:1}
+  #scene svg.meowing .mouth-closed{opacity:0}
 
   /* SVG animationen */
   .cat{animation:bob 3.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
@@ -276,6 +308,8 @@
   @keyframes wag{0%,100%{transform:rotate(10deg)}50%{transform:rotate(-14deg)}}
   .sparkle{animation:twinkle 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
   @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:1;transform:scale(1.08)}}
+  .fly{animation:flybuzz 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes flybuzz{0%,100%{transform:translate(0,0) rotate(0deg)}25%{transform:translate(2px,-2px) rotate(8deg)}50%{transform:translate(-1px,-4px) rotate(-6deg)}75%{transform:translate(-3px,-1px) rotate(5deg)}}
 
   .heart{
     position:absolute;pointer-events:none;
@@ -304,7 +338,7 @@
         <div class="manual-only">
           <div class="field">
             <label for="name">Name</label>
-            <input type="text" id="name" name="name" maxlength="18" placeholder="z. B. Mimi" required>
+            <input type="text" id="name" name="name" maxlength="24" placeholder="z. B. Mimi" required>
           </div>
           <div class="row">
             <div class="field">
@@ -330,7 +364,7 @@
               <option value="unruhig">unruhig</option>
               <option value="ängstlich">ängstlich</option>
               <option value="Haudegen">Haudegen</option>
-              <option value="Street approved">Street approved</option>
+              <option value="Straßenstreuner">Straßenstreuner</option>
             </select>
           </div>
           <button class="btn" type="submit">Katze generieren
@@ -352,6 +386,9 @@
 
     <section class="card stage" id="stageCard">
       <div class="cat-card" id="catCard">
+        <button class="game-card-btn" type="button" id="surpriseGame" title="Nächste Katze">nächste Katze
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2Q13.1 9.4 20.8 12 13.1 14.6 12 21.8 10.9 14.6 3.2 12 10.9 9.4 12 2.2Z"/></svg>
+        </button>
         <div id="scene">
           <div class="placeholder" id="placeholder">
             <div class="ring">
@@ -365,14 +402,7 @@
           <div class="steckbrief" id="steckbrief" hidden aria-live="polite"></div>
         </div>
       </div>
-      <div class="toolbar" id="toolbar" hidden>
-        <button class="btn ghost manual-only" type="button" id="again">Neu würfeln
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 14.6a9 9 0 1 1-2-9.4"/><path d="M22 4v6h-6"/></g></svg>
-        </button>
-        <button class="btn ghost" type="button" id="meow">Miauen
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 10.5c0-3 2.4-5.4 5.4-5.4h.2c1.7 0 3.3.8 4.3 2.2l.9 1.3c.4.6 1 1 1.7 1.1l2.5.4c.6.1 1 .6 1 1.2 0 .5-.3 1-.8 1.2l-1.6.6c-.8.3-1.4 1-1.6 1.8l-.2.9c-.4 1.7-1.9 2.9-3.6 2.9-2 0-3.6-1.6-3.6-3.6v-1.1c-.6.4-1.4.7-2.2.7C5.6 14.7 4 12.8 4 10.5z"/></svg>
-        </button>
-      </div>
+      <div class="toolbar" id="toolbar" hidden></div>
       <div class="cat-fact" id="catFact" aria-live="polite"></div>
     </section>
   </div>
@@ -491,13 +521,13 @@
     // leichte Tendenzen, aber Vielfalt bleibt
     if (age < 1) pool = BUILDS.filter(b => b.key === "klein" || b.key === "dick" || b.key === "schlank");
     if (wesen === "Haudegen") pool = BUILDS.filter(b => b.key === "groß" || b.key === "dick" || b.key === "drahtig");
-    if (wesen === "Street approved") pool = BUILDS.filter(b => b.key === "drahtig" || b.key === "schlank" || b.key === "groß" || b.key === "klein");
+    if (wesen === "Straßenstreuner") pool = BUILDS.filter(b => b.key === "drahtig" || b.key === "schlank" || b.key === "groß" || b.key === "klein");
     return pick(pool.length ? pool : BUILDS);
   }
 
   function pickCleanliness(wesen) {
     const r = Math.random();
-    if (wesen === "Street approved") {
+    if (wesen === "Straßenstreuner") {
       if (r < 0.20) return CLEAN[0];
       if (r < 0.55) return CLEAN[1];
       return CLEAN[2];
@@ -526,7 +556,7 @@
   }
 
   function pickBackground(wesen) {
-    if (wesen === "Street approved") return pick(["muelltonne", "muelleimer"]);
+    if (wesen === "Straßenstreuner") return pick(["muelltonne", "muelleimer"]);
     if (wesen === "Haudegen") return pick(["boxring", "gasse", "arena"]);
     return pick(["wohnzimmer", "kueche", "bad", "buero"]);
   }
@@ -549,13 +579,13 @@
         const blackEye = Math.random() < 0.35 ? pick(["L","R"]) : null;
         return { eyeOpen:0.92, pupilDx:0.06, pupilDy:0, blush:0.4, earTilt:2, sleepy:0, scar:Math.random() < 0.75, notch, notchSide, scruffy:Math.random() < 0.7, mouth:"firm", alert:0.1, blackEye, missingEar };
       }
-      case "Street approved": return { eyeOpen:1.0, pupilDx:0.04, pupilDy:-0.02, blush:0.5, earTilt:1, sleepy:0, scar:Math.random()<0.55, notch:Math.random()<0.7, notchSide: pick(["L","R"]), scruffy:Math.random() < 0.6, mouth:"smirk", alert:0.15, blackEye:null, missingEar:null };
+      case "Straßenstreuner": return { eyeOpen:1.0, pupilDx:0.04, pupilDy:-0.02, blush:0.5, earTilt:1, sleepy:0, scar:Math.random()<0.55, notch:Math.random()<0.7, notchSide: pick(["L","R"]), scruffy:Math.random() < 0.6, mouth:"smirk", alert:0.15, blackEye:null, missingEar:null };
       default:           return { eyeOpen:1.0,  pupilDx:0,     pupilDy:0,     blush:1.0, earTilt:0,  sleepy:0, scar:false, notch:false, scruffy:false, mouth:"soft", alert:0, blackEye:null, missingEar:null };
     }
   }
 
   function pickAccessories(wesen, look) {
-    if (wesen === "Street approved") {
+    if (wesen === "Straßenstreuner") {
       const acc = { head: "none", neck: "none", body: "none", hand: "none", face: "none", leg: "none", extras: [] };
       const headPool = ["baseballcap", "kopftuch", "bandana", "none", "none", "baseballcap", "kopftuch"];
       acc.head = pick(headPool);
@@ -592,7 +622,7 @@
     return acc.head === key || acc.neck === key || acc.body === key || acc.hand === key || acc.face === key || acc.leg === key || (acc.extras && acc.extras.includes(key));
   }
 
-  function buildSVG({ pal, pattern, eyeColor, accent, accentDark, stage, age, accessories, build, clean, wesen, look, tattoo, poop, background }) {
+  function buildSVG({ pal, pattern, eyeColor, accent, accentDark, stage, age, accessories, build, clean, wesen, look, tattoo, poop, background, spaceCat }) {
     const acc = typeof accessories === "string" ? { head: (["bow","flower","baseballcap"].includes(accessories)?accessories:"none"), neck: (accessories==="scarf"||accessories==="bandana"?accessories:"none"), body:"none", hand:(["spraydose","ghettoblaster","baseballschlaeger","springmesser"].includes(accessories)?accessories:"none"), face:(["glasses","augenklappe"].includes(accessories)?accessories:"none"), leg:(accessories==="holzbein"?"holzbein":"none"), extras:[] } : (accessories || {head:"none",neck:"none",body:"none",hand:"none",face:"none",leg:"none",extras:[]});
     const cx = 160;
     look = look || wesenLook(wesen);
@@ -670,6 +700,21 @@
         ? `<g opacity=".55"><ellipse cx="${ex + (sideTag==='L'?-1:1)*eyeRX*0.05}" cy="${eyeY + eyeRY*0.25}" rx="${eyeRX*1.25}" ry="${eyeRY*0.95}" fill="#6b5a8e"/><ellipse cx="${ex}" cy="${eyeY + eyeRY*0.35}" rx="${eyeRX*0.95}" ry="${eyeRY*0.55}" fill="#7a4a63" opacity=".45"/></g>`
         : "";
       const lid = lidAmount > 0.02 ? `<path d="${lidPath(ex, lidAmount)}" fill="none" stroke="rgba(70,50,80,.45)" stroke-width="${Math.max(2, headR * 0.04)}" stroke-linecap="round"/>` : "";
+      if (spaceCat) {
+        const arx = eyeRX * 1.18;
+        const ary = eyeRY * 1.22;
+        return `
+          ${bruise}
+          <ellipse cx="${ex}" cy="${eyeY}" rx="${arx}" ry="${ary}" fill="#10182f" stroke="#7cf7ff" stroke-width="1.8"/>
+          <g clip-path="url(#eyeClip${i})">
+            <ellipse cx="${ex}" cy="${eyeY}" rx="${arx}" ry="${ary}" fill="#1a2340"/>
+            <ellipse cx="${px}" cy="${py}" rx="${arx * 0.72}" ry="${ary * 0.72}" fill="#7cffcb" opacity=".95"/>
+            <ellipse cx="${px}" cy="${py}" rx="${arx * 0.22}" ry="${ary * 0.62}" fill="#0b1024"/>
+            <circle cx="${px + arx * 0.22}" cy="${py - ary * 0.28}" r="${ary * 0.16}" fill="#ffffff" opacity=".95"/>
+          </g>
+          ${lid}
+        `;
+      }
       return `
         ${bruise}
         <ellipse cx="${ex}" cy="${eyeY}" rx="${eyeRX}" ry="${eyeRY}" fill="#fffdf8" stroke="rgba(60,40,70,.18)" stroke-width="1.5"/>
@@ -716,8 +761,14 @@
       `;
     }
     const mouth = `
-      <path d="M ${cx - noseW} ${noseY - 1} Q ${cx} ${noseY - 6} ${cx + noseW} ${noseY - 1} Q ${cx} ${noseY + 10} ${cx - noseW} ${noseY - 1} Z" fill="#f08fa1"/>
-      ${mouthPaths}
+      <g class="mouth">
+        <path d="M ${cx - noseW} ${noseY - 1} Q ${cx} ${noseY - 6} ${cx + noseW} ${noseY - 1} Q ${cx} ${noseY + 10} ${cx - noseW} ${noseY - 1} Z" fill="#f08fa1"/>
+        <g class="mouth-closed">${mouthPaths}</g>
+        <g class="mouth-open" opacity="0">
+          <ellipse cx="${cx}" cy="${noseY + 13}" rx="${noseW * 1.9}" ry="${noseW * 2.3}" fill="#5a3040"/>
+          <ellipse cx="${cx}" cy="${noseY + 15}" rx="${noseW * 1.2}" ry="${noseW * 1.1}" fill="#f08fa1" opacity=".9"/>
+        </g>
+      </g>
     `;
 
     // Schnurrhaare
@@ -939,7 +990,7 @@
       </g>`;
     }
 
-    // Tattoo (Street approved / Haudegen)
+    // Tattoo (Straßenstreuner / Haudegen)
     let tattooLayer = "";
     if (tattoo) {
       const tx = cx + 0.18 * bodyRX;
@@ -966,14 +1017,17 @@
     // Kackhaufen (manchmal bei dreckig)
     let poopLayer = "";
     if (poop) {
-      const px = cx - bodyRX - 18;
-      const py = bodyCY + bodyRY + 1;
-      poopLayer = `<g transform="translate(${px},${py})">
-        <ellipse cx="0" cy="4" rx="11" ry="4" fill="#6b4a2f" opacity=".25"/>
-        <path d="M -10 4 q 2 -4 10 -4 q 8 0 10 4 q -2 3 -10 3 q -8 0 -10 -3 z" fill="#7a5230" stroke="#5a3a20" stroke-width="1.2"/>
-        <path d="M -7 1 q 2 -4 7 -4 q 5 0 7 4 q -2 2 -7 2 q -5 0 -7 -2 z" fill="#8b5e34" stroke="#5a3a20" stroke-width="1.1"/>
-        <path d="M -4 -2.5 q 2 -3.5 4 -3.5 q 2 0 4 3.5 q -2 1.5 -4 1.5 q -2 0 -4 -1.5 z" fill="#94643a" stroke="#5a3a20" stroke-width="1"/>
-        <path d="M 0 -6 q 1.5 -3 0 -4.5" fill="none" stroke="#6b4a2f" stroke-width="1.8" stroke-linecap="round"/>
+      const px = cx - bodyRX - 28;
+      const py = bodyCY + bodyRY - 2;
+      poopLayer = `<g transform="translate(${px},${py}) scale(1.45)">
+        <ellipse cx="0" cy="5" rx="13" ry="4.5" fill="#6b4a2f" opacity=".22"/>
+        <path d="M -12 4 q 2 -4 12 -4 q 10 0 12 4 q -2 3 -12 3 q -10 0 -12 -3 z" fill="#7a5230" stroke="#5a3a20" stroke-width="1.2"/>
+        <path d="M -8.5 1 q 2.2 -4.5 8.5 -4.5 q 6.3 0 8.5 4.5 q -2.2 2.2 -8.5 2.2 q -6.3 0 -8.5 -2.2 z" fill="#8b5e34" stroke="#5a3a20" stroke-width="1.1"/>
+        <path d="M -5 -3 q 2.2 -4 5 -4 q 2.8 0 5 4 q -2.2 1.8 -5 1.8 q -2.8 0 -5 -1.8 z" fill="#94643a" stroke="#5a3a20" stroke-width="1"/>
+        <path d="M 0 -7 q 1.8 -3.2 0 -5" fill="none" stroke="#6b4a2f" stroke-width="1.8" stroke-linecap="round"/>
+        <g class="fly" style="animation-delay:0s"><ellipse cx="-7" cy="-11" rx="1.5" ry="1.1" fill="#2b2b2b"/><ellipse cx="-8.6" cy="-12.1" rx="1.8" ry="1" fill="rgba(255,255,255,.7)" transform="rotate(-20 -8.6 -12.1)"/><ellipse cx="-5.4" cy="-12.1" rx="1.8" ry="1" fill="rgba(255,255,255,.7)" transform="rotate(20 -5.4 -12.1)"/></g>
+        <g class="fly" style="animation-delay:-.7s"><ellipse cx="6" cy="-13" rx="1.4" ry="1" fill="#2b2b2b"/><ellipse cx="4.5" cy="-14" rx="1.7" ry=".9" fill="rgba(255,255,255,.7)" transform="rotate(-18 4.5 -14)"/><ellipse cx="7.5" cy="-14" rx="1.7" ry=".9" fill="rgba(255,255,255,.7)" transform="rotate(18 7.5 -14)"/></g>
+        <g class="fly" style="animation-delay:-1.3s"><ellipse cx="0" cy="-15" rx="1.3" ry="1" fill="#2b2b2b"/><ellipse cx="-1.4" cy="-16" rx="1.6" ry=".85" fill="rgba(255,255,255,.65)" transform="rotate(-20 -1.4 -16)"/><ellipse cx="1.4" cy="-16" rx="1.6" ry=".85" fill="rgba(255,255,255,.65)" transform="rotate(20 1.4 -16)"/></g>
       </g>`;
     }
 
@@ -995,10 +1049,54 @@
     function renderBackground(kind) {
       if (!kind) return "";
       if (kind === "muelltonne") {
-        return `<g opacity=".95"><rect x="0" y="0" width="320" height="340" fill="#e9eef2"/><rect x="0" y="235" width="320" height="105" fill="#cfd8df"/><rect x="40" y="120" width="70" height="120" rx="8" fill="#5f7d66" stroke="#445a49" stroke-width="3"/><rect x="35" y="110" width="80" height="16" rx="6" fill="#6d8f75" stroke="#445a49" stroke-width="3"/><rect x="228" y="150" width="46" height="85" rx="6" fill="#7a6a55" stroke="#5a4d3f" stroke-width="2.5"/><rect x="224" y="142" width="54" height="12" rx="5" fill="#8b7a63" stroke="#5a4d3f" stroke-width="2.5"/></g>`;
+        return `<g opacity=".98">
+          <rect x="0" y="0" width="320" height="340" fill="#e9eef2"/>
+          <rect x="0" y="235" width="320" height="105" fill="#cfd8df"/>
+          <rect x="0" y="232" width="320" height="6" fill="#bcc8d1" opacity=".7"/>
+          <g>
+            <ellipse cx="75" cy="244" rx="34" ry="8" fill="#7b8a95" opacity=".25"/>
+            <rect x="44" y="126" width="62" height="112" rx="10" fill="#5f7d66" stroke="#445a49" stroke-width="3"/>
+            <rect x="48" y="134" width="54" height="96" rx="8" fill="#67886f" opacity=".35"/>
+            <path d="M 52 150 h 46 M 52 165 h 46 M 52 180 h 46 M 52 195 h 46 M 52 210 h 46" stroke="#4f6656" stroke-width="2" opacity=".35"/>
+            <rect x="38" y="112" width="74" height="18" rx="7" fill="#6d8f75" stroke="#445a49" stroke-width="3"/>
+            <rect x="58" y="106" width="34" height="10" rx="4" fill="#58755f" stroke="#445a49" stroke-width="2"/>
+            <circle cx="58" cy="236" r="6" fill="#3f4b54" stroke="#2f3941" stroke-width="2"/>
+            <circle cx="92" cy="236" r="6" fill="#3f4b54" stroke="#2f3941" stroke-width="2"/>
+            <circle cx="58" cy="236" r="2.2" fill="#98a6b1"/>
+            <circle cx="92" cy="236" r="2.2" fill="#98a6b1"/>
+            <rect x="66" y="156" width="18" height="20" rx="3" fill="#dfe8df" opacity=".25" stroke="#dfe8df" stroke-width="1.2"/>
+          </g>
+          <g>
+            <ellipse cx="250" cy="246" rx="28" ry="7" fill="#7b8a95" opacity=".22"/>
+            <rect x="226" y="154" width="48" height="86" rx="8" fill="#7a6a55" stroke="#5a4d3f" stroke-width="2.8"/>
+            <rect x="230" y="162" width="40" height="70" rx="6" fill="#8a7861" opacity=".35"/>
+            <path d="M 234 174 h 32 M 234 188 h 32 M 234 202 h 32" stroke="#645642" stroke-width="1.8" opacity=".35"/>
+            <rect x="221" y="144" width="58" height="14" rx="6" fill="#8b7a63" stroke="#5a4d3f" stroke-width="2.8"/>
+            <rect x="242" y="139" width="16" height="8" rx="3" fill="#74644f" stroke="#5a4d3f" stroke-width="1.8"/>
+            <circle cx="236" cy="238" r="5.2" fill="#3f4b54" stroke="#2f3941" stroke-width="1.8"/>
+            <circle cx="264" cy="238" r="5.2" fill="#3f4b54" stroke="#2f3941" stroke-width="1.8"/>
+          </g>
+          <g opacity=".9">
+            <path d="M 124 228 l 10 -24 14 4 -8 24 z" fill="#d9d3c6" stroke="#b8ad9a" stroke-width="1.5"/>
+            <path d="M 144 232 l 16 -10 8 12 -18 10 z" fill="#cfd8bf" stroke="#aab39a" stroke-width="1.5"/>
+          </g>
+        </g>`;
       }
       if (kind === "muelleimer") {
-        return `<g opacity=".95"><rect x="0" y="0" width="320" height="340" fill="#edf1f4"/><rect x="0" y="238" width="320" height="102" fill="#d6dde3"/><ellipse cx="70" cy="230" rx="32" ry="10" fill="#8e99a3"/><path d="M 42 228 l 8 -78 q 20 -8 40 0 l 8 78 z" fill="#a7b3be" stroke="#73808c" stroke-width="3"/><rect x="235" y="170" width="34" height="60" rx="5" fill="#7f8c73" stroke="#5f6956" stroke-width="2.5"/></g>`;
+        return `<g opacity=".98">
+          <rect x="0" y="0" width="320" height="340" fill="#edf1f4"/>
+          <rect x="0" y="238" width="320" height="102" fill="#d6dde3"/>
+          <rect x="0" y="235" width="320" height="5" fill="#c7d1d9" opacity=".7"/>
+          <ellipse cx="74" cy="234" rx="34" ry="10" fill="#8e99a3" opacity=".28"/>
+          <path d="M 46 228 l 8 -84 q 20 -9 40 0 l 8 84 z" fill="#a7b3be" stroke="#73808c" stroke-width="3"/>
+          <path d="M 54 154 q 20 -6 40 0" fill="none" stroke="#c2ccd5" stroke-width="2.2" opacity=".55"/>
+          <path d="M 52 172 h 44 M 50 190 h 48 M 49 208 h 50" stroke="#8794a0" stroke-width="2" opacity=".35"/>
+          <ellipse cx="74" cy="144" rx="24" ry="7" fill="#95a3af" stroke="#73808c" stroke-width="2.5"/>
+          <path d="M 58 138 q 16 -10 32 0" fill="none" stroke="#73808c" stroke-width="3" stroke-linecap="round"/>
+          <rect x="232" y="168" width="36" height="64" rx="6" fill="#7f8c73" stroke="#5f6956" stroke-width="2.5"/>
+          <rect x="228" y="160" width="44" height="12" rx="5" fill="#93a085" stroke="#5f6956" stroke-width="2.2"/>
+          <path d="M 238 182 h 24 M 238 196 h 24 M 238 210 h 24" stroke="#667257" stroke-width="1.8" opacity=".4"/>
+        </g>`;
       }
       if (kind === "boxring") {
         return `<g><rect x="0" y="0" width="320" height="340" fill="#f3ede6"/><rect x="0" y="220" width="320" height="120" fill="#d8c9b6"/><rect x="28" y="95" width="264" height="150" rx="8" fill="#caa97e" stroke="#9a7750" stroke-width="4"/><rect x="38" y="210" width="244" height="28" rx="4" fill="#b98f60"/><rect x="36" y="120" width="8" height="95" fill="#6e6e78"/><rect x="276" y="120" width="8" height="95" fill="#6e6e78"/><line x1="40" y1="135" x2="280" y2="135" stroke="#d44" stroke-width="4"/><line x1="40" y1="160" x2="280" y2="160" stroke="#e6e6e6" stroke-width="4"/><line x1="40" y1="185" x2="280" y2="185" stroke="#2f6fd6" stroke-width="4"/></g>`;
@@ -1020,6 +1118,20 @@
       }
       if (kind === "buero") {
         return `<g><rect x="0" y="0" width="320" height="230" fill="#f5f3ef"/><rect x="0" y="220" width="320" height="120" fill="#d9d2c7"/><rect x="40" y="150" width="240" height="18" fill="#b9966a"/><rect x="55" y="168" width="12" height="50" fill="#9a774f"/><rect x="253" y="168" width="12" height="50" fill="#9a774f"/><rect x="90" y="110" width="60" height="40" rx="4" fill="#2f3945"/><rect x="95" y="115" width="50" height="28" fill="#9fd4ff"/><rect x="70" y="60" width="70" height="45" fill="#e8f0ff" stroke="#b8c7dc" stroke-width="3"/></g>`;
+      }
+      if (kind === "weltraum") {
+        const stars = [[22,28,2.2],[58,62,1.6],[88,24,1.8],[132,44,1.4],[176,30,2.0],[214,56,1.5],[252,26,2.1],[286,70,1.7],[38,118,1.5],[74,150,1.8],[118,132,1.4],[170,150,1.6],[236,132,1.9],[276,120,1.4],[292,164,1.8],[30,210,1.5],[96,206,1.3],[210,214,1.6],[262,204,1.4]].map(([x,y,r],i)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${0.55 + (i%4)*0.12}"/>`).join("");
+        return `<g>
+          <rect x="0" y="0" width="320" height="340" fill="#0b1024"/>
+          <rect x="0" y="0" width="320" height="340" fill="#141b3d" opacity=".55"/>
+          <ellipse cx="250" cy="72" rx="34" ry="34" fill="#7b6cff" opacity=".22"/>
+          <circle cx="250" cy="72" r="22" fill="#8fd3ff" opacity=".85"/>
+          <circle cx="244" cy="66" r="5" fill="#bde9ff" opacity=".45"/>
+          <circle cx="258" cy="80" r="3.5" fill="#bde9ff" opacity=".35"/>
+          <path d="M 214 78 Q 250 96 286 78" fill="none" stroke="#ffd8a8" stroke-width="3" opacity=".55"/>
+          ${stars}
+          <path d="M 18 250 C 70 220, 120 260, 160 238 C 210 210, 250 250, 302 226" fill="none" stroke="#9b8cff" stroke-width="2.2" opacity=".35"/>
+        </g>`;
       }
       return "";
     }
@@ -1069,27 +1181,75 @@
         return { body: `<g clip-path="url(#bodyClip)" opacity=".92"><ellipse cx="${cx}" cy="${bodyCY - 0.02 * bodyRY}" rx="${bodyRX * 0.98}" ry="${bodyRY * 0.95}" fill="#2f2f35" stroke="#1b1b20" stroke-width="2"/><path d="M ${cx} ${bodyCY - bodyRY*0.75} L ${cx - bodyRX*0.18} ${bodyCY + bodyRY*0.55}" stroke="#5a5a66" stroke-width="3"/><path d="M ${cx} ${bodyCY - bodyRY*0.75} L ${cx + bodyRX*0.18} ${bodyCY + bodyRY*0.55}" stroke="#5a5a66" stroke-width="3"/><circle cx="${cx - bodyRX*0.08}" cy="${bodyCY - bodyRY*0.1}" r="2.2" fill="#9aa0aa"/><circle cx="${cx - bodyRX*0.12}" cy="${bodyCY + bodyRY*0.15}" r="2.2" fill="#9aa0aa"/><circle cx="${cx + bodyRX*0.08}" cy="${bodyCY - bodyRY*0.1}" r="2.2" fill="#9aa0aa"/><circle cx="${cx + bodyRX*0.12}" cy="${bodyCY + bodyRY*0.15}" r="2.2" fill="#9aa0aa"/></g>` };
       }
       if (key === "spraydose") {
-        const sx = cx - pawX - 0.42 * bodyRX + offX;
-        const sy = pawY - 1.05 * bodyRY + offY;
-        const canW = S(28), canH = S(56), rot = -16;
-        return { hand: `<g transform="rotate(${rot} ${sx} ${sy + canH / 2})"><rect x="${sx - canW/2}" y="${sy}" width="${canW}" height="${canH}" rx="8" fill="#e6edf5" stroke="#4f5b6a" stroke-width="2.4"/><rect x="${sx - canW/2 + 3}" y="${sy + S(15)}" width="${canW - 6}" height="${S(20)}" rx="4" fill="${accent}" stroke="${accentDark}" stroke-width="1.5"/><text x="${sx}" y="${sy + S(29)}" text-anchor="middle" font-size="${Math.max(6,S(7))}" font-weight="800" fill="rgba(255,255,255,.9)" font-family="sans-serif">SPRAY</text></g>` };
+        const canW = S(34), canH = S(68), rot = -18;
+        const sx = cx - pawX + S(2) + offX;
+        const sy = pawY - canH + S(10) + offY;
+        return { hand: `<g transform="rotate(${rot} ${sx} ${sy + canH / 2})">
+          <rect x="${sx - canW*0.18}" y="${sy - S(10)}" width="${canW*0.36}" height="${S(12)}" rx="3" fill="#cfd8e3" stroke="#5b6674" stroke-width="1.8"/>
+          <rect x="${sx - canW*0.28}" y="${sy - S(4)}" width="${canW*0.56}" height="${S(8)}" rx="3" fill="#8f99a6" stroke="#5b6674" stroke-width="1.6"/>
+          <rect x="${sx - canW/2}" y="${sy}" width="${canW}" height="${canH}" rx="9" fill="#eef3f8" stroke="#4f5b6a" stroke-width="2.5"/>
+          <rect x="${sx - canW/2 + 3}" y="${sy + S(18)}" width="${canW - 6}" height="${S(24)}" rx="5" fill="${accent}" stroke="${accentDark}" stroke-width="1.6"/>
+          <text x="${sx}" y="${sy + S(29)}" text-anchor="middle" font-size="${Math.max(5.5,S(6.2))}" font-weight="800" fill="rgba(255,255,255,.95)" font-family="sans-serif">COLOR</text>
+          <text x="${sx}" y="${sy + S(37)}" text-anchor="middle" font-size="${Math.max(5.5,S(6.2))}" font-weight="800" fill="rgba(255,255,255,.95)" font-family="sans-serif">SPRAY</text>
+          <ellipse cx="${sx}" cy="${sy + canH - S(6)}" rx="${canW*0.38}" ry="${S(4)}" fill="rgba(0,0,0,.08)"/>
+          <circle cx="${sx + canW*0.52}" cy="${sy - S(12)}" r="${S(2.2)}" fill="${accent}" opacity=".75"/>
+          <circle cx="${sx + canW*0.68}" cy="${sy - S(18)}" r="${S(1.8)}" fill="${accent}" opacity=".55"/>
+          <circle cx="${sx + canW*0.82}" cy="${sy - S(24)}" r="${S(1.4)}" fill="${accent}" opacity=".4"/>
+        </g>` };
       }
       if (key === "ghettoblaster") {
-        const gx = cx + 0.04 * bodyRX + offX;
-        const gy = bodyCY + 0.78 * bodyRY + offY;
-        const gw = 1.45 * bodyRX * scale;
-        const gh = 0.62 * bodyRY * scale;
-        return { hand: `<g><rect x="${gx - gw/2}" y="${gy - gh/2}" width="${gw}" height="${gh}" rx="8" fill="#343841" stroke="#1f2329" stroke-width="2.4"/><circle cx="${gx - gw * 0.30}" cy="${gy + gh * 0.12}" r="${gh * 0.28}" fill="#1c2026" stroke="#99a3b0" stroke-width="3"/><circle cx="${gx + gw * 0.30}" cy="${gy + gh * 0.12}" r="${gh * 0.28}" fill="#1c2026" stroke="#99a3b0" stroke-width="3"/><circle cx="${gx - gw * 0.30}" cy="${gy + gh * 0.12}" r="${gh * 0.11}" fill="#5b6472"/><circle cx="${gx + gw * 0.30}" cy="${gy + gh * 0.12}" r="${gh * 0.11}" fill="#5b6472"/></g>` };
+        const gw = 1.95 * bodyRX * scale;
+        const gh = 0.86 * bodyRY * scale;
+        const gx = cx + 0.02 * bodyRX + offX;
+        const gy = pawY - gh * 0.25 + offY;
+        const d = gw * 0.18;
+        const x = gx - gw / 2, y = gy - gh / 2;
+        return { hand: `<g>
+          <path d="M ${x + gw} ${y} l ${d} ${-d*0.55} v ${gh} l ${-d} ${d*0.55} z" fill="#232831" stroke="#171b21" stroke-width="2.2"/>
+          <path d="M ${x} ${y} h ${gw} l ${d} ${-d*0.55} h ${-gw} z" fill="#3b424d" stroke="#171b21" stroke-width="2.2"/>
+          <rect x="${x}" y="${y}" width="${gw}" height="${gh}" rx="10" fill="#343b45" stroke="#171b21" stroke-width="2.6"/>
+          <rect x="${x + gw*0.08}" y="${y - gh*0.16}" width="${gw*0.84}" height="${gh*0.14}" rx="6" fill="#2a3038" stroke="#171b21" stroke-width="2"/>
+          <rect x="${x + gw*0.12}" y="${y - gh*0.12}" width="${gw*0.76}" height="${gh*0.06}" rx="3" fill="#525c68"/>
+          <circle cx="${x + gw*0.23}" cy="${y + gh*0.58}" r="${gh*0.28}" fill="#1b2027" stroke="#a8b3c2" stroke-width="${Math.max(2.5, gh*0.05)}"/>
+          <circle cx="${x + gw*0.77}" cy="${y + gh*0.58}" r="${gh*0.28}" fill="#1b2027" stroke="#a8b3c2" stroke-width="${Math.max(2.5, gh*0.05)}"/>
+          <circle cx="${x + gw*0.23}" cy="${y + gh*0.58}" r="${gh*0.16}" fill="#2b3340" stroke="#7f8a98" stroke-width="2"/>
+          <circle cx="${x + gw*0.77}" cy="${y + gh*0.58}" r="${gh*0.16}" fill="#2b3340" stroke="#7f8a98" stroke-width="2"/>
+          <circle cx="${x + gw*0.23}" cy="${y + gh*0.58}" r="${gh*0.05}" fill="#98a4b3"/>
+          <circle cx="${x + gw*0.77}" cy="${y + gh*0.58}" r="${gh*0.05}" fill="#98a4b3"/>
+          <rect x="${x + gw*0.40}" y="${y + gh*0.36}" width="${gw*0.20}" height="${gh*0.28}" rx="4" fill="#cfd8e3" stroke="#8e99a8" stroke-width="1.8"/>
+          <rect x="${x + gw*0.43}" y="${y + gh*0.41}" width="${gw*0.14}" height="${gh*0.12}" rx="2" fill="#6f7f93"/>
+          <circle cx="${x + gw*0.45}" cy="${y + gh*0.57}" r="${gh*0.025}" fill="#4f5966"/>
+          <circle cx="${x + gw*0.55}" cy="${y + gh*0.57}" r="${gh*0.025}" fill="#4f5966"/>
+          <rect x="${x + gw*0.36}" y="${y + gh*0.16}" width="${gw*0.07}" height="${gh*0.08}" rx="2" fill="#ff7fa8"/>
+          <rect x="${x + gw*0.46}" y="${y + gh*0.16}" width="${gw*0.07}" height="${gh*0.08}" rx="2" fill="#7fd0ff"/>
+          <rect x="${x + gw*0.56}" y="${y + gh*0.16}" width="${gw*0.07}" height="${gh*0.08}" rx="2" fill="#ffe07a"/>
+          <path d="M ${x + gw*0.18} ${y - gh*0.10} l ${-gw*0.06} ${-gh*0.28}" stroke="#9aa5b3" stroke-width="2" stroke-linecap="round"/>
+          <path d="M ${x + gw*0.82} ${y - gh*0.10} l ${gw*0.04} ${-gh*0.34}" stroke="#9aa5b3" stroke-width="2" stroke-linecap="round"/>
+        </g>` };
       }
       if (key === "springmesser") {
-        const kx = cx - pawX - 0.30 * bodyRX + offX;
-        const ky = pawY - 0.55 * bodyRY + offY;
-        return { hand: `<g transform="rotate(-28 ${kx} ${ky})"><rect x="${kx}" y="${ky}" width="${S(34)}" height="${S(8)}" rx="2" fill="#cfd6df" stroke="#8b96a5" stroke-width="1.5"/><rect x="${kx - S(18)}" y="${ky - S(1)}" width="${S(20)}" height="${S(10)}" rx="3" fill="#5b4636" stroke="#3d2f25" stroke-width="1.5"/><circle cx="${kx - S(4)}" cy="${ky + S(4)}" r="1.6" fill="#c9b08a"/></g>` };
+        const kx = cx - pawX + S(8) + offX;
+        const ky = pawY - S(5) + offY;
+        return { hand: `<g transform="rotate(-18 ${kx} ${ky})">
+          <path d="M ${kx} ${ky + S(1)} L ${kx + S(50)} ${ky - S(1)} L ${kx + S(62)} ${ky + S(4)} L ${kx + S(50)} ${ky + S(9)} L ${kx} ${ky + S(7)} Z" fill="#dce3ec" stroke="#7f8b99" stroke-width="1.9"/>
+          <path d="M ${kx + S(8)} ${ky + S(5.2)} L ${kx + S(50)} ${ky + S(4.2)}" stroke="#f5f8fb" stroke-width="1.3" opacity=".9"/>
+          <rect x="${kx - S(24)}" y="${ky - S(2)}" width="${S(26)}" height="${S(12)}" rx="3.5" fill="#5b4636" stroke="#3d2f25" stroke-width="1.8"/>
+          <rect x="${kx - S(22)}" y="${ky + S(0.5)}" width="${S(22)}" height="${S(2)}" rx="1" fill="#8a6a52" opacity=".8"/>
+          <rect x="${kx - S(22)}" y="${ky + S(4.5)}" width="${S(22)}" height="${S(2)}" rx="1" fill="#8a6a52" opacity=".8"/>
+          <circle cx="${kx - S(3)}" cy="${ky + S(4)}" r="${S(2.2)}" fill="#c9b08a" stroke="#7b6248" stroke-width="1"/>
+        </g>` };
       }
       if (key === "baseballschlaeger") {
-        const bx = cx + pawX + 0.05 * bodyRX + offX;
-        const by = pawY - 0.95 * bodyRY + offY;
-        return { hand: `<g transform="rotate(18 ${bx} ${by})"><rect x="${bx - S(5)}" y="${by}" width="${S(10)}" height="${S(92)}" rx="5" fill="#d2a679" stroke="#9a7248" stroke-width="2"/><ellipse cx="${bx}" cy="${by + S(6)}" rx="${S(9)}" ry="${S(5)}" fill="#c99863" stroke="#9a7248" stroke-width="1.5"/><rect x="${bx - S(6)}" y="${by + S(70)}" width="${S(12)}" height="${S(18)}" rx="3" fill="#5a4637"/></g>` };
+        const bx = cx + pawX - S(1) + offX;
+        const by = pawY - S(90) + offY;
+        return { hand: `<g transform="rotate(18 ${bx} ${by})">
+          <path d="M ${bx - S(5)} ${by + S(86)} L ${bx - S(7)} ${by + S(64)} Q ${bx - S(9)} ${by + S(36)} ${bx - S(11)} ${by + S(12)} Q ${bx} ${by - S(2)} ${bx + S(11)} ${by + S(12)} Q ${bx + S(9)} ${by + S(36)} ${bx + S(7)} ${by + S(64)} L ${bx + S(5)} ${by + S(86)} Z" fill="#ddb07b" stroke="#9a7248" stroke-width="2.2"/>
+          <ellipse cx="${bx}" cy="${by + S(12)}" rx="${S(11)}" ry="${S(5.5)}" fill="#c99863" stroke="#9a7248" stroke-width="1.8"/>
+          <path d="M ${bx - S(8.5)} ${by + S(34)} Q ${bx} ${by + S(40)} ${bx + S(8.5)} ${by + S(46)}" fill="none" stroke="#c68d57" stroke-width="1.8" opacity=".7"/>
+          <rect x="${bx - S(7)}" y="${by + S(74)}" width="${S(14)}" height="${S(18)}" rx="3.5" fill="#4f3d31" stroke="#352920" stroke-width="1.5"/>
+          <path d="M ${bx - S(7)} ${by + S(78)} h ${S(14)} M ${bx - S(7)} ${by + S(82)} h ${S(14)} M ${bx - S(7)} ${by + S(86)} h ${S(14)}" stroke="#8d7460" stroke-width="1.4"/>
+          <ellipse cx="${bx}" cy="${by + S(93)}" rx="${S(6)}" ry="${S(3.2)}" fill="#4f3d31" stroke="#352920" stroke-width="1.5"/>
+        </g>` };
       }
       if (key === "soap") {
         const sx = cx + pawX + 0.30 * bodyRX + offX;
@@ -1115,9 +1275,25 @@
     collectAcc(acc.face);
     collectAcc(acc.hand);
     (acc.extras || []).forEach((k, i) => collectAcc(k, { offX: 18 + i * 12, offY: 8 + i * 6, scale: 0.85 }));
+    if (spaceCat) {
+      const axL = cx - 0.34 * headR;
+      const axR = cx + 0.34 * headR;
+      const baseY = headCY - 0.82 * headR;
+      const tipY = headCY - 1.28 * headR;
+      headAcc += `<g class="space-antennas">
+        <path d="M ${axL} ${baseY} Q ${axL - 8} ${headCY - 1.05 * headR} ${axL - 4} ${tipY}" fill="none" stroke="#8aa0c8" stroke-width="3" stroke-linecap="round"/>
+        <path d="M ${axR} ${baseY} Q ${axR + 8} ${headCY - 1.05 * headR} ${axR + 4} ${tipY}" fill="none" stroke="#8aa0c8" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="${axL - 4}" cy="${tipY}" r="5.2" fill="#7cffcb" stroke="#dffff1" stroke-width="1.5"/>
+        <circle cx="${axR + 4}" cy="${tipY}" r="5.2" fill="#7cffcb" stroke="#dffff1" stroke-width="1.5"/>
+        <circle cx="${axL - 5}" cy="${tipY - 1.5}" r="1.7" fill="#ffffff" opacity=".9"/>
+        <circle cx="${axR + 3}" cy="${tipY - 1.5}" r="1.7" fill="#ffffff" opacity=".9"/>
+      </g>`;
+    }
 
     const collarVisible = !(acc.neck === "scarf" || acc.neck === "bandana" || acc.head === "bandana");
-    const eyeClip = (ex) => `<ellipse cx="${ex}" cy="${eyeY}" rx="${eyeRX}" ry="${eyeRY}"/>`;
+    const eyeClipRX = spaceCat ? eyeRX * 1.18 : eyeRX;
+    const eyeClipRY = spaceCat ? eyeRY * 1.22 : eyeRY;
+    const eyeClip = (ex) => `<ellipse cx="${ex}" cy="${eyeY}" rx="${eyeClipRX}" ry="${eyeClipRY}"/>`;
     const headPivotY = headCY + 0.82 * headR;
 
     return `
@@ -1198,23 +1374,29 @@
     { id: "power", name: "Power-Pfote", baseEffect: "Stärke +3", type: "self", mod: { strength: 3 } },
     { id: "superpurr", name: "Super-Schnurren", baseEffect: "Ausdauer +2 · besonders starkes Schnurren", type: "self", mod: { endurance: 2 } },
     { id: "weisheit", name: "Straßenweisheit", baseEffect: "Effekt: senkt gegnerische Stärke um 2", type: "opponent", mod: null },
-    { id: "ninja", name: "Ninja-Sprung", baseEffect: "Aktion: Ausweichen & neu positionieren, danach Direktangriff", type: "action", mod: null },
-    { id: "turbo", name: "Turbo-Zoomies", baseEffect: "Aktion: neuer Angriff", type: "action", mod: null },
-    { id: "ausweichen", name: "Ausweichen", baseEffect: "Weicht Angriffen geschickt aus, danach immer neuer Angriff", type: "defense", mod: null },
+    { id: "ninja", name: "Ninja-Sprung", baseEffect: "Ausweichen, neuer Angriff mit Stärke +3", type: "action", mod: null },
+    { id: "turbo", name: "Turbo-Zoomies", baseEffect: "Bei Stich: selbst neu angreifen", type: "action", mod: null },
+    { id: "ausweichen", name: "Ausweichen", baseEffect: "Weicht aus und greift dann selbst an", type: "defense", mod: null },
     { id: "standhaft", name: "Standhaft", baseEffect: "Ein Angriff mit Stärke geht ins Leere", type: "defense", mod: null },
     { id: "unfairer-angriff", name: "Unfairer Angriff", baseEffect: "Stärke +2 bis +4", type: "self", make: () => { const bonus = 2 + Math.floor(Math.random() * 3); return { mod: { strength: bonus }, effect: `Stärke +${bonus}` }; } },
-    { id: "verfressen", name: "Verfressen", baseEffect: "Alle anderen Katzen verlieren", type: "special", mod: null }
+    { id: "verfressen", name: "Verfressen", baseEffect: "Alle anderen Katzen verlieren", type: "special", mod: null, weight: 0.12 },
+    { id: "stoffwechsel", name: "Guter Stoffwechsel", baseEffect: "Geschwindigkeit +1 bis +3", type: "self", make: () => { const bonus = 1 + Math.floor(Math.random() * 3); return { mod: { speed: bonus }, effect: `Geschwindigkeit +${bonus}` }; } },
+    { id: "chaos-sprung", name: "Chaos-Sprung", baseEffect: "Stärke +2 oder Geschwindigkeit +3 oder Ausdauer +1", type: "self", make: () => { const opts = [{ mod: { strength: 2 }, effect: "Stärke +2" }, { mod: { speed: 3 }, effect: "Geschwindigkeit +3" }, { mod: { endurance: 1 }, effect: "Ausdauer +1" }]; return opts[Math.floor(Math.random() * opts.length)]; } },
+    { id: "weltraumkatze", name: "Weltraumkatze", baseEffect: "Entführung durch Weltraumkatze. Alle würfeln eine neue Katze.", type: "special", mod: null }
   ];
 
   function rollAbility(wesen, status) {
     const favored = { "ängstlich": "ausweichen", "unruhig": "ausweichen", "faul": "standhaft", "frech": "unfairer-angriff" };
-    const bonus = { "ängstlich": 10, "unruhig": 5, "faul": 6, "frech": 6 };
-    const overallChance = status === "gold" ? 0.60 : status === "silver" ? 0.50 : 0.40;
+    const selectionBonus = { "ängstlich": 10, "unruhig": 5, "faul": 6, "frech": 6 };
+    const chanceBonus = { "ängstlich": 0.08, "unruhig": 0.13, "faul": 0.10, "frech": 0.10 };
+    const baseChance = status === "gold" ? 0.50 : status === "silver" ? 0.40 : 0.30;
+    const overallChance = Math.min(0.95, baseChance + (chanceBonus[wesen] || 0));
     if (Math.random() > overallChance) return null;
     const weights = ALL_ABILITIES.map((a) => {
-      let w = 1;
-      if (favored[wesen] === a.id) w += (bonus[wesen] || 0);
-      return w;
+      let w = a.weight == null ? 1 : a.weight;
+      if (a.id === "chaos-sprung") w = (wesen === "trollig") ? 1 : 0.20;
+      if (favored[wesen] === a.id) w += (selectionBonus[wesen] || 0);
+      return Math.max(0, w);
     });
     const total = weights.reduce((s, w) => s + w, 0);
     let r = Math.random() * total;
@@ -1255,11 +1437,12 @@
     const accentDark = shade(accent, -22);
     const look = wesenLook(base.wesen);
     const accessories = pickAccessories(base.wesen, look);
-    const tattoo = (base.wesen === "Street approved" || base.wesen === "Haudegen") && Math.random() < 0.45
+    const tattoo = (base.wesen === "Straßenstreuner" || base.wesen === "Haudegen") && Math.random() < 0.45
       ? pick(["star", "bolt", "heart", "skull", "stripe"]) : null;
     const poop = base.clean.dirt >= 2 && Math.random() < 0.4;
-    const background = pickBackground(base.wesen);
-    return { pal, pattern, eyeColor, accent, accentDark, accessories, tattoo, look, poop, background };
+    const spaceCat = !!(base.stats && base.stats.ability && base.stats.ability.id === "weltraumkatze");
+    const background = spaceCat ? "weltraum" : pickBackground(base.wesen);
+    return { pal, pattern, eyeColor, accent, accentDark, accessories, tattoo, look, poop, background, spaceCat };
   }
 
   function buildCatVisual(base, visuals) {
@@ -1278,7 +1461,8 @@
       look: visuals.look,
       tattoo: visuals.tattoo,
       poop: visuals.poop,
-      background: visuals.background
+      background: visuals.background,
+      spaceCat: visuals.spaceCat
     });
   }
 
@@ -1360,7 +1544,7 @@
     if (wesen === "ängstlich") { pref.speed += 0.4; pref.endurance -= 0.2; pref.strength -= 0.4; }
     if (wesen === "schüchtern") { pref.speed -= 0.1; pref.endurance += 0.1; pref.strength -= 0.2; }
     if (wesen === "Haudegen") { pref.speed -= 0.1; pref.endurance += 0.4; pref.strength += 1.4; }
-    if (wesen === "Street approved") { pref.speed += 0.4; pref.endurance += 0.4; pref.strength += 0.8; }
+    if (wesen === "Straßenstreuner") { pref.speed += 0.4; pref.endurance += 0.4; pref.strength += 0.8; }
     if (clean.dirt >= 2) { pref.endurance -= 0.3; }
 
     // Wenn (voraussichtlich/final) > 6 kg: nicht super schnell (final <= 6,5) -> Basis-Speed begrenzen
@@ -1455,16 +1639,17 @@
     let meowVib = 0;
     let meowGain = 0.11;
 
-    if (stage === "kitten") { meowBase += 170; meowMid += 120; meowEnd += 110; meowDur -= 0.08; purrLfo += 3; purrHigh += 40; meowGain -= 0.01; }
-    if (stage === "young") { meowBase += 50; meowMid += 40; meowEnd += 30; }
-    if (stage === "senior") { meowBase -= 70; meowMid -= 50; meowEnd -= 60; meowDur += 0.08; purrLfo -= 2; purrDur += 0.25; purrHigh -= 20; }
-    if (stage === "mature") { meowBase -= 30; meowMid -= 20; meowEnd -= 25; }
+    if (stage === "kitten") { meowBase += 170; meowMid += 120; meowEnd += 110; meowDur -= 0.08; purrLfo += 6; purrHigh += 90; purrLow += 20; purrDur -= 0.25; purrGain -= 0.025; meowGain -= 0.01; }
+    if (stage === "young") { meowBase += 50; meowMid += 40; meowEnd += 30; purrLfo += 2.5; purrHigh += 30; purrDur -= 0.1; }
+    if (stage === "adult") { purrLfo += 0; }
+    if (stage === "mature") { meowBase -= 30; meowMid -= 20; meowEnd -= 25; purrLfo -= 2; purrLow -= 8; purrHigh -= 35; purrDur += 0.15; }
+    if (stage === "senior") { meowBase -= 70; meowMid -= 50; meowEnd -= 60; meowDur += 0.08; purrLfo -= 4.5; purrLow -= 15; purrHigh -= 70; purrDur += 0.45; purrGain -= 0.015; }
 
     if (wesen === "faul") { purrLfo -= 3; purrDur += 0.3; meowDur += 0.08; meowBase -= 20; meowMid -= 15; }
     if (wesen === "unruhig") { purrLfo += 2.5; meowDur -= 0.05; meowBase += 20; meowMid += 30; }
     if (wesen === "frech" || wesen === "trollig") { purrLfo += 1.5; meowMid += 35; meowBase += 15; }
     if (wesen === "ängstlich" || wesen === "schüchtern") { purrGain -= 0.015; meowVib = 5.5; meowDur -= 0.04; meowGain -= 0.015; meowBase += 20; }
-    if (wesen === "Haudegen" || wesen === "Street approved") { purrHigh -= 35; purrGain += 0.012; meowBase -= 45; meowMid -= 25; meowEnd -= 35; meowGain += 0.01; }
+    if (wesen === "Haudegen" || wesen === "Straßenstreuner") { purrHigh -= 35; purrGain += 0.012; meowBase -= 45; meowMid -= 25; meowEnd -= 35; meowGain += 0.01; }
 
     const superPurr = stats && stats.ability && (stats.ability.id === "superpurr" || stats.ability.name === "Super-Schnurren");
     if (superPurr) { purrGain += 0.04; purrDur += 0.35; purrLfo += 1; }
@@ -1478,9 +1663,13 @@
     purrLow += j3 * 12;
     purrHigh += j4 * 55;
     purrGain += j5 * 0.03;
-    const purrVib = 0.5 + sr() * 1.6; // Modulationstiefe
-    const purrPulse = 1.8 + sr() * 2.8; // langsame Hüllkurven-Schwankung
-    const purrTone = 0.85 + sr() * 0.45; // Grundtonfaktor
+    let purrVib = 0.5 + sr() * 1.6; // Modulationstiefe
+    let purrPulse = 1.8 + sr() * 2.8; // langsame Hüllkurven-Schwankung
+    let purrTone = 0.85 + sr() * 0.45; // Grundtonfaktor
+    if (stage === "kitten") { purrVib += 0.35; purrPulse += 0.8; purrTone += 0.12; }
+    if (stage === "young") { purrVib += 0.15; purrPulse += 0.3; purrTone += 0.05; }
+    if (stage === "mature") { purrVib -= 0.1; purrPulse -= 0.35; purrTone -= 0.05; }
+    if (stage === "senior") { purrVib -= 0.2; purrPulse -= 0.7; purrTone -= 0.12; }
 
     return {
       seed: hashStr(seedStr),
@@ -1519,18 +1708,11 @@
       const base = stats.base ? stats.base[key] : null;
       const bonus = stats.bonus ? (stats.bonus[key] || 0) : 0;
       const value = stats[key];
-      const parts = [`${fmtStat(value)}`];
-      if (base != null) parts.push(`<span class="stat-note">Basis ${base}/17 gesamt`);
-      if (bonus) {
-        parts[parts.length - 1] += `, Fähigkeit +${bonus}${stats.ability ? " " + esc(stats.ability.name) : ""}`;
-      }
-      if (statusTxt) {
-        if (base != null) parts[parts.length - 1] += `, ${statusTxt}`;
-        else parts.push(`<span class="stat-note">${statusTxt}`);
-      }
-      if (parts.length > 1 && parts[parts.length - 1].indexOf("<span") === 0) parts[parts.length - 1] += "</span>";
-      else if (base != null) parts[1] += "</span>";
-      const valText = parts.join(" ");
+      const calc = [];
+      if (base != null) calc.push(`Basis ${base}`);
+      if (statusTxt) calc.push(statusTxt);
+      if (bonus) calc.push(`SF=+${bonus}`);
+      const valText = `<strong>${fmtStat(value)}</strong>${calc.length ? ` <span class="stat-note">(${calc.join(", ")})</span>` : ""}`;
       const pct = clamp((value / barMax) * 100, 3, 100);
       return `
         <div class="stat${statusCls}">
@@ -1542,10 +1724,14 @@
     const weightNote = [];
     if (statusTxt) weightNote.push(statusTxt);
     if (stats.gewicht > 6) weightNote.push("Tempo begrenzt (>6 kg)");
-    const weightVal = `${fmtKg(stats.gewicht)}${weightNote.length ? ` <span class="stat-note">${weightNote.join(", ")}</span>` : ""}`;
+    const weightVal = `<strong>${fmtKg(stats.gewicht)}</strong>${weightNote.length ? ` <span class="stat-note">(${weightNote.join(", ")})</span>` : ""}`;
     const weightPct = clamp((stats.gewicht / 10) * 100, 3, 100);
 
-    let abilityHtml = `<div class="ability" hidden></div>`;
+    let abilityHtml = `
+        <div class="ability ability-empty" aria-hidden="true">
+          <div>✨ Besondere Fähigkeit: —</div>
+          <div class="eff">&nbsp;</div>
+        </div>`;
     if (stats.ability) {
       abilityHtml = `
         <div class="ability">
@@ -1587,11 +1773,12 @@
   let currentName = "Mimi";
   let currentCat = null;
   let purrTimer = null;
+  let meowTimer = null;
 
-  const WESEN = ["schüchtern", "frech", "trollig", "faul", "unruhig", "ängstlich", "Haudegen", "Street approved"];
+  const WESEN = ["schüchtern", "frech", "trollig", "faul", "unruhig", "ängstlich", "Haudegen", "Straßenstreuner"];
 
   function generate(input) {
-    const name = (input.name || "").trim().slice(0, 18) || "Mimi";
+    const name = (input.name || "").trim().slice(0, 24) || "Mimi";
     const age = Math.min(25, Math.max(0, Number(input.age) || 0));
     const gender = input.gender || "w";
     const wesen = WESEN.includes(input.wesen) ? input.wesen : pick(WESEN);
@@ -1644,12 +1831,18 @@
   // ---------- Formular & Spielmodus ----------
   const form = $("#form");
   function isGameMode() { return !!(stageCard && stageCard.classList.contains("game-mode")); }
-  function setGameModeUI(active) {
+  function setGameModeUI(active, scroll = true) {
     document.body.classList.toggle("game-mode-active", !!active);
     if (gameModeBtn) gameModeBtn.setAttribute("aria-pressed", active ? "true" : "false");
     if (form) {
       form.querySelectorAll("input, select, button").forEach((el) => {
         if (el.closest && el.closest(".manual-only")) el.disabled = !!active;
+      });
+    }
+    if (scroll) {
+      requestAnimationFrame(() => {
+        if (active && stageCard) stageCard.scrollIntoView({ block: "start", behavior: "smooth" });
+        else window.scrollTo({ top: 0, behavior: "smooth" });
       });
     }
   }
@@ -1666,7 +1859,8 @@
     generate(data);
   });
 
-  $("#again").addEventListener("click", () => {
+  const againBtn = $("#again");
+  if (againBtn) againBtn.addEventListener("click", () => {
     if (isGameMode()) { $("#surprise").click(); return; }
     if (currentCat && currentCat.base) {
       rerollAppearance();
@@ -1680,9 +1874,16 @@
     }
   });
 
+  const SIMPLE_CAT_NAMES = ["Mimi", "Momo", "Krümel", "Nala", "Simba", "Pünktchen", "Flocke", "Kalle", "Zimt", "Oreo", "Luna", "Balu", "Winter", "Rose", "Schnee", "Ruby", "Shadow", "Goldie", "Pfeffer", "Lavendel", "Minty", "Sunny", "Loki", "Mila", "Findus", "Susi", "Leo", "Cleo", "Tiger", "Wolke", "Nougat", "Cookie", "Mokka", "Pixel", "Gizmo", "Lilo", "Nino", "Mausi", "Fritzi", "Bella", "Tapsi"];
+  const COMPOUND_TITLES = ["Herr", "Frau", "Tante", "Onkel", "Prinz", "Prinzessin", "Käpt’n", "Professor", "Doktor", "Baron", "Gräfin"];
+  const COMPOUND_CORES = ["Schnurri", "Tatze", "Pfötchen", "Flauschi", "Kratz", "Mauzi", "Schnurrbert", "Fellchen", "Brummi", "Naseweis", "Schmuse", "Wuschel", "Funkel", "Stupsi", "Murrli"];
+  function randomCatName() {
+    if (Math.random() < 0.30) return pick(COMPOUND_TITLES) + " " + pick(COMPOUND_CORES);
+    return pick(SIMPLE_CAT_NAMES);
+  }
+
   $("#surprise").addEventListener("click", () => {
-    const names = ["Mimi", "Momo", "Krümel", "Nala", "Simba", "Pünktchen", "Flocke", "Kalle", "Zimt", "Oreo", "Luna", "Balu", "Winter", "Rose", "Schnee", "Ruby", "Shadow", "Goldie", "Pfeffer", "Lavendel", "Minty", "Sunny"];
-    const name = pick(names);
+    const name = randomCatName();
     const age = pick([0, 0.5, 1, 2, 3, 4, 6, 9, 12, 15]);
     const gender = pick(["w", "m", "d"]);
     const wesen = pick(WESEN);
@@ -1692,6 +1893,8 @@
     $("#wesen").value = wesen;
     generate({ name, age, gender, wesen });
   });
+  const surpriseGameBtn = $("#surpriseGame");
+  if (surpriseGameBtn) surpriseGameBtn.addEventListener("click", () => $("#surprise").click());
 
   // ---------- Audio: Schnurren & Miauen ----------
   let audioCtx = null;
@@ -1701,11 +1904,12 @@
     return audioCtx;
   }
 
-  function playPurr(profile) {
+  function playPurr(profile, intensity = 1) {
     const ctx = ensureAudio();
     const p = (profile && profile.purr) || { dur: 1.8, lfo: 24, lfoDepth: 0.6, pulse: 3.2, tone: 1.0, low: 55, high: 320, gain: 0.18 };
     const dur = p.dur || 1.8;
     const now = ctx.currentTime;
+    const gainBoost = clamp(intensity, 0.8, 2.8);
 
     const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate);
     const d = buf.getChannelData(0);
@@ -1731,7 +1935,7 @@
     lp.Q.value = 0.7;
 
     const gain = ctx.createGain();
-    const base = p.gain || 0.18;
+    const base = (p.gain || 0.18) * gainBoost;
     const depth = base * (p.lfoDepth != null ? p.lfoDepth : 0.6);
 
     const lfo = ctx.createOscillator();
@@ -1794,6 +1998,12 @@
     const m = (profile && profile.meow) || { base: 520, gain: 0.11 };
     const rate = clamp((m.base || 520) / 520, 0.7, 1.6);
     const vol = clamp(((m.gain || 0.11) / 0.11) * 0.85, 0.2, 1);
+    const svg = scene.querySelector("svg");
+    if (svg) {
+      svg.classList.add("meowing");
+      if (meowTimer) clearTimeout(meowTimer);
+      meowTimer = setTimeout(() => { if (svg.classList) svg.classList.remove("meowing"); meowTimer = null; }, 650);
+    }
     try {
       if (!meowSample) return;
       const a = meowSample.cloneNode();
@@ -1801,6 +2011,10 @@
       if ("preservesPitch" in a) a.preservesPitch = false;
       else if ("mozPreservesPitch" in a) a.mozPreservesPitch = false;
       a.volume = vol;
+      a.addEventListener("ended", () => {
+        if (svg && svg.classList) svg.classList.remove("meowing");
+        if (meowTimer) { clearTimeout(meowTimer); meowTimer = null; }
+      });
       const p = a.play();
       if (p && p.catch) p.catch(() => {});
     } catch (err) {
@@ -1809,7 +2023,7 @@
   }
 
   // ---------- Streicheln ----------
-  let petting = false, petLastX = 0, petLastY = 0, petDist = 0, lastPurrAt = 0, lastHeartAt = 0;
+  let petting = false, petLastX = 0, petLastY = 0, petDist = 0, strokeDist = 0, downX = 0, downY = 0, lastPurrAt = 0, lastHeartAt = 0, didPurr = false, purrIntensity = 0.8;
   const nowMs = () => (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
 
   function triggerPet() {
@@ -1822,7 +2036,8 @@
     const now = nowMs();
     if (now - lastPurrAt > 700) {
       lastPurrAt = now;
-      try { playPurr(currentCat && currentCat.base && currentCat.base.audioProfile); } catch (err) {}
+      purrIntensity = Math.min(2.8, purrIntensity + 0.25);
+      try { playPurr(currentCat && currentCat.base && currentCat.base.audioProfile, purrIntensity); } catch (err) {}
       const dur = (currentCat && currentCat.base && currentCat.base.audioProfile && currentCat.base.audioProfile.purr && currentCat.base.audioProfile.purr.dur) || 1.8;
       svg.classList.add("purring");
       if (purrTimer) clearTimeout(purrTimer);
@@ -1834,33 +2049,80 @@
     }
   }
 
+  const isCatTarget = (e) => {
+    let t = e.target;
+    if (t === scene || t === scene.querySelector("svg")) {
+      const el = document.elementFromPoint(e.clientX, e.clientY);
+      if (el) t = el;
+    }
+    return !!(t && t.closest && t.closest("svg .cat"));
+  };
+
+  const isInCatZone = (e) => {
+    const r = scene.getBoundingClientRect();
+    if (!r.width) return false;
+    const x = (e.clientX - r.left) / r.width;
+    return x >= 0.2 && x <= 0.8;
+  };
+
   scene.addEventListener("pointerdown", (e) => {
     if (!scene.querySelector("svg")) return;
+    if (!isInCatZone(e)) return;
     petting = true;
+    didPurr = false;
+    downX = e.clientX;
+    downY = e.clientY;
     petLastX = e.clientX;
     petLastY = e.clientY;
     petDist = 0;
+    strokeDist = 0;
+    scene.style.touchAction = "none";
     if (scene.setPointerCapture) {
       try { scene.setPointerCapture(e.pointerId); } catch (err) {}
     }
-    triggerPet();
   });
   scene.addEventListener("pointermove", (e) => {
     if (!petting) return;
-    petDist += Math.hypot(e.clientX - petLastX, e.clientY - petLastY);
+    const dx = e.clientX - petLastX;
+    const dy = e.clientY - petLastY;
+    const move = Math.hypot(dx, dy);
+    petDist += move;
     petLastX = e.clientX;
     petLastY = e.clientY;
-    if (petDist > 35) {
+    if (isInCatZone(e)) {
+      strokeDist += move;
+      if (strokeDist > 20) {
+        strokeDist = 0;
+        didPurr = true;
+        triggerPet();
+      }
+    } else {
+      petting = false;
       petDist = 0;
-      triggerPet();
+      strokeDist = 0;
+      scene.style.touchAction = "";
+      if (scene.releasePointerCapture) { try { scene.releasePointerCapture(e.pointerId); } catch (err) {} }
     }
   });
-  const stopPet = () => { petting = false; };
+  const stopPet = (e) => {
+    const totalMove = Math.hypot((e && e.clientX != null ? e.clientX : petLastX) - downX, (e && e.clientY != null ? e.clientY : petLastY) - downY);
+    const wasTap = petting && !didPurr && totalMove < 12;
+    petting = false;
+    petDist = 0;
+    strokeDist = 0;
+    purrIntensity = 0.8;
+    scene.style.touchAction = "";
+    if (wasTap && e && e.type === "pointerup" && isInCatZone(e)) {
+      try { playMeow(currentCat && currentCat.base && currentCat.base.audioProfile); } catch (err) { console.error("Audio nicht verfügbar", err); }
+    }
+  };
   scene.addEventListener("pointerup", stopPet);
-  scene.addEventListener("pointercancel", stopPet);
-  scene.addEventListener("pointerleave", stopPet);
+  scene.addEventListener("pointercancel", () => { petting = false; petDist = 0; strokeDist = 0; purrIntensity = 0.8; scene.style.touchAction = ""; });
+  scene.addEventListener("pointerleave", () => { petting = false; petDist = 0; strokeDist = 0; purrIntensity = 0.8; scene.style.touchAction = ""; });
+  scene.addEventListener("touchmove", (e) => { if (petting) e.preventDefault(); }, { passive: false });
 
-  $("#meow").addEventListener("click", () => {
+  const meowBtn = $("#meow");
+  if (meowBtn) meowBtn.addEventListener("click", () => {
     try { playMeow(currentCat && currentCat.base && currentCat.base.audioProfile); } catch (err) { console.error("Audio nicht verfügbar", err); }
   });
 
@@ -1882,7 +2144,7 @@
       const active = stageCard.classList.toggle("game-mode");
       setGameModeUI(active);
     });
-    setGameModeUI(isGameMode());
+    setGameModeUI(isGameMode(), false);
   }
 
   // ---------- Demo beim Laden (?demo) ----------

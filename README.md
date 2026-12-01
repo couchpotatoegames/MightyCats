@@ -39,7 +39,7 @@ die Bilddateien liegen als `qr-code.svg` und `qr-code.png` daneben.
   = super (immer sichtbar).
 - **Interaktion & Sound**: Streicheln (klicken/ziehen) lässt die Katze reagieren und
   schnurren (Augen schließen, Köpfchen neigen, Web-Audio-Schnurren). „Miauen“
-  spielt ein echtes Katzenlaut-Sample ab (`sounds/meow.*`, leicht angepasst).
+  wählt je nach Alter und Gewicht aus 7 Katzenlaut-Samples (ca. 1,5 s, in `sounds/`).
 - **Animationen** sind reines CSS (u. a. Wippen, Blinzeln, Schwanzwedeln, Funkeln).
   Der Tipp im Formular ist einblendbar. Die Katzenweisheit erscheint unten.
 
@@ -55,7 +55,13 @@ katzen-generator/
 ├── qr.html               # Seite, die den QR-Code groß anzeigt
 ├── qr-code.svg/.png      # QR-Code auf die Spiel-URL
 ├── sounds/
-│   └── meow.ogg/.mp3     # Miau-Sample für den Miauen-Button
+│   ├── meow-domestic.ogg         # Miau (ca. 1,15 s)
+│   ├── meow-felis.ogg            # Miau (ca. 1,67 s)
+│   ├── meow-siamese.wav          # Miau (ca. 1,52 s)
+│   ├── meow-pleading.ogg         # Miau (~11,8 s, auf ~1,5 s begrenzt)
+│   ├── meow-miaulement.ogg       # Miau (~8,8 s, auf ~1,5 s begrenzt)
+│   ├── meow-notrip.ogg           # Miau (~11,1 s, auf ~1,5 s begrenzt)
+│   └── meow-britisch.wav         # Miau (~17 s, auf ~1,5 s begrenzt)
 ├── docs/                 # Screenshots für die Doku
 ├── tools/
 │   ├── capture.js        # führt den Spiel-Code in Node aus, schreibt SVGs nach out/
@@ -113,9 +119,14 @@ Für ein anderes Ziel (z. B. die LAN-IP) einfach `url` austauschen und
   aber rein dekorativ und blockieren keine Bedienung.
 - HTML, CSS und JavaScript liegen größtenteils in einer Datei (`index.html`); für
   das Miauen wird zusätzlich ein kleines Audio-Sample aus `sounds/` geladen.
-- Miau-Sample: „[Meow.ogg](https://commons.wikimedia.org/wiki/File:Meow.ogg)“
-  von Dcrosby (Dan Crosby), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/),
-  via Wikimedia Commons.
+- Miau-Samples (Wikimedia Commons / Freesound, 7 Stück, Auswahl nach Alter/Gewicht, im Code auf ~1,5 s begrenzt):
+  - „[Meow domestic cat.ogg](https://commons.wikimedia.org/wiki/File:Meow_domestic_cat.ogg)“ von Smser, [GFDL](http://www.gnu.org/copyleft/fdl.html)
+  - „[Felis silvestris catus.ogg](https://commons.wikimedia.org/wiki/File:Felis_silvestris_catus.ogg)“ von Jeanot, [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5)
+  - „[Meow of a Siamese cat - freemaster2.wav](https://commons.wikimedia.org/wiki/File:Meow_of_a_Siamese_cat_-_freemaster2.wav)“ von freemaster2 (Freesound), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.en)
+  - „[Meow of a pleading cat.oga](https://commons.wikimedia.org/wiki/File:Meow_of_a_pleading_cat.oga)“ von Heismark, Public Domain
+  - „[Miaulementcornisg.ogg](https://commons.wikimedia.org/wiki/File:Miaulementcornisg.ogg)“ von Ilpleuttoujours, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+  - „[NoTrip.ogg](https://commons.wikimedia.org/wiki/File:NoTrip.ogg)“ von Heismark, Public Domain
+  - „[Weibliche Britisch Kurzhaar will Futter C1277 MIAUEN.wav](https://commons.wikimedia.org/wiki/File:Weibliche_Britisch_Kurzhaar_will_Futter_C1277_MIAUEN.wav)“ von PantheraLeo1359531, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)
 
 ## Deployment (Raspberry Pi, lokal)
 

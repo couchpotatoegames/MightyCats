@@ -229,6 +229,7 @@
   .ability{margin-top:7px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:6px 8px;border-radius:12px;background:linear-gradient(120deg,#fff3c9,#ffe2ef);border:1px solid #ffdca8;color:#7a5a2b;font-size:.8rem;font-weight:700}
   .ability .eff{font-weight:700;color:#6a4a63;font-size:.78rem}
   .ability[hidden], .ability-empty{display:none}
+  .ability-goldcollar{background:linear-gradient(120deg,#fff6d6,#ffe9b0);border-color:#e6c35c;color:#6b4a00}
 
   .stage.silver{border:3px solid #bfc7d3;box-shadow:0 0 0 4px rgba(210,220,235,.22), 0 0 20px rgba(170,190,215,.16), 0 18px 40px -18px rgba(122,86,140,.35), 0 2px 0 rgba(255,255,255,.8) inset}
   .stage.gold{border:3px solid #efc75e;box-shadow:0 0 0 4px rgba(255,214,120,.22), 0 0 22px rgba(255,200,80,.18), 0 18px 40px -18px rgba(122,86,140,.35), 0 2px 0 rgba(255,255,255,.8) inset}
@@ -557,7 +558,7 @@
 
   function pickBackground(wesen) {
     if (wesen === "Straßenstreuner") return pick(["muelltonne", "muelleimer"]);
-    if (wesen === "Haudegen") return pick(["boxring", "gasse", "arena"]);
+    if (wesen === "Haudegen") return pick(["boxring", "dojo", "gasse", "keller", "arena"]);
     return pick(["wohnzimmer", "kueche", "bad", "buero"]);
   }
 
@@ -622,7 +623,7 @@
     return acc.head === key || acc.neck === key || acc.body === key || acc.hand === key || acc.face === key || acc.leg === key || (acc.extras && acc.extras.includes(key));
   }
 
-  function buildSVG({ pal, pattern, eyeColor, accent, accentDark, stage, age, accessories, build, clean, wesen, look, tattoo, poop, background, spaceCat }) {
+  function buildSVG({ pal, pattern, eyeColor, accent, accentDark, stage, age, accessories, build, clean, wesen, look, tattoo, poop, puddle, goldCollar, background, spaceCat }) {
     const acc = typeof accessories === "string" ? { head: (["bow","flower","baseballcap"].includes(accessories)?accessories:"none"), neck: (accessories==="scarf"||accessories==="bandana"?accessories:"none"), body:"none", hand:(["spraydose","ghettoblaster","baseballschlaeger","springmesser"].includes(accessories)?accessories:"none"), face:(["glasses","augenklappe"].includes(accessories)?accessories:"none"), leg:(accessories==="holzbein"?"holzbein":"none"), extras:[] } : (accessories || {head:"none",neck:"none",body:"none",hand:"none",face:"none",leg:"none",extras:[]});
     const cx = 160;
     look = look || wesenLook(wesen);
@@ -884,12 +885,19 @@
     // Halsband
     const neckY = headCY + 0.80 * headR;
     const halfNeck = 0.58 * headR;
+    const collarStroke = goldCollar ? "#d4a017" : accent;
+    const collarTagFill = goldCollar ? "#ffe08a" : "#ffd166";
+    const collarTagStroke = goldCollar ? "#b8890b" : "#e3a92e";
+    const collarTagShine = goldCollar ? "#fff6cf" : "#fff6cf";
+    const collarTagDot = goldCollar ? "#b8890b" : "#e3a92e";
+    const collarWidth = goldCollar ? 12 : 11;
     const collar = `
       <path d="M ${cx - halfNeck} ${neckY - 4} Q ${cx} ${neckY + 10} ${cx + halfNeck} ${neckY - 4}"
-            fill="none" stroke="${accent}" stroke-width="11" stroke-linecap="round"/>
-      <circle cx="${cx}" cy="${neckY + 11}" r="7.5" fill="#ffd166" stroke="#e3a92e" stroke-width="2"/>
-      <circle cx="${cx - 2}" cy="${neckY + 8.5}" r="1.8" fill="#fff6cf"/>
-      <circle cx="${cx}" cy="${neckY + 14}" r="1.6" fill="#e3a92e"/>
+            fill="none" stroke="${collarStroke}" stroke-width="${collarWidth}" stroke-linecap="round"/>
+      ${goldCollar ? `<path d="M ${cx - halfNeck + 2} ${neckY - 2} Q ${cx} ${neckY + 8} ${cx + halfNeck - 2} ${neckY - 2}" fill="none" stroke="#ffe8a3" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>` : ""}
+      <circle cx="${cx}" cy="${neckY + 11}" r="${goldCollar ? 8.2 : 7.5}" fill="${collarTagFill}" stroke="${collarTagStroke}" stroke-width="2"/>
+      <circle cx="${cx - 2}" cy="${neckY + 8.5}" r="1.8" fill="${collarTagShine}"/>
+      ${goldCollar ? `<path d="M ${cx - 2.5} ${neckY + 12.5} l 2.5 2.2 3.8 -4" fill="none" stroke="#8a6508" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>` : `<circle cx="${cx}" cy="${neckY + 14}" r="1.6" fill="${collarTagDot}"/>`}
     `;
 
     // Accessoires & Props (slot-basiert) vorbereitet oben in drawAccessory/collectAcc/Acc-Layern.
@@ -1014,12 +1022,29 @@
       }
     }
 
+    // Pfütze (manchmal, v.a. bei dreckigen Katzen)
+    let puddleLayer = "";
+    if (puddle) {
+      const py = bodyCY + bodyRY + 6;
+      const px = clamp(puddle.x || 60, 24, 296);
+      const ps = clamp(puddle.scale || 1, 0.55, 1.8);
+      const pa = clamp(puddle.alpha || 0.32, 0.18, 0.45);
+      puddleLayer = `<g transform="translate(${px},${py}) scale(${ps})" opacity="${pa}">
+        <ellipse cx="0" cy="0" rx="26" ry="7.5" fill="#d8c15a"/>
+        <ellipse cx="-2" cy="-0.5" rx="20" ry="5.4" fill="#ead46d" opacity=".75"/>
+        <path d="M -14 -1 C -8 -4, 4 -4, 12 0" fill="none" stroke="#fff7bf" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
+        <ellipse cx="8" cy="1.8" rx="5.5" ry="1.8" fill="#fff9cf" opacity=".22"/>
+      </g>`;
+    }
+
     // Kackhaufen (manchmal bei dreckig)
     let poopLayer = "";
     if (poop) {
-      const px = cx - bodyRX - 28;
+      const pObj = typeof poop === "object" ? poop : { scale: 1.45, x: cx - bodyRX - 28 };
+      const ps = clamp(pObj.scale || 1.45, 0.7, 2.4);
+      const px = clamp(pObj.x || (cx - bodyRX - 28), 20, 300);
       const py = bodyCY + bodyRY - 2;
-      poopLayer = `<g transform="translate(${px},${py}) scale(1.45)">
+      poopLayer = `<g transform="translate(${px},${py}) scale(${ps})">
         <ellipse cx="0" cy="5" rx="13" ry="4.5" fill="#6b4a2f" opacity=".22"/>
         <path d="M -12 4 q 2 -4 12 -4 q 10 0 12 4 q -2 3 -12 3 q -10 0 -12 -3 z" fill="#7a5230" stroke="#5a3a20" stroke-width="1.2"/>
         <path d="M -8.5 1 q 2.2 -4.5 8.5 -4.5 q 6.3 0 8.5 4.5 q -2.2 2.2 -8.5 2.2 q -6.3 0 -8.5 -2.2 z" fill="#8b5e34" stroke="#5a3a20" stroke-width="1.1"/>
@@ -1099,13 +1124,112 @@
         </g>`;
       }
       if (kind === "boxring") {
-        return `<g><rect x="0" y="0" width="320" height="340" fill="#f3ede6"/><rect x="0" y="220" width="320" height="120" fill="#d8c9b6"/><rect x="28" y="95" width="264" height="150" rx="8" fill="#caa97e" stroke="#9a7750" stroke-width="4"/><rect x="38" y="210" width="244" height="28" rx="4" fill="#b98f60"/><rect x="36" y="120" width="8" height="95" fill="#6e6e78"/><rect x="276" y="120" width="8" height="95" fill="#6e6e78"/><line x1="40" y1="135" x2="280" y2="135" stroke="#d44" stroke-width="4"/><line x1="40" y1="160" x2="280" y2="160" stroke="#e6e6e6" stroke-width="4"/><line x1="40" y1="185" x2="280" y2="185" stroke="#2f6fd6" stroke-width="4"/></g>`;
+        return `<g>
+          <rect x="0" y="0" width="320" height="340" fill="#efe3d4"/>
+          <rect x="0" y="0" width="320" height="120" fill="#d8c4ad" opacity=".45"/>
+          <rect x="0" y="222" width="320" height="118" fill="#cdb79a"/>
+          <g opacity=".35" fill="#bca07f"><rect x="10" y="236" width="34" height="10" rx="2"/><rect x="52" y="236" width="34" height="10" rx="2"/><rect x="94" y="236" width="34" height="10" rx="2"/><rect x="136" y="236" width="34" height="10" rx="2"/><rect x="178" y="236" width="34" height="10" rx="2"/><rect x="220" y="236" width="34" height="10" rx="2"/><rect x="262" y="236" width="34" height="10" rx="2"/></g>
+          <rect x="24" y="92" width="272" height="154" rx="10" fill="#c89c6b" stroke="#8e6842" stroke-width="4"/>
+          <rect x="34" y="102" width="252" height="134" rx="8" fill="#d7b487" stroke="#b48858" stroke-width="2"/>
+          <rect x="40" y="204" width="240" height="30" rx="5" fill="#b18456" stroke="#8e6842" stroke-width="2"/>
+          <path d="M 52 206 L 70 232 M 88 206 L 106 232 M 124 206 L 142 232 M 160 206 L 178 232 M 196 206 L 214 232 M 232 206 L 250 232" stroke="#9a7148" stroke-width="2" opacity=".45"/>
+          <g fill="#5f5f69" stroke="#45454d" stroke-width="2">
+            <rect x="30" y="98" width="10" height="124" rx="3"/><rect x="280" y="98" width="10" height="124" rx="3"/>
+            <rect x="30" y="98" width="12" height="12" rx="2" fill="#3f6ed8"/><rect x="278" y="98" width="12" height="12" rx="2" fill="#d44"/>
+            <rect x="30" y="210" width="12" height="12" rx="2" fill="#d44"/><rect x="278" y="210" width="12" height="12" rx="2" fill="#3f6ed8"/>
+          </g>
+          <g stroke-linecap="round">
+            <line x1="40" y1="128" x2="280" y2="128" stroke="#d44" stroke-width="4"/>
+            <line x1="40" y1="150" x2="280" y2="150" stroke="#ececec" stroke-width="4"/>
+            <line x1="40" y1="172" x2="280" y2="172" stroke="#2f6fd6" stroke-width="4"/>
+            <line x1="40" y1="128" x2="40" y2="204" stroke="#d7d7d7" stroke-width="2" opacity=".6"/>
+            <line x1="280" y1="128" x2="280" y2="204" stroke="#d7d7d7" stroke-width="2" opacity=".6"/>
+          </g>
+          <g opacity=".55"><circle cx="56" cy="52" r="7" fill="#ffe59a"/><circle cx="160" cy="44" r="7" fill="#ffe59a"/><circle cx="264" cy="52" r="7" fill="#ffe59a"/></g>
+        </g>`;
+      }
+      if (kind === "dojo") {
+        return `<g>
+          <rect x="0" y="0" width="320" height="340" fill="#efe7da"/>
+          <rect x="0" y="0" width="320" height="130" fill="#ddd0be" opacity=".55"/>
+          <rect x="0" y="225" width="320" height="115" fill="#d7c1a1"/>
+          <g stroke="#bfa989" stroke-width="2" opacity=".55">
+            <path d="M0 240 H320 M0 270 H320 M0 300 H320 M40 225 V340 M80 225 V340 M120 225 V340 M160 225 V340 M200 225 V340 M240 225 V340 M280 225 V340"/>
+          </g>
+          <rect x="18" y="48" width="284" height="120" rx="6" fill="#f5efe4" stroke="#b79c79" stroke-width="3"/>
+          <rect x="34" y="64" width="52" height="88" rx="3" fill="#efe2cc" stroke="#c1a985" stroke-width="2"/>
+          <rect x="234" y="64" width="52" height="88" rx="3" fill="#efe2cc" stroke="#c1a985" stroke-width="2"/>
+          <line x1="60" y1="64" x2="60" y2="152" stroke="#c1a985" stroke-width="2"/>
+          <line x1="260" y1="64" x2="260" y2="152" stroke="#c1a985" stroke-width="2"/>
+          <g>
+            <rect x="116" y="74" width="88" height="38" rx="4" fill="#fdf8f0" stroke="#c9b18e" stroke-width="2"/>
+            <path d="M132 86 h18 M132 93 h18 M132 100 h18 M168 86 c8 0 8 14 0 14 M168 86 h10 M168 100 h10" stroke="#2f2f2f" stroke-width="3" stroke-linecap="round" fill="none" opacity=".75"/>
+          </g>
+          <g fill="#c23b3b" opacity=".85"><rect x="24" y="36" width="18" height="56" rx="2"/><rect x="278" y="36" width="18" height="56" rx="2"/></g>
+          <g fill="#1f1f1f" opacity=".15"><ellipse cx="160" cy="304" rx="96" ry="18"/></g>
+        </g>`;
       }
       if (kind === "gasse") {
-        return `<g><rect x="0" y="0" width="320" height="340" fill="#7f8a96"/><rect x="0" y="0" width="110" height="250" fill="#8c7766"/><rect x="210" y="0" width="110" height="250" fill="#7a6859"/><rect x="0" y="230" width="320" height="110" fill="#6b7280"/><rect x="18" y="40" width="30" height="34" fill="#cfe7ff" opacity=".5"/><rect x="232" y="52" width="30" height="34" fill="#cfe7ff" opacity=".45"/><rect x="268" y="110" width="26" height="30" fill="#ffe9a8" opacity=".35"/></g>`;
+        return `<g>
+          <rect x="0" y="0" width="320" height="340" fill="#6f7b87"/>
+          <rect x="0" y="0" width="112" height="250" fill="#86715f" stroke="#6d594a" stroke-width="2"/>
+          <rect x="208" y="0" width="112" height="250" fill="#776354" stroke="#614f41" stroke-width="2"/>
+          <g stroke="#6a5645" stroke-width="2" opacity=".35">
+            <path d="M0 40 H112 M0 80 H112 M0 120 H112 M0 160 H112 M0 200 H112 M208 40 H320 M208 80 H320 M208 120 H320 M208 160 H320 M208 200 H320"/>
+            <path d="M28 0 V250 M56 0 V250 M84 0 V250 M236 0 V250 M264 0 V250 M292 0 V250"/>
+          </g>
+          <rect x="0" y="230" width="320" height="110" fill="#59616d"/>
+          <path d="M0 250 L320 250 M0 280 L320 280 M0 310 L320 310" stroke="#707986" stroke-width="2" opacity=".4"/>
+          <g fill="#cfe7ff" opacity=".45"><rect x="18" y="40" width="30" height="34" rx="2"/><rect x="58" y="96" width="28" height="32" rx="2"/><rect x="232" y="52" width="30" height="34" rx="2"/></g>
+          <rect x="268" y="110" width="26" height="30" fill="#ffe9a8" opacity=".4"/>
+          <g stroke="#4a3c33" stroke-width="4" fill="none" opacity=".65"><path d="M112 30 V220"/><path d="M208 30 V220"/><path d="M112 70 H208" opacity=".35"/></g>
+          <g opacity=".9"><rect x="118" y="164" width="34" height="56" rx="4" fill="#5b6b5f" stroke="#445148" stroke-width="2"/><rect x="114" y="156" width="42" height="10" rx="4" fill="#6d8071" stroke="#445148" stroke-width="2"/></g>
+          <g fill="#ff7eb3" opacity=".55"><path d="M224 150 l10 -18 10 18 -10 18z"/><rect x="150" y="64" width="20" height="6" rx="2" fill="#7be0ff"/></g>
+          <ellipse cx="182" cy="282" rx="28" ry="6" fill="#2f3842" opacity=".18"/>
+        </g>`;
+      }
+      if (kind === "keller") {
+        return `<g>
+          <rect x="0" y="0" width="320" height="340" fill="#6d7278"/>
+          <rect x="0" y="0" width="320" height="235" fill="#7a8087"/>
+          <g stroke="#656b72" stroke-width="2" opacity=".45">
+            <path d="M0 34 H320 M0 68 H320 M0 102 H320 M0 136 H320 M0 170 H320 M0 204 H320"/>
+            <path d="M32 0 V235 M64 0 V235 M96 0 V235 M128 0 V235 M160 0 V235 M192 0 V235 M224 0 V235 M256 0 V235 M288 0 V235"/>
+          </g>
+          <rect x="0" y="232" width="320" height="108" fill="#646a70"/>
+          <path d="M0 232 H320" stroke="#555b61" stroke-width="5"/>
+          <g stroke="#8c949d" stroke-width="5" fill="none" stroke-linecap="round" opacity=".75">
+            <path d="M24 20 V210"/><path d="M296 20 V210"/><path d="M24 52 H296"/><path d="M210 52 V120 H296"/>
+          </g>
+          <g fill="#50565d" stroke="#42484f" stroke-width="2">
+            <rect x="38" y="168" width="46" height="56" rx="3"/><rect x="88" y="182" width="38" height="42" rx="3" fill="#5a6067"/>
+            <rect x="232" y="174" width="54" height="50" rx="3"/>
+          </g>
+          <path d="M56 184 H66 M56 192 H74 M244 190 H274" stroke="#7b838c" stroke-width="2" opacity=".5"/>
+          <g>
+            <path d="M160 18 L132 66 H188 Z" fill="#444a51" stroke="#343a40" stroke-width="2"/>
+            <ellipse cx="160" cy="74" rx="20" ry="10" fill="#ffe9a6" opacity=".9"/>
+            <ellipse cx="160" cy="140" rx="70" ry="42" fill="#ffe9a6" opacity=".08"/>
+          </g>
+          <ellipse cx="160" cy="286" rx="88" ry="16" fill="#2f343a" opacity=".2"/>
+        </g>`;
       }
       if (kind === "arena") {
-        return `<g><rect x="0" y="0" width="320" height="340" fill="#e7d8c6"/><ellipse cx="160" cy="120" rx="150" ry="70" fill="#d8c3a8"/><rect x="0" y="210" width="320" height="130" fill="#d6b894"/><ellipse cx="160" cy="255" rx="120" ry="34" fill="#caa777" stroke="#b08957" stroke-width="3"/><rect x="20" y="150" width="280" height="10" fill="#b08957" opacity=".5"/></g>`;
+        return `<g>
+          <rect x="0" y="0" width="320" height="340" fill="#e8d7c2"/>
+          <ellipse cx="160" cy="118" rx="154" ry="74" fill="#d9c2a3"/>
+          <ellipse cx="160" cy="118" rx="128" ry="58" fill="#cfb38f" opacity=".55"/>
+          <g fill="#bfa07d" opacity=".55">
+            <rect x="24" y="88" width="18" height="12" rx="2"/><rect x="50" y="88" width="18" height="12" rx="2"/><rect x="76" y="88" width="18" height="12" rx="2"/>
+            <rect x="226" y="88" width="18" height="12" rx="2"/><rect x="252" y="88" width="18" height="12" rx="2"/><rect x="278" y="88" width="18" height="12" rx="2"/>
+          </g>
+          <rect x="0" y="208" width="320" height="132" fill="#d5b792"/>
+          <ellipse cx="160" cy="258" rx="126" ry="38" fill="#cba678" stroke="#ad8755" stroke-width="3"/>
+          <ellipse cx="160" cy="258" rx="98" ry="28" fill="#d8b789" stroke="#c49a66" stroke-width="2" opacity=".9"/>
+          <path d="M60 258 H260 M160 220 V296" stroke="#b9915d" stroke-width="2" opacity=".35"/>
+          <rect x="18" y="150" width="284" height="12" rx="4" fill="#ad8755" opacity=".55"/>
+          <g fill="#7a5a36" opacity=".35"><circle cx="48" cy="68" r="4"/><circle cx="70" cy="64" r="4"/><circle cx="250" cy="64" r="4"/><circle cx="272" cy="68" r="4"/></g>
+        </g>`;
       }
       if (kind === "wohnzimmer") {
         return `<g><rect x="0" y="0" width="320" height="240" fill="#f8efe6"/><rect x="0" y="230" width="320" height="110" fill="#d9c7b3"/><rect x="30" y="60" width="90" height="70" fill="#dff1ff" stroke="#b7d3ea" stroke-width="4"/><line x1="75" y1="60" x2="75" y2="130" stroke="#b7d3ea" stroke-width="3"/><line x1="30" y1="95" x2="120" y2="95" stroke="#b7d3ea" stroke-width="3"/><rect x="190" y="120" width="100" height="70" rx="12" fill="#8fb8d6"/><rect x="150" y="90" width="18" height="100" fill="#b08968"/><ellipse cx="159" cy="88" rx="34" ry="18" fill="#f4cfa1"/></g>`;
@@ -1360,6 +1484,7 @@
     ${scruffLayer}
 
     ${handAcc}
+    ${puddleLayer}
     ${poopLayer}
     ${sparkle}
   </g>
@@ -1439,10 +1564,25 @@
     const accessories = pickAccessories(base.wesen, look);
     const tattoo = (base.wesen === "Straßenstreuner" || base.wesen === "Haudegen") && Math.random() < 0.45
       ? pick(["star", "bolt", "heart", "skull", "stripe"]) : null;
-    const poop = base.clean.dirt >= 2 && Math.random() < 0.4;
+    const gewicht = (base.stats && base.stats.gewicht) || 4;
+    let poop = null;
+    if (base.clean.dirt >= 2 && Math.random() < 0.4) {
+      const tier = gewicht > 7 ? "riesig" : gewicht > 4.5 ? "groß" : gewicht > 2.5 ? "mittel" : "klein";
+      const baseScale = tier === "riesig" ? 2.0 : tier === "groß" ? 1.55 : tier === "mittel" ? 1.2 : 0.9;
+      const scale = baseScale + (Math.random() - 0.5) * 0.12;
+      const x = 28 + Math.random() * 264;
+      poop = { scale, tier, x, y: 0 };
+    }
+    let puddle = null;
+    const puddleChance = base.clean.dirt >= 2 ? 0.38 : base.clean.dirt >= 1 ? 0.18 : 0.06;
+    if (Math.random() < puddleChance) {
+      const pScale = clamp(0.7 + (gewicht / 10) * 0.7 + (Math.random() - 0.5) * 0.25, 0.55, 1.6);
+      puddle = { scale: pScale, x: 32 + Math.random() * 256, alpha: 0.28 + Math.random() * 0.16 };
+    }
+    const goldCollar = !!base.goldCollar;
     const spaceCat = !!(base.stats && base.stats.ability && base.stats.ability.id === "weltraumkatze");
     const background = spaceCat ? "weltraum" : pickBackground(base.wesen);
-    return { pal, pattern, eyeColor, accent, accentDark, accessories, tattoo, look, poop, background, spaceCat };
+    return { pal, pattern, eyeColor, accent, accentDark, accessories, tattoo, look, poop, puddle, goldCollar, background, spaceCat };
   }
 
   function buildCatVisual(base, visuals) {
@@ -1461,6 +1601,8 @@
       look: visuals.look,
       tattoo: visuals.tattoo,
       poop: visuals.poop,
+      puddle: visuals.puddle,
+      goldCollar: visuals.goldCollar,
       background: visuals.background,
       spaceCat: visuals.spaceCat
     });
@@ -1495,7 +1637,8 @@
     `;
     if (catFact) catFact.textContent = fact;
 
-    renderSteckbrief(base.stats);
+    base.goldCollar = !!visuals.goldCollar;
+    renderSteckbrief(base.stats, base.goldCollar);
     spawnHearts();
   }
 
@@ -1506,7 +1649,7 @@
     renderCat(currentCat.base, visuals);
   }
 
-  function computeStats({ age, stage, build, wesen, clean, gender, status }) {
+  function computeStats({ age, stage, build, wesen, clean, gender, status, goldCollar = false }) {
     const mult = statusMultiplier(status);
     const vol = build.size * build.w * build.h;
 
@@ -1591,8 +1734,8 @@
       else { const k = ["strength","endurance","speed"].find(x=>base[x]>1); base[k]-=1; sum--; }
     }
 
-    // Sonderfähigkeit (danach, eingerechnet & markiert)
-    const ability = rollAbility(wesen, status);
+    // Sonderfähigkeit (danach, eingerechnet & markiert); Goldhalsband ersetzt Spezialfähigkeit
+    const ability = goldCollar ? null : rollAbility(wesen, status);
     const bonusVals = { speed: 0, endurance: 0, strength: 0 };
     if (ability && ability.mod) {
       bonusVals.speed = ability.mod.speed || 0;
@@ -1695,7 +1838,7 @@
   }
 
 
-  function renderSteckbrief(stats) {
+  function renderSteckbrief(stats, goldCollar = false) {
     if (!steckbrief) return;
     if (!stats) { steckbrief.hidden = true; steckbrief.innerHTML = ""; return; }
     const status = stats.status || (stats.isGold ? "gold" : "normal");
@@ -1740,6 +1883,13 @@
         </div>`;
     }
 
+    const goldCollarHtml = goldCollar ? `
+        <div class="ability ability-goldcollar">
+          <div>★ Goldhalsband: Bestechung</div>
+          <div class="eff">Besteche eine Katze aus der Spielrunde. Die genannte Katze spielt in der aktuellen Runde nicht mit.</div>
+        </div>` : "";
+    if (goldCollar && !stats.ability) abilityHtml = "";
+
     const badge = status === "gold"
       ? `<span class="rarity-badge gold">★ GOLD ×1,5</span>`
       : status === "silver"
@@ -1758,6 +1908,7 @@
         ${statRow("Stärke", "strength")}
       </div>
       ${abilityHtml}
+      ${goldCollarHtml}
     `;
     steckbrief.hidden = false;
   }
@@ -1777,8 +1928,22 @@
 
   const WESEN = ["schüchtern", "frech", "trollig", "faul", "unruhig", "ängstlich", "Haudegen", "Straßenstreuner"];
 
+  const SPACE_TITLES = ["Captain", "Commander", "Specialist", "Chief", "Officer", "Lieutenant", "Admiral", "Pilot", "Navigator"];
+
+  function applySpaceTitle(name, isSpaceCat) {
+    if (!isSpaceCat) return name;
+    const clean = (name || "").trim();
+    if (SPACE_TITLES.some((t) => clean.toLowerCase().startsWith(t.toLowerCase() + " "))) return clean.slice(0, 24);
+    const title = pick(SPACE_TITLES);
+    const baseName = clean || "Mimi";
+    const combined = `${title} ${baseName}`.trim();
+    if (combined.length <= 24) return combined;
+    const shortBase = baseName.slice(0, Math.max(1, 24 - title.length - 1)).trim();
+    return `${title} ${shortBase}`.trim().slice(0, 24);
+  }
+
   function generate(input) {
-    const name = (input.name || "").trim().slice(0, 24) || "Mimi";
+    let name = (input.name || "").trim().slice(0, 24) || "Mimi";
     const age = Math.min(25, Math.max(0, Number(input.age) || 0));
     const gender = input.gender || "w";
     const wesen = WESEN.includes(input.wesen) ? input.wesen : pick(WESEN);
@@ -1788,10 +1953,13 @@
     const build = pickBuild(age, wesen);
     const clean = pickCleanliness(wesen);
     const status = rollStatus();
-    const stats = computeStats({ age, stage, build, wesen, clean, gender, status });
+    const goldCollar = (wesen !== "Haudegen" && wesen !== "Straßenstreuner") && Math.random() < 0.06;
+    const stats = computeStats({ age, stage, build, wesen, clean, gender, status, goldCollar });
+    const isSpaceCat = !!(stats && stats.ability && stats.ability.id === "weltraumkatze");
+    name = applySpaceTitle(name, isSpaceCat);
     const audioProfile = computeAudioProfile({ stage, build, wesen, stats, name });
 
-    const base = { name, age, gender, wesen, ageInfo, stage, build, clean, status, isGold: status === "gold", stats, audioProfile };
+    const base = { name, age, gender, wesen, ageInfo, stage, build, clean, status, isGold: status === "gold", goldCollar, stats, audioProfile };
     const visuals = rollVisuals(base);
     renderCat(base, visuals);
   }
@@ -1987,26 +2155,76 @@
     lfo2.stop(now + dur + 0.05);
   }
 
-  // Echtes Miau-Sample (Wikimedia Commons, CC BY-SA 3.0, Dan Crosby/Dcrosby)
-  const meowSample = (typeof Audio !== "undefined") ? new Audio() : null;
-  if (meowSample) {
-    meowSample.preload = "auto";
-    meowSample.src = meowSample.canPlayType('audio/ogg; codecs="vorbis"') ? "sounds/meow.ogg" : "sounds/meow.mp3";
+  // Miau-Samples (7 Sounds, ca. 1.5s; Wikimedia Commons; Quellen/Lizenzen siehe README)
+  // Auswahl nach Alter/Gewicht, nicht nach Wesen.
+  const MEOW_SOUND_DEFS = {
+    domestic:   { srcs: ["sounds/meow-domestic.ogg"], baseRate: 1.0, baseVol: 0.84 },
+    felis:      { srcs: ["sounds/meow-felis.ogg"], baseRate: 1.0, baseVol: 0.86 },
+    siamese:    { srcs: ["sounds/meow-siamese.wav", "sounds/meow-felis.ogg"], baseRate: 1.0, baseVol: 0.88 },
+    pleading:   { srcs: ["sounds/meow-pleading.ogg", "sounds/meow-domestic.ogg"], baseRate: 1.0, baseVol: 0.84 },
+    miaulement: { srcs: ["sounds/meow-miaulement.ogg", "sounds/meow-felis.ogg"], baseRate: 1.0, baseVol: 0.85 },
+    notrip:     { srcs: ["sounds/meow-notrip.ogg", "sounds/meow-domestic.ogg"], baseRate: 1.0, baseVol: 0.84 },
+    britisch:   { srcs: ["sounds/meow-britisch.wav", "sounds/meow-felis.ogg"], baseRate: 1.0, baseVol: 0.9 }
+  };
+
+  function pickMeowSound({ age = 4, gewicht = 4, stage = "adult" }) {
+    const a = Number(age) || 0;
+    const g = Number(gewicht) || 4;
+    // Jung/leicht: hellere, kürzere Sounds. Alt/schwer: tiefere, kräftigere Sounds.
+    if (a < 1 || (stage === "kitten")) return { sound: "siamese", rate: 1.12, vol: 0.80, dur: 1400 };
+    if (a < 3) return { sound: g < 3.5 ? "miaulement" : "siamese", rate: 1.05, vol: 0.84, dur: 1450 };
+    if (a < 8) {
+      if (g < 3.5) return { sound: "miaulement", rate: 1.0, vol: 0.86, dur: 1500 };
+      if (g < 6) return { sound: "domestic", rate: 1.0, vol: 0.88, dur: 1500 };
+      return { sound: "felis", rate: 0.96, vol: 0.92, dur: 1500 };
+    }
+    if (a < 12) {
+      if (g < 4.5) return { sound: "pleading", rate: 0.96, vol: 0.84, dur: 1500 };
+      if (g < 7) return { sound: "notrip", rate: 0.94, vol: 0.88, dur: 1500 };
+      return { sound: "britisch", rate: 0.93, vol: 0.92, dur: 1500 };
+    }
+    // Senior
+    if (g < 4.5) return { sound: "pleading", rate: 0.90, vol: 0.80, dur: 1550 };
+    if (g < 7) return { sound: "notrip", rate: 0.88, vol: 0.86, dur: 1550 };
+    return { sound: "britisch", rate: 0.86, vol: 0.92, dur: 1550 };
+  }
+  const meowSamples = {};
+  function getMeowSample(key) {
+    if (typeof Audio === "undefined") return null;
+    if (meowSamples[key]) return meowSamples[key];
+    const def = MEOW_SOUND_DEFS[key] || MEOW_SOUND_DEFS.domestic;
+    const a = new Audio();
+    a.preload = "auto";
+    const src = (def.srcs || []).find((s) => {
+      if (s.endsWith(".ogg")) return a.canPlayType('audio/ogg; codecs="vorbis"');
+      if (s.endsWith(".wav")) return a.canPlayType("audio/wav");
+      if (s.endsWith(".mp3")) return a.canPlayType("audio/mpeg");
+      return true;
+    }) || (def.srcs && def.srcs[0]) || "sounds/meow-domestic.ogg";
+    a.src = src;
+    meowSamples[key] = a;
+    return a;
   }
 
-  function playMeow(profile) {
+  function playMeow(profile, base) {
     const m = (profile && profile.meow) || { base: 520, gain: 0.11 };
-    const rate = clamp((m.base || 520) / 520, 0.7, 1.6);
-    const vol = clamp(((m.gain || 0.11) / 0.11) * 0.85, 0.2, 1);
+    const b = base || {};
+    const stats = b.stats || {};
+    const cfg = pickMeowSound({ age: b.age, gewicht: stats.gewicht, stage: b.stage });
+    const sample = getMeowSample(cfg.sound);
+    const profileRate = clamp((m.base || 520) / 520, 0.75, 1.45);
+    const rate = clamp(profileRate * (cfg.rate || 1), 0.6, 1.7);
+    const vol = clamp((((m.gain || 0.11) / 0.11) * 0.85) * (cfg.vol || 0.85), 0.18, 1);
+    const durMs = clamp((cfg.dur || 1500) / Math.max(rate, 0.7), 900, 1800);
     const svg = scene.querySelector("svg");
     if (svg) {
       svg.classList.add("meowing");
       if (meowTimer) clearTimeout(meowTimer);
-      meowTimer = setTimeout(() => { if (svg.classList) svg.classList.remove("meowing"); meowTimer = null; }, 650);
+      meowTimer = setTimeout(() => { if (svg.classList) svg.classList.remove("meowing"); meowTimer = null; }, Math.round(durMs));
     }
     try {
-      if (!meowSample) return;
-      const a = meowSample.cloneNode();
+      if (!sample) return;
+      const a = sample.cloneNode();
       a.playbackRate = rate;
       if ("preservesPitch" in a) a.preservesPitch = false;
       else if ("mozPreservesPitch" in a) a.mozPreservesPitch = false;
@@ -2017,6 +2235,7 @@
       });
       const p = a.play();
       if (p && p.catch) p.catch(() => {});
+      setTimeout(() => { try { a.pause(); a.currentTime = 0; } catch (e) {} }, Math.round(durMs) + 80);
     } catch (err) {
       console.error("Miau nicht verfügbar", err);
     }
@@ -2113,7 +2332,7 @@
     purrIntensity = 0.8;
     scene.style.touchAction = "";
     if (wasTap && e && e.type === "pointerup" && isInCatZone(e)) {
-      try { playMeow(currentCat && currentCat.base && currentCat.base.audioProfile); } catch (err) { console.error("Audio nicht verfügbar", err); }
+      try { playMeow(currentCat && currentCat.base && currentCat.base.audioProfile, currentCat && currentCat.base); } catch (err) { console.error("Audio nicht verfügbar", err); }
     }
   };
   scene.addEventListener("pointerup", stopPet);
@@ -2123,7 +2342,7 @@
 
   const meowBtn = $("#meow");
   if (meowBtn) meowBtn.addEventListener("click", () => {
-    try { playMeow(currentCat && currentCat.base && currentCat.base.audioProfile); } catch (err) { console.error("Audio nicht verfügbar", err); }
+    try { playMeow(currentCat && currentCat.base && currentCat.base.audioProfile, currentCat && currentCat.base && currentCat.base.wesen); } catch (err) { console.error("Audio nicht verfügbar", err); }
   });
 
   // ---------- UI: Tipp & Spielmodus ----------

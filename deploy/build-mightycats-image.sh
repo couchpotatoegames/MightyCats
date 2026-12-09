@@ -408,8 +408,6 @@ EOF
 # Ensure the data dir exists as a mountpoint in overlay upper handling; also give pi access
 mkdir -p "$ROOT/var/lib/mightycats/app/releases" "$ROOT/var/lib/mightycats/app/inbox"
 chown -R 1000:1000 "$ROOT/var/lib/mightycats" || true
-# Also set ownership on the actual data partition contents
-chown -R 1000:1000 "$WORK/dataroot" || true
 
 # Symlink for app-friendly path (app can use data/ in repo or this system path)
 ln -sfn /var/lib/mightycats "$ROOT/home/pi/katzen-generator/data"

@@ -7,9 +7,7 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>Mighty Cats 🐾</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<!-- Fonts lokal/fallback: offline-faehig (Baloo 2 falls lokal vorhanden, sonst Systemschrift) -->
 <style>
   :root{
     --pink:#ff7fa8;
@@ -205,6 +203,21 @@
   }
   .cat-fact:empty{display:none}
 
+  .info-card{position:relative;z-index:1;width:100%;max-width:420px;margin:10px auto 0;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9);text-align:left}
+  .info-card h3{margin:0 0 8px;font-size:.9rem;color:#6d5d78}
+  .info-row{font-size:.8rem;color:#6f607a;margin:4px 0;word-break:break-word}
+  .info-row b{color:var(--ink)}
+  .info-row a{color:#8f6fb0}
+  .update-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .btn-small{font:inherit;font-weight:700;font-size:.82rem;border:0;cursor:pointer;border-radius:12px;padding:9px 12px;color:#fff;background:linear-gradient(120deg,#ff7fa8,#ffa470);box-shadow:0 10px 18px -14px rgba(255,111,150,.9)}
+  .btn-small.ghost{background:#fff;color:#6d5d78;border:2px solid #ffe3ee;box-shadow:none}
+  .btn-small:disabled{opacity:.6;cursor:wait}
+  .update-status{margin-top:8px;font-size:.78rem;color:#6f607a;min-height:1.2em;white-space:pre-wrap}
+  .update-status.err{color:#b04a5a}
+  .update-status.ok{color:#4a8a5e}
+  .file-label{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;color:#6d5d78;background:#fff;border:2px dashed #f0d7e5;border-radius:12px;padding:9px 12px;cursor:pointer}
+  .file-label input{display:none}
+
   .steckbrief{position:relative;z-index:1;width:100%;max-width:420px;margin:6px auto 0;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9)}
   .steckbrief[hidden]{display:none}
   .steckbrief h3{margin:0 0 6px;font-size:.86rem;letter-spacing:.2px;color:#6d5d78;display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -329,7 +342,11 @@
   <header>
     <h1><span class="grad">Mighty Cats</span> <svg class="ico paw" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><ellipse cx="7.2" cy="7.8" rx="2.5" ry="3"/><ellipse cx="12" cy="6.2" rx="2.6" ry="3.2"/><ellipse cx="16.8" cy="7.8" rx="2.5" ry="3"/><ellipse cx="4.4" cy="13" rx="2" ry="2.4" transform="rotate(-28 4.4 13)"/><ellipse cx="19.6" cy="13" rx="2" ry="2.4" transform="rotate(28 19.6 13)"/><path d="M12 11.2c3.3 0 5.9 2.4 5.9 5.1 0 2.2-1.6 3.4-3.6 3.4-.9 0-1.6-.3-2.3-.3-.7 0-1.4.3-2.3.3-2 0-3.6-1.2-3.6-3.4 0-2.7 2.6-5.1 5.9-5.1z"/></g></svg> <button type="button" id="gameModeBtn" class="game-mode-btn" aria-pressed="false" title="Spielmodus ein/aus"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="5" y="3.5" width="11" height="15" rx="2.2"/><rect x="8" y="5.5" width="11" height="15" rx="2.2" fill="currentColor" fill-opacity=".08"/></g></svg><span>Spielmodus</span></button></h1>
     <p>Name, Alter, Geschlecht, Wesen eingeben – und deine Katze wird gezeichnet. Name und Alter prägen ihr Aussehen.</p>
-    <a class="qr-link" href="qr.html">QR-Code zum Teilen</a>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a class="qr-link" href="anleitung.html">Anleitung</a>
+      <a class="qr-link" href="qr.html">QR-Code zum Teilen</a>
+      <a class="qr-link" href="#update" id="updateLink">Info &amp; Update</a>
+    </div>
   </header>
 
   <div class="layout">
@@ -405,6 +422,25 @@
       </div>
       <div class="toolbar" id="toolbar" hidden></div>
       <div class="cat-fact" id="catFact" aria-live="polite"></div>
+
+      <div class="info-card" id="updateCard">
+        <h3>Info &amp; Update</h3>
+        <div class="info-row"><b>Version:</b> <span id="updVersion">–</span> <span id="updSource" style="color:#8a7c93"></span></div>
+        <div class="info-row"><b>Update-Paket laden (auf dem Handy):</b><br><a id="updUrlLink" href="#" target="_blank" rel="noopener">–</a></div>
+        <div class="info-row" style="color:#8a7c93;font-size:.76rem">So geht's: 1) Link am Handy öffnen &amp; Paket herunterladen. 2) Mit MightyCats verbinden. 3) Hier die Datei auswählen &amp; einspielen. (Im MightyCats-WLAN hat der Pi kein Internet – deshalb vorher laden.)</div>
+        <div class="update-actions">
+          <label class="file-label">Paket auswählen
+            <input type="file" id="updFile" accept=".zip,application/zip">
+          </label>
+          <button type="button" class="btn-small" id="updInstallBtn" disabled>Update einspielen</button>
+        </div>
+        <div class="update-actions">
+          <button type="button" class="btn-small ghost" id="updRollbackBtn">Vorherige Version</button>
+          <button type="button" class="btn-small ghost" id="updFactoryBtn">Werkversion</button>
+          <button type="button" class="btn-small ghost" id="updRefreshBtn">Status aktualisieren</button>
+        </div>
+        <div class="update-status" id="updStatus"></div>
+      </div>
     </section>
   </div>
 </div>
@@ -606,6 +642,7 @@
       if (Math.random() < 0.28) acc.face = "augenklappe";
       if (acc.face === "augenklappe" && look && look.blackEye) acc.face = Math.random() < 0.5 ? "none" : acc.face;
       if (Math.random() < 0.22) acc.leg = "holzbein";
+      if (Math.random() < 0.22) acc.neck = "rosaSeide";
       if (Math.random() < 0.15) acc.extras.push("soap");
       return acc;
     }
@@ -623,7 +660,7 @@
     return acc.head === key || acc.neck === key || acc.body === key || acc.hand === key || acc.face === key || acc.leg === key || (acc.extras && acc.extras.includes(key));
   }
 
-  function buildSVG({ pal, pattern, eyeColor, accent, accentDark, stage, age, accessories, build, clean, wesen, look, tattoo, poop, puddle, goldCollar, background, spaceCat }) {
+  function buildSVG({ pal, pattern, eyeColor, accent, accentDark, stage, age, accessories, build, clean, wesen, look, tattoo, poop, puddle, goldCollar, background, spaceCat, gewicht = 4 }) {
     const acc = typeof accessories === "string" ? { head: (["bow","flower","baseballcap"].includes(accessories)?accessories:"none"), neck: (accessories==="scarf"||accessories==="bandana"?accessories:"none"), body:"none", hand:(["spraydose","ghettoblaster","baseballschlaeger","springmesser"].includes(accessories)?accessories:"none"), face:(["glasses","augenklappe"].includes(accessories)?accessories:"none"), leg:(accessories==="holzbein"?"holzbein":"none"), extras:[] } : (accessories || {head:"none",neck:"none",body:"none",hand:"none",face:"none",leg:"none",extras:[]});
     const cx = 160;
     look = look || wesenLook(wesen);
@@ -638,6 +675,10 @@
     if (stage === "kitten") { headR *= 1.03; bodyRX *= 0.94; bodyRY *= 0.94; }
     if (stage === "senior") { headR *= 0.98; }
     if (build.key === "drahtig") { bodyCY += 2; headCY -= 1; }
+    const weightFactor = clamp((Number(gewicht) - 4) / 7, -0.2, 1.15);
+    bodyRX *= 1 + weightFactor * 0.20;
+    bodyRY *= 1 + weightFactor * 0.12;
+    bodyCY += weightFactor * 3;
 
     const fur = pal.fur, dark = pal.dark, light = pal.light;
     const eyeScaleBase = stage === "kitten" ? 1.20 : stage === "young" ? 1.08 : stage === "senior" ? 0.92 : stage === "mature" ? 0.96 : 1.0;
@@ -1071,8 +1112,39 @@
       </g>
     `;
 
-    function renderBackground(kind) {
+    function renderBackground(kind, opts = {}) {
       if (!kind) return "";
+      const clean = opts.clean || { dirt: 0 };
+      const isDirty = (clean.dirt || 0) > 0;
+      const haudegenProp = (() => {
+        const r = Math.random();
+        if (r < 0.34) {
+          return '<g><line x1="276" y1="6" x2="276" y2="26" stroke="#444" stroke-width="3.5"/><rect x="264" y="26" width="24" height="116" rx="12" fill="#cc4444" stroke="#8b2f2f" stroke-width="2.4"/><rect x="264" y="48" width="24" height="12" fill="#a83232" opacity=".35"/><rect x="264" y="92" width="24" height="12" fill="#a83232" opacity=".35"/></g>';
+        }
+        if (r < 0.67) {
+          return '<g><path d="M 42 330 Q 96 298 150 330 Q 176 346 206 324" fill="none" stroke="#e85d5d" stroke-width="4.5" stroke-linecap="round" opacity=".9"/><rect x="34" y="322" width="12" height="16" rx="4" fill="#5b4a42" stroke="#3e332d" stroke-width="1.5"/><rect x="202" y="316" width="12" height="16" rx="4" fill="#5b4a42" stroke="#3e332d" stroke-width="1.5"/></g>';
+        }
+        return '<g><g transform="translate(232 304) rotate(-18)"><rect x="0" y="10" width="18" height="10" rx="4" fill="#b33" stroke="#7f2222" stroke-width="1.8"/><rect x="1" y="0" width="20" height="18" rx="8" fill="#d64545" stroke="#8b2f2f" stroke-width="2"/><ellipse cx="18" cy="8" rx="5" ry="4.5" fill="#d64545" stroke="#8b2f2f" stroke-width="1.8"/><path d="M4 6 h10" stroke="#f0b0b0" stroke-width="1.5" stroke-linecap="round" opacity=".55"/></g><g transform="translate(258 300) rotate(12)"><rect x="0" y="10" width="18" height="10" rx="4" fill="#b33" stroke="#7f2222" stroke-width="1.8"/><rect x="-2" y="0" width="20" height="18" rx="8" fill="#d64545" stroke="#8b2f2f" stroke-width="2"/><ellipse cx="1" cy="8" rx="5" ry="4.5" fill="#d64545" stroke="#8b2f2f" stroke-width="1.8"/><path d="M2 6 h10" stroke="#f0b0b0" stroke-width="1.5" stroke-linecap="round" opacity=".55"/></g></g>';
+      })();
+      const normalToy = (() => {
+        const r = Math.random();
+        if (r < 0.35) {
+          return '<g><circle cx="268" cy="300" r="7" fill="#ff8fa3" stroke="#e06b84" stroke-width="1.5"/><circle cx="265" cy="297" r="2" fill="rgba(255,255,255,.45)"/></g>';
+        }
+        if (r < 0.60) {
+          return '<g><ellipse cx="266" cy="302" rx="8" ry="5" fill="#9aa6b2" stroke="#7d8792" stroke-width="1.4"/><circle cx="260" cy="298" r="3.2" fill="#9aa6b2" stroke="#7d8792" stroke-width="1.2"/><path d="M257 296 l-2 -3 M259 295 l0 -4" stroke="#7d8792" stroke-width="1.2" stroke-linecap="round"/><path d="M273 304 q4 2 6 -1" fill="none" stroke="#7d8792" stroke-width="1.2" stroke-linecap="round"/></g>';
+        }
+        if (r < 0.80) {
+          return '<g><line x1="252" y1="314" x2="284" y2="282" stroke="#8b6a4a" stroke-width="2.2" stroke-linecap="round"/><path d="M284 282 q8 -10 14 -4" fill="none" stroke="#c9cdd3" stroke-width="1.6" stroke-linecap="round"/><g fill="#d8b08c" stroke="#b07d52" stroke-width="1"><path d="M297 280 l4 -2 2 4 -4 2z"/><path d="M300 286 l4 -1 1 4 -4 1z"/><path d="M294 286 l3 -3 3 3 -3 3z"/></g></g>';
+        }
+        return '';
+      })();
+      const normalLitter = (() => {
+        if (Math.random() >= 0.25) return '';
+        const used = !isDirty && Math.random() < 0.55;
+        const fill = used ? '<g opacity=".55"><circle cx="36" cy="301" r="2.8" fill="#b59a7a"/><circle cx="45" cy="304" r="2.4" fill="#c2a889"/><circle cx="55" cy="302" r="2.6" fill="#ad9272"/><circle cx="50" cy="307" r="1.8" fill="#bda287"/></g>' : '';
+        return `<g><path d="M12 294 h68 l-8 24 H20 z" fill="#d7dde5" stroke="#98a6b3" stroke-width="2.2" stroke-linejoin="round"/><path d="M18 294 l6 -12 h52 l6 12" fill="#e5ebf1" stroke="#98a6b3" stroke-width="2" stroke-linejoin="round"/><path d="M80 294 l10 -6 -2 22 -8 8 z" fill="#c9d3dc" stroke="#98a6b3" stroke-width="1.8" stroke-linejoin="round"/><rect x="24" y="297" width="44" height="10" rx="3" fill="#c3ced8"/>${fill}</g>`;
+      })();
       if (kind === "muelltonne") {
         return `<g opacity=".98">
           <rect x="0" y="0" width="320" height="340" fill="#e9eef2"/>
@@ -1124,6 +1196,7 @@
         </g>`;
       }
       if (kind === "boxring") {
+        const prop = haudegenProp;
         return `<g>
           <rect x="0" y="0" width="320" height="340" fill="#efe3d4"/>
           <rect x="0" y="0" width="320" height="120" fill="#d8c4ad" opacity=".45"/>
@@ -1146,9 +1219,11 @@
             <line x1="280" y1="128" x2="280" y2="204" stroke="#d7d7d7" stroke-width="2" opacity=".6"/>
           </g>
           <g opacity=".55"><circle cx="56" cy="52" r="7" fill="#ffe59a"/><circle cx="160" cy="44" r="7" fill="#ffe59a"/><circle cx="264" cy="52" r="7" fill="#ffe59a"/></g>
+          ${prop}
         </g>`;
       }
       if (kind === "dojo") {
+        const prop = haudegenProp;
         return `<g>
           <rect x="0" y="0" width="320" height="340" fill="#efe7da"/>
           <rect x="0" y="0" width="320" height="130" fill="#ddd0be" opacity=".55"/>
@@ -1167,9 +1242,11 @@
           </g>
           <g fill="#c23b3b" opacity=".85"><rect x="24" y="36" width="18" height="56" rx="2"/><rect x="278" y="36" width="18" height="56" rx="2"/></g>
           <g fill="#1f1f1f" opacity=".15"><ellipse cx="160" cy="304" rx="96" ry="18"/></g>
+          ${prop}
         </g>`;
       }
       if (kind === "gasse") {
+        const prop = haudegenProp;
         return `<g>
           <rect x="0" y="0" width="320" height="340" fill="#6f7b87"/>
           <rect x="0" y="0" width="112" height="250" fill="#86715f" stroke="#6d594a" stroke-width="2"/>
@@ -1186,9 +1263,11 @@
           <g opacity=".9"><rect x="118" y="164" width="34" height="56" rx="4" fill="#5b6b5f" stroke="#445148" stroke-width="2"/><rect x="114" y="156" width="42" height="10" rx="4" fill="#6d8071" stroke="#445148" stroke-width="2"/></g>
           <g fill="#ff7eb3" opacity=".55"><path d="M224 150 l10 -18 10 18 -10 18z"/><rect x="150" y="64" width="20" height="6" rx="2" fill="#7be0ff"/></g>
           <ellipse cx="182" cy="282" rx="28" ry="6" fill="#2f3842" opacity=".18"/>
+          ${prop}
         </g>`;
       }
       if (kind === "keller") {
+        const prop = haudegenProp;
         return `<g>
           <rect x="0" y="0" width="320" height="340" fill="#6d7278"/>
           <rect x="0" y="0" width="320" height="235" fill="#7a8087"/>
@@ -1212,9 +1291,11 @@
             <ellipse cx="160" cy="140" rx="70" ry="42" fill="#ffe9a6" opacity=".08"/>
           </g>
           <ellipse cx="160" cy="286" rx="88" ry="16" fill="#2f343a" opacity=".2"/>
+          ${prop}
         </g>`;
       }
       if (kind === "arena") {
+        const prop = haudegenProp;
         return `<g>
           <rect x="0" y="0" width="320" height="340" fill="#e8d7c2"/>
           <ellipse cx="160" cy="118" rx="154" ry="74" fill="#d9c2a3"/>
@@ -1229,19 +1310,28 @@
           <path d="M60 258 H260 M160 220 V296" stroke="#b9915d" stroke-width="2" opacity=".35"/>
           <rect x="18" y="150" width="284" height="12" rx="4" fill="#ad8755" opacity=".55"/>
           <g fill="#7a5a36" opacity=".35"><circle cx="48" cy="68" r="4"/><circle cx="70" cy="64" r="4"/><circle cx="250" cy="64" r="4"/><circle cx="272" cy="68" r="4"/></g>
+          ${prop}
         </g>`;
       }
       if (kind === "wohnzimmer") {
-        return `<g><rect x="0" y="0" width="320" height="240" fill="#f8efe6"/><rect x="0" y="230" width="320" height="110" fill="#d9c7b3"/><rect x="30" y="60" width="90" height="70" fill="#dff1ff" stroke="#b7d3ea" stroke-width="4"/><line x1="75" y1="60" x2="75" y2="130" stroke="#b7d3ea" stroke-width="3"/><line x1="30" y1="95" x2="120" y2="95" stroke="#b7d3ea" stroke-width="3"/><rect x="190" y="120" width="100" height="70" rx="12" fill="#8fb8d6"/><rect x="150" y="90" width="18" height="100" fill="#b08968"/><ellipse cx="159" cy="88" rx="34" ry="18" fill="#f4cfa1"/></g>`;
+        const toy = normalToy;
+        const litter = normalLitter;
+        return `<g><rect x="0" y="0" width="320" height="240" fill="#f8efe6"/><rect x="0" y="230" width="320" height="110" fill="#d9c7b3"/><rect x="30" y="60" width="90" height="70" fill="#dff1ff" stroke="#b7d3ea" stroke-width="4"/><line x1="75" y1="60" x2="75" y2="130" stroke="#b7d3ea" stroke-width="3"/><line x1="30" y1="95" x2="120" y2="95" stroke="#b7d3ea" stroke-width="3"/><rect x="190" y="120" width="100" height="70" rx="12" fill="#8fb8d6"/><rect x="150" y="90" width="18" height="100" fill="#b08968"/><ellipse cx="159" cy="88" rx="34" ry="18" fill="#f4cfa1"/>${toy}${litter}</g>`;
       }
       if (kind === "kueche") {
-        return `<g><rect x="0" y="0" width="320" height="230" fill="#f4f7fb"/><rect x="0" y="220" width="320" height="120" fill="#d7dde5"/><rect x="20" y="150" width="280" height="70" fill="#e8edf3" stroke="#c2ccd8" stroke-width="3"/><rect x="35" y="162" width="40" height="46" rx="4" fill="#d1d9e4"/><rect x="85" y="162" width="40" height="46" rx="4" fill="#d1d9e4"/><rect x="210" y="120" width="70" height="30" fill="#cfd8e3" stroke="#b5c0cd" stroke-width="2"/></g>`;
+        const toy = normalToy;
+        const litter = normalLitter;
+        return `<g><rect x="0" y="0" width="320" height="230" fill="#f4f7fb"/><rect x="0" y="220" width="320" height="120" fill="#d7dde5"/><rect x="20" y="150" width="280" height="70" fill="#e8edf3" stroke="#c2ccd8" stroke-width="3"/><rect x="35" y="162" width="40" height="46" rx="4" fill="#d1d9e4"/><rect x="85" y="162" width="40" height="46" rx="4" fill="#d1d9e4"/><rect x="210" y="120" width="70" height="30" fill="#cfd8e3" stroke="#b5c0cd" stroke-width="2"/>${toy}${litter}</g>`;
       }
       if (kind === "bad") {
-        return `<g><rect x="0" y="0" width="320" height="240" fill="#eef8fb"/><rect x="0" y="230" width="320" height="110" fill="#d7eef2"/><rect x="210" y="110" width="70" height="120" rx="10" fill="#ffffff" stroke="#b8d7de" stroke-width="4"/><rect x="30" y="150" width="110" height="60" rx="20" fill="#ffffff" stroke="#b8d7de" stroke-width="4"/><rect x="40" y="70" width="55" height="35" fill="#dff3ff" stroke="#b8d7de" stroke-width="3"/></g>`;
+        const toy = normalToy;
+        const litter = normalLitter;
+        return `<g><rect x="0" y="0" width="320" height="240" fill="#eef8fb"/><rect x="0" y="230" width="320" height="110" fill="#d7eef2"/><rect x="210" y="110" width="70" height="120" rx="10" fill="#ffffff" stroke="#b8d7de" stroke-width="4"/><rect x="30" y="150" width="110" height="60" rx="20" fill="#ffffff" stroke="#b8d7de" stroke-width="4"/><rect x="40" y="70" width="55" height="35" fill="#dff3ff" stroke="#b8d7de" stroke-width="3"/>${toy}${litter}</g>`;
       }
       if (kind === "buero") {
-        return `<g><rect x="0" y="0" width="320" height="230" fill="#f5f3ef"/><rect x="0" y="220" width="320" height="120" fill="#d9d2c7"/><rect x="40" y="150" width="240" height="18" fill="#b9966a"/><rect x="55" y="168" width="12" height="50" fill="#9a774f"/><rect x="253" y="168" width="12" height="50" fill="#9a774f"/><rect x="90" y="110" width="60" height="40" rx="4" fill="#2f3945"/><rect x="95" y="115" width="50" height="28" fill="#9fd4ff"/><rect x="70" y="60" width="70" height="45" fill="#e8f0ff" stroke="#b8c7dc" stroke-width="3"/></g>`;
+        const toy = normalToy;
+        const litter = normalLitter;
+        return `<g><rect x="0" y="0" width="320" height="230" fill="#f5f3ef"/><rect x="0" y="220" width="320" height="120" fill="#d9d2c7"/><rect x="40" y="150" width="240" height="18" fill="#b9966a"/><rect x="55" y="168" width="12" height="50" fill="#9a774f"/><rect x="253" y="168" width="12" height="50" fill="#9a774f"/><rect x="90" y="110" width="60" height="40" rx="4" fill="#2f3945"/><rect x="95" y="115" width="50" height="28" fill="#9fd4ff"/><rect x="70" y="60" width="70" height="45" fill="#e8f0ff" stroke="#b8c7dc" stroke-width="3"/>${toy}${litter}</g>`;
       }
       if (kind === "weltraum") {
         const stars = [[22,28,2.2],[58,62,1.6],[88,24,1.8],[132,44,1.4],[176,30,2.0],[214,56,1.5],[252,26,2.1],[286,70,1.7],[38,118,1.5],[74,150,1.8],[118,132,1.4],[170,150,1.6],[236,132,1.9],[276,120,1.4],[292,164,1.8],[30,210,1.5],[96,206,1.3],[210,214,1.6],[262,204,1.4]].map(([x,y,r],i)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${0.55 + (i%4)*0.12}"/>`).join("");
@@ -1259,7 +1349,7 @@
       }
       return "";
     }
-    const backgroundLayer = renderBackground(background);
+    const backgroundLayer = renderBackground(background, { clean });
 
     function drawAccessory(key, opts = {}) {
       if (!key || key === "none") return {};
@@ -1277,16 +1367,21 @@
       if (key === "scarf") {
         return { neck: `<g><g transform="rotate(9 ${cx + 8} ${neckY + 8})"><rect x="${cx + 3}" y="${neckY + 4}" width="11" height="26" rx="5.5" fill="${accentDark}"/></g><g transform="rotate(-7 ${cx - 6} ${neckY + 8})"><rect x="${cx - 13}" y="${neckY + 4}" width="12" height="30" rx="6" fill="${accent}"/></g><path d="M ${cx - 0.62 * headR} ${neckY - 6} Q ${cx} ${neckY + 14} ${cx + 0.62 * headR} ${neckY - 6}" fill="none" stroke="${accent}" stroke-width="15" stroke-linecap="round"/><rect x="${cx - 8.5}" y="${neckY - 1}" width="17" height="14" rx="6" fill="${accentDark}"/></g>` };
       }
+      if (key === "rosaSeide") {
+        const silk = "#f3a8c2";
+        const silkDark = "#d97fa3";
+        return { neck: `<g><g transform="rotate(10 ${cx + 10} ${neckY + 10})"><rect x="${cx + 2}" y="${neckY + 2}" width="14" height="34" rx="7" fill="${silkDark}" opacity=".96"/></g><g transform="rotate(-8 ${cx - 8} ${neckY + 10})"><rect x="${cx - 16}" y="${neckY + 2}" width="15" height="38" rx="7.5" fill="${silk}" opacity=".96"/></g><path d="M ${cx - 0.68 * headR} ${neckY - 7} Q ${cx} ${neckY + 17} ${cx + 0.68 * headR} ${neckY - 7}" fill="none" stroke="${silk}" stroke-width="18" stroke-linecap="round"/><path d="M ${cx - 0.60 * headR} ${neckY - 5} Q ${cx} ${neckY + 13} ${cx + 0.60 * headR} ${neckY - 5}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="4" stroke-linecap="round"/><rect x="${cx - 10}" y="${neckY - 2}" width="20" height="16" rx="7" fill="${silkDark}"/></g>` };
+      }
       if (key === "glasses") {
         const gR = eyeRX + 6;
         return { face: `<g fill="none" stroke="#5d4f66" stroke-width="3"><circle cx="${cx - eyeDX}" cy="${eyeY}" r="${gR}" fill="rgba(255,255,255,.35)"/><circle cx="${cx + eyeDX}" cy="${eyeY}" r="${gR}" fill="rgba(255,255,255,.35)"/><path d="M ${cx - eyeDX + gR} ${eyeY - 2} Q ${cx} ${eyeY - 9} ${cx + eyeDX - gR} ${eyeY - 2}"/><path d="M ${cx - eyeDX - gR} ${eyeY - 3} l -12 -4"/><path d="M ${cx + eyeDX + gR} ${eyeY - 3} l 12 -4"/></g>` };
       }
       if (key === "bandana") {
-        const by = neckY - 2;
+        const by = neckY - 9;
         return { neck: `<g><path d="M ${cx - 0.64 * headR} ${by} Q ${cx} ${by + 16} ${cx + 0.64 * headR} ${by}" fill="none" stroke="${accent}" stroke-width="14" stroke-linecap="round"/><path d="M ${cx + 0.28 * headR} ${by + 4} q 18 10 10 28 q -10 -8 -16 -18 z" fill="${accentDark}" stroke="${accent}" stroke-width="1.5"/><circle cx="${cx + 0.32 * headR + 6}" cy="${by + 10}" r="2.2" fill="#fff" opacity=".35"/></g>` };
       }
       if (key === "kopftuch") {
-        const by = headCY - 0.18 * headR;
+        const by = headCY - 0.26 * headR;
         return { head: `<g><path d="M ${cx - 0.92 * headR} ${by} Q ${cx} ${by - 0.78 * headR} ${cx + 0.92 * headR} ${by} Q ${cx} ${by + 0.22 * headR} ${cx - 0.92 * headR} ${by} Z" fill="${accent}" stroke="${accentDark}" stroke-width="2"/><path d="M ${cx - 0.86 * headR} ${by} Q ${cx} ${by + 0.18 * headR} ${cx + 0.86 * headR} ${by}" fill="none" stroke="${accentDark}" stroke-width="10" stroke-linecap="round"/><path d="M ${cx + 0.45 * headR} ${by + 4} q 16 14 8 34 q -10 -10 -14 -22 z" fill="${accentDark}" stroke="${accent}" stroke-width="1.2"/></g>` };
       }
       if (key === "baseballcap") {
@@ -1414,7 +1509,7 @@
       </g>`;
     }
 
-    const collarVisible = !(acc.neck === "scarf" || acc.neck === "bandana" || acc.head === "bandana");
+    const collarVisible = !(acc.neck === "scarf" || acc.neck === "rosaSeide" || acc.neck === "bandana" || acc.head === "bandana");
     const eyeClipRX = spaceCat ? eyeRX * 1.18 : eyeRX;
     const eyeClipRY = spaceCat ? eyeRY * 1.22 : eyeRY;
     const eyeClip = (ex) => `<ellipse cx="${ex}" cy="${eyeY}" rx="${eyeClipRX}" ry="${eyeClipRY}"/>`;
@@ -1498,13 +1593,13 @@
   const ALL_ABILITIES = [
     { id: "power", name: "Power-Pfote", baseEffect: "Stärke +3", type: "self", mod: { strength: 3 } },
     { id: "superpurr", name: "Super-Schnurren", baseEffect: "Ausdauer +2 · besonders starkes Schnurren", type: "self", mod: { endurance: 2 } },
-    { id: "weisheit", name: "Straßenweisheit", baseEffect: "Effekt: senkt gegnerische Stärke um 2", type: "opponent", mod: null },
+    { id: "weisheit", name: "Straßenweisheit", baseEffect: "Gegner verliert im nächsten Stärke-Vergleich 2 Stärke", type: "opponent", mod: null },
     { id: "ninja", name: "Ninja-Sprung", baseEffect: "Ausweichen, neuer Angriff mit Stärke +3", type: "action", mod: null },
     { id: "turbo", name: "Turbo-Zoomies", baseEffect: "Bei Stich: selbst neu angreifen", type: "action", mod: null },
     { id: "ausweichen", name: "Ausweichen", baseEffect: "Weicht aus und greift dann selbst an", type: "defense", mod: null },
     { id: "standhaft", name: "Standhaft", baseEffect: "Ein Angriff mit Stärke geht ins Leere", type: "defense", mod: null },
     { id: "unfairer-angriff", name: "Unfairer Angriff", baseEffect: "Stärke +2 bis +4", type: "self", make: () => { const bonus = 2 + Math.floor(Math.random() * 3); return { mod: { strength: bonus }, effect: `Stärke +${bonus}` }; } },
-    { id: "verfressen", name: "Verfressen", baseEffect: "Alle anderen Katzen verlieren", type: "special", mod: null, weight: 0.12 },
+    { id: "verfressen", name: "Verfressen", baseEffect: "Alle anderen Katzen verlieren", type: "special", mod: null, weight: 0.03 },
     { id: "stoffwechsel", name: "Guter Stoffwechsel", baseEffect: "Geschwindigkeit +1 bis +3", type: "self", make: () => { const bonus = 1 + Math.floor(Math.random() * 3); return { mod: { speed: bonus }, effect: `Geschwindigkeit +${bonus}` }; } },
     { id: "chaos-sprung", name: "Chaos-Sprung", baseEffect: "Stärke +2 oder Geschwindigkeit +3 oder Ausdauer +1", type: "self", make: () => { const opts = [{ mod: { strength: 2 }, effect: "Stärke +2" }, { mod: { speed: 3 }, effect: "Geschwindigkeit +3" }, { mod: { endurance: 1 }, effect: "Ausdauer +1" }]; return opts[Math.floor(Math.random() * opts.length)]; } },
     { id: "weltraumkatze", name: "Weltraumkatze", baseEffect: "Entführung durch Weltraumkatze. Alle würfeln eine neue Katze.", type: "special", mod: null }
@@ -1512,15 +1607,17 @@
 
   function rollAbility(wesen, status) {
     const favored = { "ängstlich": "ausweichen", "unruhig": "ausweichen", "faul": "standhaft", "frech": "unfairer-angriff" };
-    const selectionBonus = { "ängstlich": 10, "unruhig": 5, "faul": 6, "frech": 6 };
+    const selectionBonusMax = { "ängstlich": 4, "unruhig": 2, "faul": 3, "frech": 3 };
     const chanceBonus = { "ängstlich": 0.08, "unruhig": 0.13, "faul": 0.10, "frech": 0.10 };
-    const baseChance = status === "gold" ? 0.50 : status === "silver" ? 0.40 : 0.30;
-    const overallChance = Math.min(0.95, baseChance + (chanceBonus[wesen] || 0));
+    const baseChance = status === "gold" ? 0.42 : status === "silver" ? 0.35 : 0.25;
+    const overallChance = Math.min(0.80, baseChance + (chanceBonus[wesen] || 0));
     if (Math.random() > overallChance) return null;
+    const favoredMax = selectionBonusMax[wesen] || 0;
+    const favoredRoll = favoredMax > 0 ? (1 + Math.floor(Math.random() * favoredMax)) : 0;
     const weights = ALL_ABILITIES.map((a) => {
       let w = a.weight == null ? 1 : a.weight;
       if (a.id === "chaos-sprung") w = (wesen === "trollig") ? 1 : 0.20;
-      if (favored[wesen] === a.id) w += (selectionBonus[wesen] || 0);
+      if (favored[wesen] === a.id) w += favoredRoll;
       return Math.max(0, w);
     });
     const total = weights.reduce((s, w) => s + w, 0);
@@ -1536,7 +1633,7 @@
 
   function rollStatus() {
     const r = Math.random();
-    if (r < 0.06) return "gold";
+    if (r < 0.03) return "gold";
     if (r < 0.20) return "silver";
     return "normal";
   }
@@ -1604,7 +1701,8 @@
       puddle: visuals.puddle,
       goldCollar: visuals.goldCollar,
       background: visuals.background,
-      spaceCat: visuals.spaceCat
+      spaceCat: visuals.spaceCat,
+      gewicht: base.stats ? base.stats.gewicht : 4
     });
   }
 
@@ -1633,7 +1731,7 @@
 
     caption.innerHTML = `
       <div><strong>${esc(base.name)}</strong> · ${ageText} (${base.ageInfo.label}) · ${genderLabel} · ${esc(base.wesen)}</div>
-      <div class="sub">${visuals.pal.adj} Katze, ${patternLabel}, ${base.build.label}, ${cleanLabel} · ${yearsText} · zum Schnurren streicheln</div>
+      <div class="sub">${visuals.pal.adj} Katze, ${patternLabel}, ${base.build.label}, ${cleanLabel} · ${yearsText} · zum Schnurren streicheln · zum Miauen anstupsen</div>
     `;
     if (catFact) catFact.textContent = fact;
 
@@ -1661,11 +1759,11 @@
     if (gender === "w") weightBase -= 0.15;
     if (stage === "senior") weightBase += 0.4;
     weightBase += rnd(-0.25, 0.35);
-    let weightPre = clamp(weightBase, stage === "kitten" ? 0.6 : 1.2, status === "gold" ? 9.5 : 8.0);
-    let gewicht = weightPre * mult;
-    if (status === "gold") gewicht = clamp(gewicht, 0.8, 14);
-    else gewicht = clamp(gewicht, 0.6, 8.0);
-    gewicht = round1(gewicht);
+    const stageMaxWeight = stage === "kitten" ? 2.8 : stage === "young" ? 5.5 : 12.0;
+    let gewicht = clamp(weightBase, stage === "kitten" ? 0.6 : 1.2, stageMaxWeight);
+    if (gewicht > 10 && Math.random() > 0.18) gewicht = 8 + Math.random() * 2;
+    if (gewicht > 8 && Math.random() > 0.35) gewicht = 6.2 + Math.random() * 1.8;
+    gewicht = round1(clamp(gewicht, stage === "kitten" ? 0.6 : 1.2, stageMaxWeight));
 
     // Basiswerte (Summe exakt 17), Tendenzen: jung schnell+ausdauernd, wenig Stärke
     const pref = { speed: 5, endurance: 5, strength: 5 };
@@ -1689,10 +1787,6 @@
     if (wesen === "Haudegen") { pref.speed -= 0.1; pref.endurance += 0.4; pref.strength += 1.4; }
     if (wesen === "Straßenstreuner") { pref.speed += 0.4; pref.endurance += 0.4; pref.strength += 0.8; }
     if (clean.dirt >= 2) { pref.endurance -= 0.3; }
-
-    // Wenn (voraussichtlich/final) > 6 kg: nicht super schnell (final <= 6,5) -> Basis-Speed begrenzen
-    const expectedHeavy = (gewicht > 6.0) || (weightPre > 6.0);
-    if (expectedHeavy) pref.speed = Math.min(pref.speed, 4.8);
 
     Object.keys(pref).forEach((k) => pref[k] = Math.max(0.2, pref[k]));
     const totalPref = pref.speed + pref.endurance + pref.strength;
@@ -1721,13 +1815,6 @@
       const to = keys.sort((a,b)=>pref[b]-pref[a])[0];
       if (from !== to && base[from] > 1) { base[from] -= 1; base[to] += 1; }
     }
-    if (expectedHeavy) {
-      const capBaseSpeed = Math.max(1, Math.floor(6.5 / mult));
-      while (base.speed > capBaseSpeed) {
-        const to = base.endurance <= base.strength ? "endurance" : "strength";
-        base.speed -= 1; base[to] += 1;
-      }
-    }
     let sum = base.speed + base.endurance + base.strength;
     while (sum !== 17) {
       if (sum < 17) { base.endurance += 1; sum++; }
@@ -1735,26 +1822,48 @@
     }
 
     // Sonderfähigkeit (danach, eingerechnet & markiert); Goldhalsband ersetzt Spezialfähigkeit
-    const ability = goldCollar ? null : rollAbility(wesen, status);
-    const bonusVals = { speed: 0, endurance: 0, strength: 0 };
-    if (ability && ability.mod) {
-      bonusVals.speed = ability.mod.speed || 0;
-      bonusVals.endurance = ability.mod.endurance || 0;
-      bonusVals.strength = ability.mod.strength || 0;
-    }
-    const afterAbility = {
-      speed: base.speed + bonusVals.speed,
-      endurance: base.endurance + bonusVals.endurance,
-      strength: base.strength + bonusVals.strength
+    let ability = goldCollar ? null : rollAbility(wesen, status);
+    const makeBonusVals = (ab) => ({
+      speed: ab && ab.mod ? (ab.mod.speed || 0) : 0,
+      endurance: ab && ab.mod ? (ab.mod.endurance || 0) : 0,
+      strength: ab && ab.mod ? (ab.mod.strength || 0) : 0
+    });
+    let bonusVals = makeBonusVals(ability);
+
+    // Option A: Basis * Status-Multiplikator + SF-Bonus
+    let speed = base.speed * mult + bonusVals.speed;
+    let endurance = base.endurance * mult + bonusVals.endurance;
+    let strength = base.strength * mult + bonusVals.strength;
+
+    // Gewichts-Speed-Cap (Endgeschwindigkeit)
+    const speedCapForWeight = (kg) => {
+      if (kg > 10.0) return 1.5;
+      if (kg >= 9.5) return 2.0;
+      if (kg >= 8.0) return 3.0;
+      if (kg >= 7.5) return 4.0;
+      if (kg >= 7.0) return 4.5;
+      if (kg >= 6.5) return 5.0;
+      if (kg >= 6.0) return 5.5;
+      return Infinity;
     };
+    const speedCap = speedCapForWeight(gewicht);
+    if (speed > speedCap) speed = speedCap;
 
-    // Status-Multiplikator danach
-    let speed = afterAbility.speed * mult;
-    let endurance = afterAbility.endurance * mult;
-    let strength = afterAbility.strength * mult;
-
-    // Harte Regel: Endgewicht > 6 kg => Endgeschwindigkeit <= 6,5
-    if (gewicht > 6.0) speed = Math.min(speed, 6.5);
+    // Extrem selten bei >10 kg: Speed kann 0 werden, dann sehr wahrscheinlich Standhaft
+    let zeroSpeed = false;
+    if (gewicht > 10.0) {
+      const p0 = Math.min(0.12, (gewicht - 10) * 0.03);
+      if (Math.random() < p0) {
+        speed = 0;
+        zeroSpeed = true;
+        if (Math.random() < 0.90) {
+          ability = { id: "standhaft", name: "Standhaft", type: "defense", mod: null, effect: "Ein Angriff mit Stärke geht ins Leere" };
+          bonusVals = makeBonusVals(ability);
+          endurance = base.endurance * mult + bonusVals.endurance;
+          strength = base.strength * mult + bonusVals.strength;
+        }
+      }
+    }
 
     speed = Math.round(speed * 10) / 10;
     endurance = Math.round(endurance * 10) / 10;
@@ -1764,7 +1873,8 @@
       gewicht, speed, endurance, strength,
       base, bonus: bonusVals, ability,
       status, statusMult: mult,
-      isGold: status === "gold", isSilver: status === "silver"
+      isGold: status === "gold", isSilver: status === "silver",
+      zeroSpeed
     };
   }
 
@@ -1847,6 +1957,12 @@
     const statusCls = status === "gold" ? " gold" : status === "silver" ? " silver" : "";
     const barMax = 15;
 
+    const speedCapNote = () => {
+      if (stats.zeroSpeed) return "extrem schwer: kaum Tempo";
+      if (stats.gewicht >= 6.0) return "Tempo begrenzt (Gewicht)";
+      return "";
+    };
+
     const statRow = (label, key) => {
       const base = stats.base ? stats.base[key] : null;
       const bonus = stats.bonus ? (stats.bonus[key] || 0) : 0;
@@ -1855,6 +1971,10 @@
       if (base != null) calc.push(`Basis ${base}`);
       if (statusTxt) calc.push(statusTxt);
       if (bonus) calc.push(`SF=+${bonus}`);
+      if (key === "speed") {
+        const note = speedCapNote();
+        if (note) calc.push(note);
+      }
       const valText = `<strong>${fmtStat(value)}</strong>${calc.length ? ` <span class="stat-note">(${calc.join(", ")})</span>` : ""}`;
       const pct = clamp((value / barMax) * 100, 3, 100);
       return `
@@ -1865,10 +1985,8 @@
     };
 
     const weightNote = [];
-    if (statusTxt) weightNote.push(statusTxt);
-    if (stats.gewicht > 6) weightNote.push("Tempo begrenzt (>6 kg)");
     const weightVal = `<strong>${fmtKg(stats.gewicht)}</strong>${weightNote.length ? ` <span class="stat-note">(${weightNote.join(", ")})</span>` : ""}`;
-    const weightPct = clamp((stats.gewicht / 10) * 100, 3, 100);
+    const weightPct = clamp((stats.gewicht / 12) * 100, 3, 100);
 
     let abilityHtml = `
         <div class="ability ability-empty" aria-hidden="true">
@@ -1876,10 +1994,11 @@
           <div class="eff">&nbsp;</div>
         </div>`;
     if (stats.ability) {
+      const hasBonus = !!(stats.bonus && (stats.bonus.speed || stats.bonus.endurance || stats.bonus.strength));
       abilityHtml = `
         <div class="ability">
           <div>✨ Besondere Fähigkeit: ${esc(stats.ability.name)}</div>
-          <div class="eff">${esc(stats.ability.effect || "")}${(stats.bonus && (stats.bonus.speed||stats.bonus.endurance||stats.bonus.strength)) ? " · im Wert eingerechnet" : ""}</div>
+          <div class="eff">${esc(stats.ability.effect || "")}${hasBonus ? " · im Wert eingerechnet" : ""}</div>
         </div>`;
     }
 
@@ -1901,7 +2020,7 @@
       <div class="stats">
         <div class="stat${statusCls}">
           <div class="label"><span>Gewicht</span><span>${weightVal}</span></div>
-          <div class="bar${statusCls}"><span class="mark" style="left:${(6 / 10) * 100}%"></span><i style="width:${weightPct}%"></i></div>
+          <div class="bar${statusCls}"><span class="mark" style="left:${(6 / 12) * 100}%"></span><i style="width:${weightPct}%"></i></div>
         </div>
         ${statRow("Geschwindigkeit", "speed")}
         ${statRow("Ausdauer", "endurance")}
@@ -2365,6 +2484,109 @@
     });
     setGameModeUI(isGameMode(), false);
   }
+
+  // --- Update / Info ---
+  const updVersion = $("#updVersion");
+  const updSource = $("#updSource");
+  const updUrlLink = $("#updUrlLink");
+  const updFile = $("#updFile");
+  const updInstallBtn = $("#updInstallBtn");
+  const updRollbackBtn = $("#updRollbackBtn");
+  const updFactoryBtn = $("#updFactoryBtn");
+  const updRefreshBtn = $("#updRefreshBtn");
+  const updStatus = $("#updStatus");
+
+  function setUpdStatus(msg, kind) {
+    if (!updStatus) return;
+    updStatus.textContent = msg || "";
+    updStatus.className = "update-status" + (kind ? " " + kind : "");
+  }
+
+  async function loadUpdateStatus() {
+    if (!updVersion) return;
+    try {
+      const r = await fetch("/api/update/status", { cache: "no-store" });
+      const s = await r.json();
+      updVersion.textContent = s.version || "unbekannt";
+      updSource.textContent = s.source === "update" ? "(Update aktiv" + (s.current_release ? ": " + s.current_release : "") + ")" : "(Werkversion)";
+      const url = s.update_url || "#";
+      updUrlLink.textContent = url;
+      updUrlLink.href = url;
+      if (!s.data_available) {
+        setUpdStatus("Hinweis: Datenbereich nicht beschreibbar (" + (s.data_error || "unbekannt") + "). Einspielen nur möglich, wenn die Datenpartition gemountet ist.", "err");
+      } else {
+        setUpdStatus(s.has_previous ? "Vorherige Version verfügbar: " + s.previous_release : "Bereit.", "ok");
+      }
+      return s;
+    } catch (e) {
+      updVersion.textContent = "nur auf MightyCats";
+      updSource.textContent = "";
+      const fallback = "https://github.com/couchpotatoegames/MightyCats/releases/latest/download/mightycats-app.zip";
+      updUrlLink.textContent = fallback;
+      updUrlLink.href = fallback;
+      setUpdStatus("Update-Funktion nur auf dem MightyCats-Gerät verfügbar (hier nur Anzeige der URL).", "");
+      return null;
+    }
+  }
+
+  function refreshInstallEnabled() {
+    if (!updInstallBtn || !updFile) return;
+    updInstallBtn.disabled = !(updFile.files && updFile.files[0]);
+  }
+  if (updFile) updFile.addEventListener("change", refreshInstallEnabled);
+
+  async function postUpdate(url, body, btn) {
+    const buttons = [updInstallBtn, updRollbackBtn, updFactoryBtn, updRefreshBtn].filter(Boolean);
+    buttons.forEach(b => b.disabled = true);
+    const orig = btn ? btn.textContent : "";
+    if (btn) btn.textContent = "Bitte warten...";
+    try {
+      const opts = { method: "POST" };
+      if (body !== undefined) {
+        opts.headers = { "Content-Type": "application/octet-stream" };
+        opts.body = body;
+      }
+      const r = await fetch(url, opts);
+      const s = await r.json().catch(() => ({ ok: false, error: "Ungültige Antwort" }));
+      if (!r.ok || !s.ok) throw new Error(s.error || ("Fehler " + r.status));
+      setUpdStatus(s.message || "Fertig. Neustart...", "ok");
+      if (s.restart) {
+        setTimeout(() => { location.reload(); }, 4000);
+      } else {
+        await loadUpdateStatus();
+      }
+    } catch (e) {
+      setUpdStatus("Fehler: " + (e && e.message ? e.message : e), "err");
+    } finally {
+      buttons.forEach(b => { b.disabled = false; });
+      if (updInstallBtn) updInstallBtn.textContent = "Update einspielen";
+      if (updRollbackBtn) updRollbackBtn.textContent = "Vorherige Version";
+      if (updFactoryBtn) updFactoryBtn.textContent = "Werkversion";
+      if (updRefreshBtn) updRefreshBtn.textContent = "Status aktualisieren";
+      refreshInstallEnabled();
+    }
+  }
+
+  if (updInstallBtn) updInstallBtn.addEventListener("click", async () => {
+    const f = updFile && updFile.files && updFile.files[0];
+    if (!f) { setUpdStatus("Bitte zuerst eine Update-Datei (.zip) auswählen.", "err"); return; }
+    if (!confirm("Update '" + f.name + "' jetzt einspielen?")) return;
+    setUpdStatus("Lade Paket hoch und prüfe...", "");
+    await postUpdate("/api/update/apply", f, updInstallBtn);
+  });
+  if (updRollbackBtn) updRollbackBtn.addEventListener("click", async () => {
+    if (!confirm("Vorherige Version wiederherstellen?")) return;
+    await postUpdate("/api/update/rollback", undefined, updRollbackBtn);
+  });
+  if (updFactoryBtn) updFactoryBtn.addEventListener("click", async () => {
+    if (!confirm("Auf Werkversion zurücksetzen? (Eigene Katzendaten bleiben erhalten)")) return;
+    await postUpdate("/api/update/factory", undefined, updFactoryBtn);
+  });
+  if (updRefreshBtn) updRefreshBtn.addEventListener("click", loadUpdateStatus);
+  const updateLink = $("#updateLink");
+  if (updateLink) updateLink.addEventListener("click", (e) => { e.preventDefault(); const c = $("#updateCard"); if (c) { c.scrollIntoView({behavior:"smooth", block:"center"}); loadUpdateStatus(); } });
+
+  loadUpdateStatus();
 
   // ---------- Demo beim Laden (?demo) ----------
   if (new URLSearchParams(location.search).has("demo")) {

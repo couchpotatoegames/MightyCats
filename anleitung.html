@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MightyCats – Anleitung</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Trebuchet MS','Baloo 2',system-ui,-apple-system,sans-serif;background:#fff7ef;color:#3f3346;line-height:1.45;padding:20px}
+    .wrap{max-width:760px;margin:0 auto}
+    .card{background:#fff;border:1px solid #ffe7d6;border-radius:20px;padding:20px 18px;margin:14px 0;box-shadow:0 10px 28px -22px rgba(90,50,70,.35)}
+    h1{margin:0 0 6px;font-size:2rem;color:#ff6f95}
+    h2{margin:0 0 10px;font-size:1.15rem;color:#5b4966}
+    p{margin:8px 0}
+    ul,ol{margin:8px 0 0 20px;padding:0}
+    li{margin:6px 0}
+    .big{font-size:1.05rem}
+    .grid{display:grid;grid-template-columns:1fr;gap:12px}
+    @media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+    .opt{background:#fffaf7;border:1px solid #ffdccc;border-radius:14px;padding:14px}
+    .tag{display:inline-block;background:#ffe8f1;color:#8a4f67;font-weight:700;font-size:.78rem;padding:3px 8px;border-radius:999px;margin-bottom:6px}
+    code,kbd{background:#f7f1f8;border:1px solid #ecdceb;border-radius:6px;padding:1px 6px;font-size:.95em}
+    .warn{background:#fff6e6;border:1px solid #f2dfb8;border-radius:12px;padding:10px 12px}
+    .ok{background:#f2fbf5;border:1px solid #cfe9d7;border-radius:12px;padding:10px 12px}
+    a{color:#8f5fb0}
+    .toplinks{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 0}
+    .btn{display:inline-block;background:linear-gradient(120deg,#ff7fa8,#ffa470);color:#fff;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:12px}
+    .btn.ghost{background:#fff;color:#6d5d78;border:2px solid #ffe3ee}
+    .small{font-size:.88rem;color:#7a6d84}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>🐱 MightyCats – Anleitung</h1>
+      <p class="big">MightyCats ist ein kleiner Katzen-Generator auf einem Raspberry Pi. Du verbindest dich mit dem Pi und kannst im Browser lustige Katzen erzeugen – ganz ohne Internet.</p>
+      <div class="toplinks">
+        <a class="btn" href="./">Zum Spiel</a>
+        <a class="btn ghost" href="qr.html">QR-Codes</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>1) Verbinden</h2>
+      <p>Es gibt zwei Wege. Wähle den, der für dich passt:</p>
+      <div class="grid">
+        <div class="opt">
+          <div class="tag">Variante A – direkt am Pi (empfohlen)</div>
+          <p><b>Eigenes MightyCats-WLAN</b> (funktioniert überall, auch ohne Heimnetz):</p>
+          <ol>
+            <li>Am Handy/Tablet WLAN öffnen und verbinden mit:<br>
+              <b>Name:</b> <code>MightyCats</code><br>
+              <b>Passwort:</b> <code>miaumiau</code></li>
+            <li>Browser öffnen und diese Adresse eingeben:<br>
+              <b><a href="http://mightycats/">http://mightycats/</a></b><br>
+              <span class="small">(falls das nicht klappt: <a href="http://10.10.0.1/">http://10.10.0.1/</a>)</span></li>
+          </ol>
+          <p class="small">Tipp: Du kannst auch den QR-Code auf der <a href="qr.html">QR-Seite</a> scannen.</p>
+        </div>
+        <div class="opt">
+          <div class="tag">Variante B – im Heimnetz</div>
+          <p><b>Pi per LAN-Kabel am Router</b> (Handy ist im normalen WLAN):</p>
+          <ol>
+            <li>Pi mit dem Router verbinden (LAN-Kabel) und einschalten.</li>
+            <li>Im Browser öffnen:<br>
+              <b><a href="http://mightycats.local/">http://mightycats.local/</a></b></li>
+          </ol>
+          <p class="small">Funktioniert, wenn dein Gerät mDNS unterstützt (die meisten Handys/Computer).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2) Spielen</h2>
+      <ul>
+        <li>Name, Alter, Geschlecht und Wesen eingeben und <b>„Katze zeichnen“</b> tippen.</li>
+        <li>Oder einfach <b>„Überrasch mich!“</b> für eine Zufallskatze.</li>
+        <li>Über die Katze streichen = schnurren, antippen = miauen.</li>
+        <li>Mit <b>Spielmodus</b> siehst du die Katze als große Spielkarte.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>3) Update einspielen (App)</h2>
+      <p>Updates bringen neue Funktionen für die App. Dafür gibt es in der App eine <b>feste Update-Adresse</b>.</p>
+      <div class="warn">
+        <b>Wichtig:</b> Im MightyCats-WLAN hat der Pi selbst kein Internet. Lade das Update-Paket deshalb zuerst auf dein Handy herunter (mit mobilem Internet oder im normalen WLAN) – und verbinde dich danach mit MightyCats zum Einspielen.
+      </div>
+      <ol>
+        <li>In der App nach unten zu <b>„Info &amp; Update“</b> gehen (oder <a href="./#update">hier öffnen</a>).</li>
+        <li>Die <b>Update-URL</b> am Handy öffnen und das Update-Paket (<code>.zip</code>) herunterladen.</li>
+        <li>Handy mit <b>MightyCats</b> verbinden (WLAN <code>MightyCats</code> oder Heimnetz) und die App öffnen.</li>
+        <li>Bei <b>„Info &amp; Update“</b> auf <b>„Paket auswählen“</b> tippen, die heruntergeladene <code>.zip</code>-Datei wählen und dann <b>„Update einspielen“</b>.</li>
+        <li>MightyCats startet kurz neu – fertig. Die Version wird angezeigt.</li>
+      </ol>
+      <p class="small">Falls etwas schiefgeht: <b>„Vorherige Version“</b> stellt das letzte Update wieder her. <b>„Werkversion“</b> startet die originale App-Version vom Gerät. Deine Katzendaten bleiben erhalten.</p>
+    </div>
+
+    <div class="card">
+      <h2>4) Strom &amp; Sicherheit</h2>
+      <div class="ok">
+        <b>Strom einfach abziehen ist okay.</b> Das System ist dafür abgesichert (schreibgeschütztes System). Updates und Katzendaten liegen auf einem eigenen Datenbereich.
+      </div>
+      <ul>
+        <li>Standard-Zugang (nur für Bastler, im lokalen Netz): Benutzer <code>pi</code>, Passwort <code>raspberry</code>. Bitte im eigenen Netz bei Bedarf ändern.</li>
+        <li>Ein <b>System-Update</b> (großes Pi-Image) wird per neuer SD-Karte/Neuflash gemacht. Dabei vorher Daten sichern (Ordner <code>/var/lib/mightycats</code>).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>5) Wenn etwas nicht klappt</h2>
+      <ul>
+        <li><b>MightyCats-WLAN nicht sichtbar?</b> Kurz warten (Pi braucht einen Moment zum Start). Steckt das Gerät richtig am Strom?</li>
+        <li><b>Seite lädt nicht?</b> Im MightyCats-WLAN direkt <a href="http://10.10.0.1/">http://10.10.0.1/</a> probieren. Im Heimnetz <a href="http://mightycats.local/">http://mightycats.local/</a>.</li>
+        <li><b>Update klappt nicht im MightyCats-WLAN?</b> Das Paket muss vorher aufs Handy geladen werden (der Pi hat dort kein Internet).</li>
+        <li><b>QR-Code passt nicht?</b> Auf der <a href="qr.html">QR-Seite</a> gibt es beide Varianten (MightyCats-WLAN und Heimnetz).</li>
+      </ul>
+      <p class="small">MightyCats läuft lokal auf deinem Gerät – es werden keine Konten benötigt.</p>
+    </div>
+  </div>
+</body>
+</html>

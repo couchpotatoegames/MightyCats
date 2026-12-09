@@ -54,3 +54,9 @@
 - Audio: `computeAudioProfile`, `playPurr`, `playMeow`.
 - Interaktion: Petting/Pointer-Handler im Streicheln-Block, `isInCatZone`.
 - SVG: `buildSVG`, `drawAccessory`, `renderBackground`, Mund mit `mouth-open/mouth-closed`.
+
+
+## Notiz / später
+- Ggf. später **eigenes öffentliches Update-Repo** anlegen (Code kann privat bleiben, Updates müssen für die App/Handys ohne Login erreichbar sein).
+- Die feste Update-URL ist zentral in `UPDATE_URL.txt` (wird von der App gelesen; Fallback in `serve_dual.py`). Repo-Remote: `https://github.com/couchpotatoegames/MightyCats.git`, Update-URL: `https://github.com/couchpotatoegames/MightyCats/releases/latest/download/mightycats-app.zip`.
+- Umzug später: neue `.../releases/latest/download/mightycats-app.zip`-URL in `UPDATE_URL.txt` eintragen und als Update ausliefern. Bereits aktualisierte Geräte folgen dann der neuen URL; alte/geflashte Factory-Images mit alter URL brauchen die Umstellung einmal über die alte URL oder per Neu-Flash.

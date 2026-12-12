@@ -100,7 +100,7 @@
 
       <h3>Werte, Status &amp; Spezialfähigkeiten</h3>
       <div class="stat-list">
-        <div class="stat-pill"><b>Gewicht (kg)</b><br><span class="small">Wie schwer die Katze ist. Hohes Gewicht kann das Tempo begrenzen.</span></div>
+        <div class="stat-pill"><b>Gewicht (kg)</b><br><span class="small">Wie schwer die Katze ist. Hohes Gewicht kann das Tempo begrenzen. Ist das Tempo durch Gewicht begrenzt, darf die Katze mit Gewicht <b>nicht angreifen</b>, nur verteidigen.</span></div>
         <div class="stat-pill"><b>Geschwindigkeit</b><br><span class="small">Wie schnell die Katze ist. Bei sehr hohem Gewicht wird das Tempo begrenzt.</span></div>
         <div class="stat-pill"><b>Ausdauer</b><br><span class="small">Wie lange die Katze durchhält.</span></div>
         <div class="stat-pill"><b>Stärke</b><br><span class="small">Wie kräftig die Katze ist.</span></div>
@@ -135,7 +135,7 @@
         <li><b>Kacke-Attacke</b> (selten, dreckige Katze): Gegner flieht! Nur Flucht/Tempo-Vergleich zählt (Geschwindigkeit).</li>
       </ul>
 
-      <p><b>Goldhalsband (selten):</b> Ersetzt die Spezialfähigkeit. Fähigkeit „Bestechung“: Besteche eine Katze aus der Spielrunde – die genannte Katze spielt in der aktuellen Runde nicht mit.</p>
+      <p><b>Goldhalsband (selten):</b> Ersetzt die Spezialfähigkeit. Fähigkeit „Bestechung“: Besteche eine Katze aus der Spielrunde – die genannte Katze spielt in der aktuellen Runde nicht mit. Funktioniert nur bei 3+ Mitspielern (bei 2 Mitspielern ohne Wirkung).</p>
 
       <p><b>Dreckig &amp; verwahrlost (Sauberkeit):</b> Sauberkeit reicht von sauber bis <b>verwahrlost</b> (höchste Stufe nach dreckig). Das sieht man der Katze an (mehr Flecken/zerzaustes Fell).</p>
       <p><b>Stinkt</b> (💨, nur bei dreckigen/verwahrlosten Katzen): <b>ersetzt die Spezialfähigkeit</b> (nicht bei Goldhalsband, nicht bei „weniger sauber“). Wirkung: Alle Katzen mit Ausdauer &lt; 5 scheiden aus. <b>Optional.</b> Bei verwahrlosten Katzen häufiger. Im Bild durch Comic-Stinklinien sichtbar.</p>
@@ -143,13 +143,15 @@
       <h3>Spielregeln (Trumpf-Spiel, 1 gegen alle)</h3>
       <ol>
         <li><b>Benötigt:</b> Block und Stift (für die Strichliste).</li>
-        <li><b>Aufbau:</b> 3 Sets à 5 Games. Ein Game besteht aus 5 Fights. Die Punkte pro gewonnenen Fight werden als Strichliste auf einem Block notiert.</li>
+        <li><b>Aufbau:</b> 3 Sets à 4 Games. Ein Game besteht aus 4 Fights. Die Punkte pro gewonnenen Fight werden als Strichliste auf einem Block notiert.</li>
+        <li><b>Spielstart (Startspieler ermitteln):</b> Beim Start wird eine Zahl von 1–100 gewürfelt. Jeder würfelt – der höchste Wert beginnt. Bei Gleichstand (gleicher höchster Wert) wird neu gewürfelt. Dann mit „Spiel beginnen“ starten.</li>
         <li><b>Pro Fight:</b> Jeder Spieler erzeugt eine <b>Zufallskatze</b>. Der Stand wird im Spielmodus links oben auf der Karte angezeigt (F/G/S).</li>
         <li><b>Vorstellen:</b> Jeder Spieler stellt seine Katze vor (Beschreibung vorlesen). <b>Geheim bleiben:</b> Werte, Gold/Silber-Status und Spezialfähigkeiten. <span class="small"><b>Taktik-Hinweis:</b> Die Beschreibung kann Hinweise auf Werte geben (z. B. Alter, Wesen, Größe/Eindruck) – genau hinhören ist Teil des Spiels.</span></li>
-        <li><b>Ansage:</b> Der Startspieler wählt einen Wert und sagt ihn an (z. B. „Geschwindigkeit 7“). Alle anderen nennen ihren entsprechenden Wert. Der höchste Wert gewinnt den Fight.</li>
+        <li><b>Ansage:</b> Der Startspieler wählt einen Wert und sagt ihn an (z. B. „Geschwindigkeit 7“). Alle anderen nennen ihren entsprechenden Wert. Der höchste Wert gewinnt den Fight. <b>Ausnahme:</b> Katzen, deren Geschwindigkeit durch Gewicht begrenzt ist („Gewicht begrenzt Tempo“), dürfen mit <b>Gewicht nicht angreifen</b> – nur verteidigen.</li>
         <li><b>Stich (Gleichstand):</b> Haben mehrere den gleichen höchsten Wert, sagen diese „Stich“. <b>Der ursprüngliche Ansager darf nicht „Stich“ sagen</b> (kein „Tempo 6 – Stich“). Nur die Spieler im Stich spielen weiter. Wer bei einem Stich zuerst „Stich“ gesagt hat, sagt den nächsten Wert an (z. B. „Gewicht 6 kg“). Bei mehreren Stichen hintereinander genauso.</li>
         <li><b>Kein eindeutiger Sieger:</b> Lässt sich auch beim letzten möglichen Wert kein Gewinner ermitteln, wird der Fight nicht gewertet.</li>
         <li><b>Nächster Fight:</b> Der Gewinner des Fights sagt beim nächsten Fight an. Alle erzeugen eine neue Zufallskatze.</li>
+        <li><b>Nach jedem Game:</b> Es wird eine Zwischen-Seite angezeigt. Der Spieler mit den wenigsten Punkten beginnt das nächste Game. Mit „Spielen“ weiter.</li>
         <li><b>Spezialfähigkeiten:</b> Können freiwillig eingesetzt werden. <b>Ausnahme:</b> <i>Weltraumkatze</i> und <i>Verfressen</i> müssen angewendet werden. <b>Stinkt</b> (nur bei dreckigen/verwahrlosten Katzen, ersetzt Spezialfähigkeit, nicht bei Goldhalsband): alle Katzen mit Ausdauer &lt; 5 scheiden aus – optional.</li>
       </ol>
 
@@ -158,8 +160,8 @@
         <div style="position:relative;width:220px;max-width:100%;border:3px solid #efc75e;border-radius:16px;background:linear-gradient(180deg,#fffdf5,#fff3d4);padding:10px 10px 10px 10px;box-shadow:0 0 0 3px rgba(255,214,120,.28), 0 0 22px rgba(255,200,80,.22), 0 8px 20px -12px rgba(140,100,30,.35);">
           <div style="position:absolute;top:8px;right:8px;background:#fff;border:1px solid #d7deea;border-radius:999px;padding:4px 8px;font-size:.62rem;font-weight:800;color:#5b4a68;z-index:2;">nächste Katze ✦</div>
           <div style="position:absolute;top:8px;left:8px;background:#fff;border:1px solid #eadcf2;border-radius:10px;padding:6px 6px;font-size:.62rem;font-weight:800;color:#6a5678;line-height:1.2;z-index:2;">
-            <div><span style="color:#8a7a96">F</span> 1/5</div>
-            <div><span style="color:#8a7a96">G</span> 1/5</div>
+            <div><span style="color:#8a7a96">F</span> 1/4</div>
+            <div><span style="color:#8a7a96">G</span> 1/4</div>
             <div><span style="color:#8a7a96">S</span> 1/3</div>
           </div>
           <div style="position:relative;height:170px;border-radius:12px;background:radial-gradient(circle at 50% 40%, #ffdce8, #fff5f8 65%);display:flex;align-items:center;justify-content:center;overflow:hidden;margin-top:26px;">
@@ -181,13 +183,13 @@
         </div>
         <div style="flex:1;min-width:220px;font-size:.9rem;">
           <ul style="margin:0 0 0 18px;padding:0;">
-            <li><b>F</b> = Fight (1–5 pro Game)</li>
-            <li><b>G</b> = Game (1–5 pro Set)</li>
+            <li><b>F</b> = Fight (1–4 pro Game)</li>
+            <li><b>G</b> = Game (1–4 pro Set)</li>
             <li><b>S</b> = Set (1–3)</li>
             <li><b>„nächste Katze“</b> = neue Zufallskatze würfeln (zählt im Spielmodus den Fight weiter)</li>
             <li><b>Zähler tippen</b> = zurücksetzen</li>
             <li><b>Plakette im Bild (unten links)</b> = Gold/Silber-Status (geheim im Spiel)</li>
-            <li><b>Gewicht begrenzt Tempo</b> = bei hohem Gewicht wird die Geschwindigkeit begrenzt (Pfeil-Hinweis in der App)</li>
+            <li><b>Gewicht begrenzt Tempo</b> = bei hohem Gewicht wird die Geschwindigkeit begrenzt (Pfeil-Hinweis in der App). Diese Katze darf mit Gewicht <b>nicht angreifen</b>, nur verteidigen.</li>
           </ul>
         </div>
       </div>

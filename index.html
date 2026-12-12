@@ -420,6 +420,60 @@
     20%{opacity:.95}
     100%{opacity:0;transform:translateY(-150px) scale(1.15)}
   }
+
+    /* Spiel-Overlays (Startspieler / Game-Ende) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 31, 58, 0.35);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1200;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal-card {
+      width: min(520px, 100%);
+      background: linear-gradient(180deg, #fffdf9, #fff6fb);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 22px 20px;
+      color: var(--ink);
+    }
+    .modal-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+      line-height: 1.2;
+    }
+    .modal-card p { margin: 0 0 10px; color: #5a4a63; }
+    .modal-num {
+      margin: 10px 0 6px;
+      font-size: 2.2rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: #7a4a8a;
+      text-align: center;
+    }
+    .modal-sub {
+      font-size: 0.9rem;
+      color: #6f607a;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .modal-actions button { flex: 1 1 160px; }
+    .modal-btn-secondary {
+      background: linear-gradient(135deg, #f3eef7, #efe6f5);
+      color: #6b5678;
+      box-shadow: 0 8px 18px -10px rgba(60,40,80,0.28);
+    }
 </style>
 </head>
 <body>
@@ -501,8 +555,8 @@
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2Q13.1 9.4 20.8 12 13.1 14.6 12 21.8 10.9 14.6 3.2 12 10.9 9.4 12 2.2Z"/></svg>
         </button>
         <button type="button" class="fight-counter" id="fightCounter" title="Zähler (Tippen zum Zurücksetzen)" aria-label="Zähler: Fight, Game, Set">
-          <span class="fc-row"><span class="fc-label">F</span> <span id="fcFight">1/5</span></span>
-          <span class="fc-row"><span class="fc-label">G</span> <span id="fcGame">1/5</span></span>
+          <span class="fc-row"><span class="fc-label">F</span> <span id="fcFight">1/4</span></span>
+          <span class="fc-row"><span class="fc-label">G</span> <span id="fcGame">1/4</span></span>
           <span class="fc-row"><span class="fc-label">S</span> <span id="fcSet">1/3</span></span>
         </button>
         <div id="scene">
@@ -541,6 +595,15 @@
         <div class="update-status" id="updStatus"></div>
       </div>
     </section>
+  </div>
+</div>
+
+<div class="modal-overlay" id="gameOverlay" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="gameOverlayTitle">
+    <h3 id="gameOverlayTitle"></h3>
+    <p id="gameOverlayText"></p>
+    <div id="gameOverlayExtra"></div>
+    <div class="modal-actions" id="gameOverlayActions"></div>
   </div>
 </div>
 
@@ -2228,7 +2291,7 @@
     { id: "verfressen", name: "Verfressen", baseEffect: "Alle anderen Katzen verlieren", type: "special", mod: null, weight: 0.03 },
     { id: "stoffwechsel", name: "Guter Stoffwechsel", baseEffect: "Geschwindigkeit +1 bis +3", type: "self", make: () => { const bonus = 1 + Math.floor(Math.random() * 3); return { mod: { speed: bonus }, effect: `Geschwindigkeit +${bonus}` }; } },
     { id: "chaos-sprung", name: "Chaos-Sprung", baseEffect: "Stärke +2 oder Geschwindigkeit +3 oder Ausdauer +1", type: "self", make: () => { const opts = [{ mod: { strength: 2 }, effect: "Stärke +2" }, { mod: { speed: 3 }, effect: "Geschwindigkeit +3" }, { mod: { endurance: 1 }, effect: "Ausdauer +1" }]; return opts[Math.floor(Math.random() * opts.length)]; } },
-    { id: "weltraumkatze", name: "Weltraumkatze", baseEffect: "Entführung durch Weltraumkatze. Alle würfeln eine neue Katze.", type: "special", mod: null }
+    { id: "weltraumkatze", name: "Weltraumkatze", baseEffect: "Entführung durch Weltraumkatze. Alle würfeln eine neue Katze.", type: "special", mod: null, weight: 2 }
   ];
 
   function rollAbility(wesen, status, clean = null) {
@@ -2264,8 +2327,8 @@
 
   function rollStatus() {
     const r = Math.random();
-    if (r < 0.03) return "gold";
-    if (r < 0.20) return "silver";
+    if (r < 0.01) return "gold";
+    if (r < 0.06) return "silver";
     return "normal";
   }
   function statusMultiplier(status) {
@@ -2610,13 +2673,15 @@
       bonusVals = { speed:0, endurance:0, strength:0 };
     }
 
+    const weightOnlyDefense = gewicht >= 6.0;
     return {
       gewicht, speed, endurance, strength,
       base, bonus: bonusVals, ability,
       status, statusMult: mult,
       isGold: status === "gold", isSilver: status === "silver",
       zeroSpeed,
-      stinks
+      stinks,
+      weightOnlyDefense
     };
   }
 
@@ -2742,6 +2807,8 @@
     };
 
     const weightNote = [];
+    if (stats.zeroSpeed) weightNote.push("Gewicht blockiert das Tempo komplett");
+    if (stats.weightOnlyDefense) weightNote.push("nur Verteidigung, kein Angriff mit Gewicht");
     const weightVal = `<strong>${fmtKg(stats.gewicht)}</strong>${weightNote.length ? ` <span class="stat-note">(${weightNote.join(", ")})</span>` : ""}`;
     const weightPct = clamp((stats.gewicht / 12) * 100, 3, 100);
     const cleanKey = clean ? (clean.key || "sauber") : "sauber";
@@ -2765,7 +2832,7 @@
     const goldCollarHtml = goldCollar ? `
         <div class="ability ability-goldcollar">
           <div>★ Goldhalsband: Bestechung</div>
-          <div class="eff">Besteche eine Katze aus der Spielrunde. Die genannte Katze spielt in der aktuellen Runde nicht mit.</div>
+          <div class="eff">Besteche eine Katze aus der Spielrunde. Die genannte Katze spielt in der aktuellen Runde nicht mit. Funktioniert nur bei 3+ Mitspielern (bei 2 Mitspielern ohne Wirkung).</div>
         </div>` : "";
     if (goldCollar && !stats.ability) abilityHtml = "";
 
@@ -2775,14 +2842,14 @@
         ? `<span class="rarity-badge silver">★ SILBER</span>`
         : "";
 
-    const capped = stats.gewicht >= 6.0 || stats.zeroSpeed;
+    const capped = !!(stats.weightOnlyDefense || stats.zeroSpeed);
     const tempoLink = capped ? `
-        <div class="tempo-link" aria-hidden="true" title="Gewicht begrenzt Tempo">
-          <svg viewBox="0 0 20 18" width="16" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <div class="tempo-link" title="Gewicht begrenzt Tempo – Gewicht nur Verteidigung">
+          <svg viewBox="0 0 20 18" width="16" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3 16 L3 6 C3 2 7 2 11 2"/>
             <polyline points="8.5,0.4 12.5,2.2 8.5,4"/>
           </svg>
-          <span>Gewicht begrenzt Tempo</span>
+          <span>Gewicht begrenzt Tempo · Gewicht nur Verteidigung</span>
         </div>` : "";
 
     steckbrief.innerHTML = `
@@ -2897,10 +2964,12 @@
       const ul = document.getElementById("updateLink");
       if (uc) uc.classList.remove("open");
       if (ul) ul.setAttribute("aria-expanded", "false");
-      if (typeof fightState !== "undefined" && !fightState.started && currentCat) {
-        fightState.started = true;
-        if (typeof updateFightCounterUI === "function") updateFightCounterUI();
+      if (typeof fightState !== "undefined" && !fightState.begun) {
+        // Beim Spieleinstieg zuerst Startspieler ermitteln
+        if (typeof showStartPlayerOverlay === "function") showStartPlayerOverlay();
       }
+    } else {
+      if (typeof hideOverlay === "function") hideOverlay();
     }
     if (form) {
       form.querySelectorAll("input, select, button").forEach((el) => {
@@ -2962,45 +3031,130 @@
     generate({ name, age, gender, wesen });
   });
 
-  // Zähler (Spielmodus): 3 Sets x 5 Games x 5 Fights
-  const fightState = { set: 1, game: 1, fight: 1, started: false };
+  // Zähler (Spielmodus): 3 Sets x 4 Games x 4 Fights
+  const fightState = { set: 1, game: 1, fight: 1, started: false, begun: false };
   function updateFightCounterUI() {
     const s = document.getElementById("fcSet");
     const g = document.getElementById("fcGame");
     const f = document.getElementById("fcFight");
     if (s) s.textContent = fightState.set + "/3";
-    if (g) g.textContent = fightState.game + "/5";
-    if (f) f.textContent = fightState.fight + "/5";
+    if (g) g.textContent = fightState.game + "/4";
+    if (f) f.textContent = fightState.fight + "/4";
   }
   function resetFightCounter() {
-    fightState.set = 1; fightState.game = 1; fightState.fight = 1; fightState.started = false;
+    fightState.set = 1; fightState.game = 1; fightState.fight = 1; fightState.started = false; fightState.begun = false;
     updateFightCounterUI();
   }
+
+  // ---------- Overlays (Startspieler / Game-Ende) ----------
+  const gameOverlay = document.getElementById("gameOverlay");
+  const gameOverlayTitle = document.getElementById("gameOverlayTitle");
+  const gameOverlayText = document.getElementById("gameOverlayText");
+  const gameOverlayExtra = document.getElementById("gameOverlayExtra");
+  const gameOverlayActions = document.getElementById("gameOverlayActions");
+
+  function showOverlay({ title, text, extraHTML = "", actions = [] }) {
+    if (!gameOverlay) return;
+    gameOverlayTitle.textContent = title || "";
+    gameOverlayText.textContent = text || "";
+    gameOverlayExtra.innerHTML = extraHTML;
+    gameOverlayActions.innerHTML = "";
+    actions.forEach((a) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = a.secondary ? "modal-btn-secondary" : "";
+      btn.textContent = a.label;
+      btn.addEventListener("click", a.onClick);
+      gameOverlayActions.appendChild(btn);
+    });
+    gameOverlay.hidden = false;
+    gameOverlay.classList.add("show");
+  }
+  function hideOverlay() {
+    if (!gameOverlay) return;
+    gameOverlay.classList.remove("show");
+    gameOverlay.hidden = true;
+  }
+
+  function rollStartNumber() {
+    return 1 + Math.floor(Math.random() * 100);
+  }
+  function showStartPlayerOverlay() {
+    let current = rollStartNumber();
+    const render = () => {
+      showOverlay({
+        title: "Startspieler ermitteln",
+        text: "Jeder würfelt eine Zahl (1–100). Der höchste Wert beginnt. Bei Gleichstand (gleicher höchster Wert) bitte neu würfeln.",
+        extraHTML: `<div class="modal-num" aria-live="polite">${current}</div><div class="modal-sub">Gewürfelte Zahl</div>`,
+        actions: [
+          { label: "Neu würfeln", secondary: true, onClick: () => { current = rollStartNumber(); render(); } },
+          { label: "Spiel beginnen", secondary: false, onClick: () => {
+              hideOverlay();
+              fightState.begun = true;
+              updateFightCounterUI();
+            } }
+        ]
+      });
+    };
+    render();
+  }
+
+  function showGameEndOverlay(message, title = "Game beendet", buttonLabel = "Spielen", onAction = null) {
+    showOverlay({
+      title,
+      text: message,
+      extraHTML: "",
+      actions: [
+        { label: buttonLabel, secondary: false, onClick: () => { hideOverlay(); if (typeof onAction === "function") onAction(); } }
+      ]
+    });
+  }
+
   function advanceFightCounter() {
     fightState.fight += 1;
-    if (fightState.fight > 5) {
+    if (fightState.fight > 4) {
       fightState.fight = 1;
       fightState.game += 1;
-      if (fightState.game > 5) {
+      let runCompleted = false;
+      if (fightState.game > 4) {
         fightState.game = 1;
         fightState.set += 1;
         if (fightState.set > 3) {
           // kompletter Durchlauf fertig -> von vorn
           fightState.set = 1; fightState.game = 1; fightState.fight = 1;
+          runCompleted = true;
         }
       }
+      updateFightCounterUI();
+      if (runCompleted) {
+        showGameEndOverlay("Alle Sets sind gespielt. Match-Ende! Spieler mit den wenigsten Punkten beginnt das neue Spiel.", "Match-Ende", "Neues Spiel", () => {
+          resetFightCounter();
+          if (isGameMode()) showStartPlayerOverlay();
+        });
+      } else {
+        showGameEndOverlay(`Spieler mit den wenigsten Punkten beginnt das nächste Spiel. (Als Nächstes: Set ${fightState.set} · Game ${fightState.game} · Fight ${fightState.fight})`);
+      }
+      return;
     }
     updateFightCounterUI();
   }
   updateFightCounterUI();
   const fightCounterBtn = document.getElementById("fightCounter");
   if (fightCounterBtn) fightCounterBtn.addEventListener("click", () => {
-    if (confirm("Zähler zurücksetzen (Set 1 · Game 1 · Fight 1)?")) resetFightCounter();
+    if (confirm("Zähler zurücksetzen (Set 1 · Game 1 · Fight 1)?")) {
+      resetFightCounter();
+      if (isGameMode()) showStartPlayerOverlay();
+    }
   });
 
   const surpriseGameBtn = $("#surpriseGame");
   if (surpriseGameBtn) surpriseGameBtn.addEventListener("click", () => {
     if (isGameMode()) {
+      if (!fightState.begun) {
+        // Falls noch nicht gestartet, zuerst Startspieler ermitteln
+        if (!gameOverlay || gameOverlay.hidden) showStartPlayerOverlay();
+        return;
+      }
       if (fightState.started) advanceFightCounter();
       fightState.started = true;
       updateFightCounterUI();

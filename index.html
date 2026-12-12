@@ -2147,6 +2147,7 @@
     const isJackCatLook = nameLower.includes("jack cat") || (nameLower.includes("jack") && nameLower.includes("cat") && !nameLower.includes("catson"));
     const isJohnCatLainLook = nameLower.includes("catlain") || (nameLower.includes("john") && nameLower.includes("cat"));
     const isCatGruberLook = nameLower.includes("gruber");
+    const isCatSinatraLook = nameLower.includes("sinatra");
     if (nameLower.includes("cat stevens")) {
       // Mikrofon (Ständer links)
       handAcc += `<g transform="translate(${cx - 78}, ${bodyCY - 30})">
@@ -2354,6 +2355,24 @@
       </g>`;
       faceAcc += `<g>
         <path d="M ${cx - 18} ${headCY + 20} Q ${cx} ${headCY + 24} ${cx + 18} ${headCY + 20}" fill="none" stroke="#6a4d3a" stroke-width="2" stroke-linecap="round"/>
+      </g>`;
+    }
+    if (isCatSinatraLook) {
+      // Cat Sinatra: Hut + Fliege + Mikro
+      headAcc += `<g transform="translate(${cx}, ${headCY - headR - 8}) rotate(-6)">
+        <ellipse cx="0" cy="10" rx="40" ry="8" fill="#1f1f1f" stroke="#444" stroke-width="1.2"/>
+        <rect x="-20" y="-20" width="40" height="30" rx="4" fill="#1f1f1f" stroke="#444" stroke-width="1.2"/>
+        <rect x="-20" y="2" width="40" height="5" fill="#ececec"/>
+      </g>`;
+      bodyAcc += `<g>
+        <path d="M ${cx - 18} ${bodyCY - bodyRY*0.35} L ${cx - 4} ${bodyCY - bodyRY*0.25} L ${cx - 18} ${bodyCY - bodyRY*0.15} Z" fill="#1f1f1f"/>
+        <path d="M ${cx + 18} ${bodyCY - bodyRY*0.35} L ${cx + 4} ${bodyCY - bodyRY*0.25} L ${cx + 18} ${bodyCY - bodyRY*0.15} Z" fill="#1f1f1f"/>
+        <circle cx="${cx}" cy="${bodyCY - bodyRY*0.25}" r="3" fill="#1f1f1f"/>
+      </g>`;
+      handAcc += `<g transform="translate(${cx + 70}, ${bodyCY - 10})">
+        <line x1="0" y1="-20" x2="0" y2="85" stroke="#9aa1aa" stroke-width="3" stroke-linecap="round"/>
+        <line x1="-12" y1="85" x2="12" y2="85" stroke="#9aa1aa" stroke-width="3" stroke-linecap="round"/>
+        <rect x="-6" y="-34" width="12" height="16" rx="5" fill="#8a8f99" stroke="#5f6670" stroke-width="1.2"/>
       </g>`;
     }
 
@@ -2881,6 +2900,7 @@
     stopCatStevensSound();
     stopCatsonSound();
     stopJackCatSound();
+    stopSinatraSound();
     if (hasGhettoblaster(visuals)) {
       try { playHipHopBeat(); } catch (err) { /* Audio evtl. blockiert */ }
     }
@@ -2896,6 +2916,9 @@
     if (svg) svg.classList.toggle("catson-dance", isMichaelCatson(base));
     if (isJackCat(base)) {
       try { playJackCatSound(); } catch (err) { /* Audio evtl. blockiert */ }
+    }
+    if (isCatSinatra(base)) {
+      try { playSinatraSound(); } catch (err) { /* Audio evtl. blockiert */ }
     }
     if (isSpaceCat(base, visuals)) {
       try { playSpaceSound(); } catch (err) { /* Audio evtl. blockiert */ }
@@ -3432,6 +3455,17 @@
       stats.speed = Math.max(stats.speed, 7);
       stats.strength = Math.max(stats.strength, 6);
     }
+    const isCatSinatra = (name || "").toLowerCase().includes("sinatra");
+    if (isCatSinatra) {
+      stats.ability = {
+        id: "cat-sinatra",
+        name: "Cat Sinatra",
+        type: "special",
+        mod: null,
+        effect: "Singt direkt: Alle Katzen verlieren bei jedem Wert 1 Punkt (für diesen Fight)."
+      };
+      stats.bonus = { speed: 0, endurance: 0, strength: 0 };
+    }
     const isSpaceCat = !!(stats && stats.ability && stats.ability.id === "weltraumkatze");
     name = applySpaceTitle(name, isSpaceCat);
     const audioProfile = computeAudioProfile({ stage, build, wesen, stats, name, gender });
@@ -3532,7 +3566,7 @@
   });
 
   const SIMPLE_CAT_NAMES = ["Mimi", "Momo", "Krümel", "Nala", "Simba", "Pünktchen", "Flocke", "Kalle", "Zimt", "Oreo", "Luna", "Balu", "Winter", "Rose", "Schnee", "Ruby", "Shadow", "Goldie", "Pfeffer", "Lavendel", "Minty", "Sunny", "Loki", "Mila", "Findus", "Susi", "Leo", "Cleo", "Tiger", "Wolke", "Nougat", "Cookie", "Mokka", "Pixel", "Gizmo", "Lilo", "Nino", "Mausi", "Fritzi", "Bella", "Tapsi", "Otto", "Bismark", "Freddy", "Paulchen"];
-  const RARE_CAT_NAMES = ["Depp", "Joni Depp", "Blechschädel", "Doofes Vieh", "Drecksvieh", "Dödel", "Muschi", "Dicker", "Stinker", "Cat Stevens", "Catharina die Große", "The Queen", "Marty", "The Ernold", "Don Catleone", "Michael Catson", "Jack Cat", "John CatLain", "Cat Gruber"];
+  const RARE_CAT_NAMES = ["Depp", "Joni Depp", "Blechschädel", "Doofes Vieh", "Drecksvieh", "Dödel", "Muschi", "Dicker", "Stinker", "Cat Stevens", "Catharina die Große", "The Queen", "Marty", "The Ernold", "Don Catleone", "Michael Catson", "Jack Cat", "John CatLain", "Cat Gruber", "Cat Sinatra"];
   const COMPOUND_TITLES = ["Herr", "Frau", "Tante", "Onkel", "Prinz", "Prinzessin", "Käpt’n", "Professor", "Doktor", "Baron", "Gräfin"];
   const COMPOUND_CORES = ["Schnurri", "Tatze", "Pfötchen", "Flauschi", "Kratz", "Mauzi", "Schnurrbert", "Fellchen", "Brummi", "Naseweis", "Schmuse", "Wuschel", "Funkel", "Stupsi", "Murrli", "Otto", "Bismark"];
   function randomCatName() {
@@ -3763,6 +3797,52 @@
   function isJackCat(base) {
     const n = ((base && base.name) || "").toLowerCase();
     return n.includes("jack cat") || (n.includes("jack") && n.includes("cat") && !n.includes("catson"));
+  }
+
+  function isCatSinatra(base) {
+    const n = ((base && base.name) || "").toLowerCase();
+    return n.includes("sinatra");
+  }
+
+  let sinatraLoop = null;
+  function stopSinatraSound() { if (sinatraLoop) { clearInterval(sinatraLoop); sinatraLoop = null; } }
+  function playSinatraSound() {
+    stopSinatraSound();
+    const ctx = ensureAudio();
+    const bpm = 86;
+    const beat = 60 / bpm;
+    const barDur = beat * 4;
+    function note(t, freq, dur, gainVal = 0.09, type = "sine") {
+      const o = ctx.createOscillator();
+      const o2 = ctx.createOscillator();
+      const g = ctx.createGain();
+      const f = ctx.createBiquadFilter();
+      f.type = "lowpass"; f.frequency.value = 2200;
+      o.type = type; o.frequency.setValueAtTime(freq, t);
+      o2.type = "triangle"; o2.frequency.setValueAtTime(freq * 2, t);
+      // leichtes Vibrato
+      const vib = ctx.createOscillator(); const vibG = ctx.createGain();
+      vib.type = "sine"; vib.frequency.value = 5.5; vibG.gain.value = 6;
+      vib.connect(vibG).connect(o.frequency);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(gainVal, t + 0.05);
+      g.gain.setValueAtTime(gainVal * 0.8, t + dur * 0.6);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(f); o2.connect(f); f.connect(g).connect(ctx.destination);
+      o.start(t); o2.start(t); vib.start(t);
+      o.stop(t + dur + 0.05); o2.stop(t + dur + 0.05); vib.stop(t + dur + 0.05);
+    }
+    function scheduleBar(startAt) {
+      // einfacher Crooner-Phrasen-Vibe (original)
+      note(startAt + beat * 0.0, 220.00, beat * 0.9, 0.08, "sine"); // A3
+      note(startAt + beat * 1.0, 261.63, beat * 0.9, 0.08, "sine"); // C4
+      note(startAt + beat * 2.0, 329.63, beat * 1.2, 0.085, "sine"); // E4
+      note(startAt + beat * 3.2, 293.66, beat * 0.7, 0.07, "sine"); // D4
+    }
+    scheduleBar(ctx.currentTime + 0.02);
+    sinatraLoop = setInterval(() => {
+      try { scheduleBar(ctx.currentTime + 0.02); } catch (err) { stopSinatraSound(); }
+    }, barDur * 1000);
   }
 
   let catsonLoop = null;
@@ -4556,7 +4636,8 @@
       { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:6, name:"Michael Catson", label:"Michael Catson (Thriller-Vibe)" },
       { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:5, name:"Jack Cat", label:"Jack Cat (Rock-Vibe)" },
       { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:7, name:"John CatLain", label:"John CatLain (Stirb langsam)" },
-      { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:7, name:"Cat Gruber", label:"Cat Gruber (Gegenspieler)" }
+      { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:7, name:"Cat Gruber", label:"Cat Gruber (Gegenspieler)" },
+      { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:8, name:"Cat Sinatra", label:"Cat Sinatra (singt)" }
     ];
   }
 

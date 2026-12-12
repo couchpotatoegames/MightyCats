@@ -2368,8 +2368,7 @@
     { id: "verfressen", name: "Verfressen", baseEffect: "Alle anderen Katzen verlieren", type: "special", mod: null, weight: 0.03 },
     { id: "stoffwechsel", name: "Guter Stoffwechsel", baseEffect: "Geschwindigkeit +1 bis +3", type: "self", make: () => { const bonus = 1 + Math.floor(Math.random() * 3); return { mod: { speed: bonus }, effect: `Geschwindigkeit +${bonus}` }; } },
     { id: "chaos-sprung", name: "Chaos-Sprung", baseEffect: "Stärke +2 oder Geschwindigkeit +3 oder Ausdauer +1", type: "self", make: () => { const opts = [{ mod: { strength: 2 }, effect: "Stärke +2" }, { mod: { speed: 3 }, effect: "Geschwindigkeit +3" }, { mod: { endurance: 1 }, effect: "Ausdauer +1" }]; return opts[Math.floor(Math.random() * opts.length)]; } },
-    { id: "weltraumkatze", name: "Weltraumkatze", baseEffect: "Entführung durch Weltraumkatze. Alle würfeln eine neue Katze.", type: "special", mod: null, weight: 2 },
-    { id: "nietzsche-katze", name: "Nietzsche-Katze", baseEffect: "Hinterfragt alles: Alle legen ihre Werte offen. Diskutiert, wer anhand aller Werte gewinnt (alle Möglichkeiten durchgehen).", type: "special", mod: null, weight: 0.7 }
+    { id: "weltraumkatze", name: "Weltraumkatze", baseEffect: "Entführung durch Weltraumkatze. Alle würfeln eine neue Katze.", type: "special", mod: null, weight: 2 }
   ];
 
   function rollAbility(wesen, status, clean = null) {
@@ -3038,6 +3037,25 @@
       ? overrides.goldCollar
       : ((wesen !== "Haudegen" && wesen !== "Straßenstreuner") && Math.random() < 0.06);
     const stats = computeStats({ age, stage, build, wesen, clean, gender, status, goldCollar, overrides });
+    const isNietzscheCat = (name || "").toLowerCase().includes("nietzsche");
+    if (isNietzscheCat) {
+      // Nietzsche-Katze: keine Spezialfähigkeit, zwei starke Werte, ein schwacher
+      stats.ability = null;
+      stats.bonus = { speed: 0, endurance: 0, strength: 0 };
+      const keys = ["speed", "endurance", "strength"];
+      const weak = keys[Math.floor(Math.random() * keys.length)];
+      keys.forEach((k) => {
+        if (k === weak) stats[k] = 2 + Math.floor(Math.random() * 2); // 2-3 (schwach)
+        else stats[k] = 7 + Math.floor(Math.random() * 4); // 7-10 (stark)
+      });
+      // Gewichtslimit-Regel konsistent halten
+      if (stats.weightOnlyDefense) {
+        const g = stats.gewicht;
+        const cap = g > 10.0 ? 1.5 : g >= 9.5 ? 2.0 : g >= 8.0 ? 3.0 : g >= 7.5 ? 4.0 : g >= 7.0 ? 4.5 : g >= 6.5 ? 5.0 : g >= 6.0 ? 5.5 : Infinity;
+        if (stats.speed > cap) stats.speed = cap;
+      }
+      stats.zeroSpeed = false;
+    }
     const isSpaceCat = !!(stats && stats.ability && stats.ability.id === "weltraumkatze");
     name = applySpaceTitle(name, isSpaceCat);
     const audioProfile = computeAudioProfile({ stage, build, wesen, stats, name, gender });
@@ -3142,6 +3160,7 @@
   const COMPOUND_TITLES = ["Herr", "Frau", "Tante", "Onkel", "Prinz", "Prinzessin", "Käpt’n", "Professor", "Doktor", "Baron", "Gräfin"];
   const COMPOUND_CORES = ["Schnurri", "Tatze", "Pfötchen", "Flauschi", "Kratz", "Mauzi", "Schnurrbert", "Fellchen", "Brummi", "Naseweis", "Schmuse", "Wuschel", "Funkel", "Stupsi", "Murrli", "Otto", "Bismark"];
   function randomCatName() {
+    if (Math.random() < 0.015) return "Nietzsche-Katze";
     if (Math.random() < 0.06) return pick(RARE_CAT_NAMES);
     if (Math.random() < 0.04) return "Otto Bismark";
     if (Math.random() < 0.30) return pick(COMPOUND_TITLES) + " " + pick(COMPOUND_CORES);
@@ -3839,6 +3858,9 @@
     cases.push({ status:"normal", forcedAbility: null, goldCollar:false, clean: CLEAN[0], age: 4, label:"NORMAL + Ghettoblaster (Hip-Hop)", accessories: { head:"none", neck:"none", body:"none", hand:"ghettoblaster", face:"none", leg:"none", extras:[] } });
     cases.push({ status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:4, name:"Cat Stevens", label:"SPECIAL + Cat Stevens (Gitarre/Mikro)" });
     cases.push({ status:"silver", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:6, name:"Catarine die Große", label:"SPECIAL + Catarine die Große (Krone)" });
+    cases.push({ status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:5, name:"Nietzsche-Katze", label:"SPECIAL + Nietzsche-Katze (normal)" });
+    cases.push({ status:"silver", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:5, name:"Nietzsche-Katze", label:"SPECIAL + Nietzsche-Katze (silber)" });
+    cases.push({ status:"gold", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:5, name:"Nietzsche-Katze", label:"SPECIAL + Nietzsche-Katze (gold)" });
     return cases;
   }
 

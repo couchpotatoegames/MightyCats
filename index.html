@@ -1768,7 +1768,7 @@
         <path d="M ${cx + bodyRX*0.35} ${bodyCY + bodyRY*0.58} q 3 8 0 14"/>
         <path d="M ${cx + bodyRX*0.60} ${bodyCY + bodyRY*0.45} q 3 8 0 14"/>
       </g>` : "";
-    const stinkLines = stink ? `
+    const stinkLines = (stink && !spaceCat) ? `
       <g class="stink-lines" opacity=".78" fill="none" stroke="#8aa05a" stroke-width="2.1" stroke-linecap="round">
         <path d="M ${cx + bodyRX*1.28} ${bodyCY - bodyRY*0.10} q 8 -8 2 -16 q -6 -8 2 -16"/>
         <path d="M ${cx + bodyRX*1.45} ${bodyCY + bodyRY*0.10} q 7 -7 2 -14 q -5 -7 2 -14"/>
@@ -2594,7 +2594,8 @@
 
     const isReallyDirty = !!(clean && ((clean.dirt || 0) >= 2 || clean.key === "dreckig" || clean.key === "verwahrlost"));
     const stinkChance = clean && clean.key === "verwahrlost" ? 0.20 : (isReallyDirty ? 0.10 : 0);
-    const stinks = !goldCollar && isReallyDirty && Math.random() < stinkChance;
+    const isSpaceCatAbility = !!(ability && ability.id === "weltraumkatze");
+    const stinks = !goldCollar && !isSpaceCatAbility && isReallyDirty && Math.random() < stinkChance;
     if (stinks) {
       ability = { id:"stinkt", name:"Stinkt", type:"special", mod:null, effect:"Alle Katzen mit Ausdauer < 5 scheiden aus (optional)." };
       bonusVals = { speed:0, endurance:0, strength:0 };

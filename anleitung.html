@@ -11,6 +11,7 @@
     .card{background:#fff;border:1px solid #ffe7d6;border-radius:20px;padding:20px 18px;margin:14px 0;box-shadow:0 10px 28px -22px rgba(90,50,70,.35)}
     h1{margin:0 0 6px;font-size:2rem;color:#ff6f95}
     h2{margin:0 0 10px;font-size:1.15rem;color:#5b4966}
+    h3{margin:12px 0 6px;font-size:1rem;color:#5b4966}
     p{margin:8px 0}
     ul,ol{margin:8px 0 0 20px;padding:0}
     li{margin:6px 0}
@@ -22,25 +23,41 @@
     code,kbd{background:#f7f1f8;border:1px solid #ecdceb;border-radius:6px;padding:1px 6px;font-size:.95em}
     .warn{background:#fff6e6;border:1px solid #f2dfb8;border-radius:12px;padding:10px 12px}
     .ok{background:#f2fbf5;border:1px solid #cfe9d7;border-radius:12px;padding:10px 12px}
+    .tip{background:#f7f3ff;border:1px solid #e6d8f7;border-radius:12px;padding:10px 12px}
     a{color:#8f5fb0}
     .toplinks{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 0}
     .btn{display:inline-block;background:linear-gradient(120deg,#ff7fa8,#ffa470);color:#fff;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:12px}
     .btn.ghost{background:#fff;color:#6d5d78;border:2px solid #ffe3ee}
     .small{font-size:.88rem;color:#7a6d84}
+    /* Status-Barren */
+    .bars{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin:10px 0}
+    .bar-card{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:120px}
+    .bar-plaque{width:120px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.78rem;letter-spacing:.4px;box-shadow:0 6px 14px -8px rgba(0,0,0,.35), inset 0 2px 3px rgba(255,255,255,.7), inset 0 -4px 8px rgba(0,0,0,.12);position:relative}
+    .bar-plaque::before{content:"";position:absolute;inset:4px;border-radius:5px;border:1px solid rgba(255,255,255,.45);pointer-events:none}
+    .bar-plaque.gold{background:linear-gradient(160deg,#fff6bf 0%,#f2cf63 35%,#d8a93a 60%,#f6df8a 100%);color:#6b4a00;border:1px solid #c99a2e}
+    .bar-plaque.silver{background:linear-gradient(160deg,#f7f9fc 0%,#d8dfe9 35%,#b6c2d1 60%,#e8edf4 100%);color:#44576b;border:1px solid #aab6c6}
+    .bar-label{font-size:.8rem;color:#6f607a;text-align:center}
+    .stat-list{display:grid;grid-template-columns:1fr;gap:6px;margin:8px 0}
+    @media(min-width:560px){.stat-list{grid-template-columns:1fr 1fr}}
+    .stat-pill{background:#fffaf7;border:1px solid #f0e2da;border-radius:10px;padding:8px 10px}
+    .stat-pill b{color:#5b4966}
+    body.mode-online .device-only{display:none !important}
+    body.mode-device .online-only{display:none !important}
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="card">
       <h1>🐱 MightyCats – Anleitung</h1>
-      <p class="big">MightyCats ist ein kleiner Katzen-Generator auf einem Raspberry Pi. Du verbindest dich mit dem Pi und kannst im Browser lustige Katzen erzeugen – ganz ohne Internet.</p>
+      <p class="big device-only">MightyCats ist ein kleiner Katzen-Generator auf einem Raspberry Pi. Du verbindest dich mit dem Pi und kannst im Browser lustige Katzen erzeugen – ganz ohne Internet.</p>
+      <p class="big online-only">MightyCats ist ein Katzen-Generator im Browser. Erzeuge lustige Katzen, vergleiche Werte und spiele das Trumpf-Spiel – am besten auf dem Smartphone.</p>
       <div class="toplinks">
         <a class="btn" href="./">Zum Spiel</a>
-        <a class="btn ghost" href="qr.html">QR-Codes</a>
+        <a class="btn ghost device-only" href="qr.html">QR-Codes</a>
       </div>
     </div>
 
-    <div class="card">
+    <div class="card device-only" id="verbinden">
       <h2>1) Verbinden</h2>
       <p>Es gibt zwei Wege. Wähle den, der für dich passt:</p>
       <div class="grid">
@@ -70,17 +87,57 @@
       </div>
     </div>
 
-    <div class="card">
-      <h2>2) Spielen</h2>
+    <div class="card" id="spielen">
+      <h2>2) Spielen &amp; Programm</h2>
+
+      <h3>Schnellstart (App)</h3>
       <ul>
-        <li>Name, Alter, Geschlecht und Wesen eingeben und <b>„Katze zeichnen“</b> tippen.</li>
-        <li>Oder einfach <b>„Überrasch mich!“</b> für eine Zufallskatze.</li>
+        <li>Name, Alter, Geschlecht und Wesen eingeben und <b>„Katze generieren“</b> tippen.</li>
+        <li>Oder einfach <b>„Zufallskatze“</b> / im Spielmodus <b>„nächste Katze“</b> für eine neue Zufallskatze.</li>
         <li>Über die Katze streichen = schnurren, antippen = miauen.</li>
-        <li>Mit <b>Spielmodus</b> siehst du die Katze als große Spielkarte.</li>
+        <li>Mit <b>Spielmodus</b> siehst du die Katze als große Spielkarte (Werte und Fähigkeit auf der Karte).</li>
       </ul>
+
+      <h3>Werte, Status &amp; Spezialfähigkeiten</h3>
+      <div class="stat-list">
+        <div class="stat-pill"><b>Gewicht (kg)</b><br><span class="small">Wie schwer die Katze ist. Hohes Gewicht kann das Tempo begrenzen.</span></div>
+        <div class="stat-pill"><b>Geschwindigkeit</b><br><span class="small">Wie schnell die Katze ist. Bei sehr hohem Gewicht wird das Tempo begrenzt.</span></div>
+        <div class="stat-pill"><b>Ausdauer</b><br><span class="small">Wie lange die Katze durchhält.</span></div>
+        <div class="stat-pill"><b>Stärke</b><br><span class="small">Wie kräftig die Katze ist.</span></div>
+      </div>
+
+      <p><b>Status (selten):</b> Manche Katzen sind besonders wertvoll. Der Status ist im Spiel geheim.</p>
+      <div class="bars" aria-label="Status-Plaketten">
+        <div class="bar-card">
+          <div class="bar-plaque silver">★ SILBER ×1,25</div>
+          <div class="bar-label">Silber-Barren<br><span class="small">silberner Status</span></div>
+        </div>
+        <div class="bar-card">
+          <div class="bar-plaque gold">★ GOLD ×1,5</div>
+          <div class="bar-label">Gold-Barren<br><span class="small">goldener Status</span></div>
+        </div>
+      </div>
+
+      <p><b>Spezialfähigkeiten:</b> Jede Katze kann eine besondere Fähigkeit haben (z. B. Bonus auf Werte oder ein besonderer Effekt). Spezialfähigkeiten können im Spiel freiwillig eingesetzt werden – <b>Ausnahme: <i>Weltraumkatze</i> und <i>Verfressen</i> müssen angewendet werden</b>.</p>
+
+      <div class="tip">
+        <b>Taktik-Hinweis:</b> Die Beschreibung der Katze kann Hinweise auf ihre Werte geben (z. B. Alter, Wesen, Größe/Eindruck). Genau hinhören/lesen ist eine kleine taktische Komponente – die genauen Werte, der Status und die Spezialfähigkeit bleiben trotzdem geheim.
+      </div>
+
+      <h3>Spielregeln (Trumpf-Spiel, 1 gegen alle)</h3>
+      <ol>
+        <li><b>Aufbau:</b> 3 Sätze à 5 Spiele. Ein Spiel besteht aus 5 Kämpfen. Die Punkte pro gewonnenen Kampf werden als Strichliste auf einem Block notiert.</li>
+        <li><b>Pro Kampf:</b> Jeder Spieler erzeugt eine <b>Zufallskatze</b>. Der Kampfstand wird angezeigt/mitgezählt (Kampf 1/5 bis 5/5, je Satz/Spiel).</li>
+        <li><b>Vorstellen:</b> Jeder Spieler stellt seine Katze vor (Beschreibung vorlesen). <b>Geheim bleiben:</b> Werte, Gold/Silber-Status und Spezialfähigkeiten.</li>
+        <li><b>Ansage:</b> Der Startspieler wählt einen Wert und sagt ihn an (z. B. „Geschwindigkeit 7“). Alle anderen nennen ihren entsprechenden Wert. Der höchste Wert gewinnt den Kampf.</li>
+        <li><b>Stich (Gleichstand):</b> Haben mehrere den gleichen höchsten Wert, sagen diese „Stich“. Nur diese Spieler spielen weiter; der Ansager wählt einen neuen Wert (z. B. „Gewicht 6 kg“). Bei weiteren Stichen genauso vorgehen.</li>
+        <li><b>Kein eindeutiger Sieger:</b> Lässt sich auch beim letzten möglichen Wert kein Gewinner ermitteln, wird der Kampf nicht gewertet.</li>
+        <li><b>Nächster Kampf:</b> Der Gewinner des Kampfes sagt beim nächsten Kampf an. Alle erzeugen eine neue Zufallskatze.</li>
+        <li><b>Spezialfähigkeiten:</b> Können freiwillig eingesetzt werden. <b>Ausnahme:</b> <i>Weltraumkatze</i> und <i>Verfressen</i> müssen angewendet werden.</li>
+      </ol>
     </div>
 
-    <div class="card">
+    <div class="card device-only" id="update">
       <h2>3) Update einspielen (App)</h2>
       <p>Updates bringen neue Funktionen für die App. Dafür gibt es in der App eine <b>feste Update-Adresse</b>.</p>
       <div class="warn">
@@ -96,7 +153,7 @@
       <p class="small">Falls etwas schiefgeht: <b>„Vorherige Version“</b> stellt das letzte Update wieder her. <b>„Werkversion“</b> startet die originale App-Version vom Gerät. Deine Katzendaten bleiben erhalten.</p>
     </div>
 
-    <div class="card">
+    <div class="card device-only" id="strom">
       <h2>4) Strom &amp; Sicherheit</h2>
       <div class="ok">
         <b>Strom einfach abziehen ist okay.</b> Das System ist dafür abgesichert (schreibgeschütztes System). Updates und Katzendaten liegen auf einem eigenen Datenbereich.
@@ -107,7 +164,7 @@
       </ul>
     </div>
 
-    <div class="card">
+    <div class="card device-only" id="hilfe">
       <h2>5) Wenn etwas nicht klappt</h2>
       <ul>
         <li><b>MightyCats-WLAN nicht sichtbar?</b> Kurz warten (Pi braucht einen Moment zum Start). Steckt das Gerät richtig am Strom?</li>
@@ -117,6 +174,26 @@
       </ul>
       <p class="small">MightyCats läuft lokal auf deinem Gerät – es werden keine Konten benötigt.</p>
     </div>
+
+    <div class="card online-only">
+      <h2>Hinweis</h2>
+      <p class="small">MightyCats läuft im Browser. Für den besten Spielmodus öffne die Seite auf dem Smartphone. Wenn etwas nicht lädt: Seite neu laden.</p>
+    </div>
   </div>
+
+  <script>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const forced = params.get("mode");
+      const host = location.hostname || "";
+      const isLocal =
+        location.protocol === "file:" ||
+        host === "localhost" || host === "127.0.0.1" || host === "::1" ||
+        /^10\./.test(host) || /^192\.168\./.test(host) || /^172\.(1[6-9]|2\d|3[0-1])\./.test(host) ||
+        host.endsWith(".local");
+      const mode = forced === "online" ? "online" : forced === "device" ? "device" : (isLocal ? "device" : "online");
+      document.body.classList.add(mode === "online" ? "mode-online" : "mode-device");
+    })();
+  </script>
 </body>
 </html>

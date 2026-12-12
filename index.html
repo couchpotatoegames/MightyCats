@@ -238,6 +238,9 @@
   .stat .label{display:flex;justify-content:space-between;gap:8px;color:#6f607a;font-weight:700}
   .stat .label span:last-child{color:var(--ink);font-weight:800}
   .stat .label .stat-note{font-weight:700;color:#7a6a86;font-size:.76em}
+  .tempo-link{display:flex;align-items:center;gap:4px;margin:-2px 0 2px 2px;color:#b07a4a;font-size:.68rem;font-weight:800;line-height:1}
+  .tempo-link svg{flex:0 0 auto;display:block}
+  .stage.game-mode .tempo-link{font-size:.8rem}
   .stat.gold .label span:last-child{color:#8a5a00}
   .stat.silver .label span:last-child{color:#4b6078}
   .bar{position:relative;height:7px;border-radius:999px;background:#efe6f4;overflow:visible;margin-top:3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
@@ -285,6 +288,15 @@
   .game-card-btn:hover{border-color:#bfc6d4;transform:translateY(-1px)}
   .game-card-btn .ico{width:.95em;height:.95em}
   .stage.game-mode .game-card-btn{display:inline-flex}
+  .fight-counter{display:none;position:absolute;top:8px;left:8px;z-index:6;border:1px solid #eadcf2;background:rgba(255,255,255,.94);color:#6a5678;border-radius:999px;padding:5px 9px;font:inherit;font-size:.68rem;font-weight:800;line-height:1;cursor:pointer;align-items:center;gap:4px;box-shadow:0 4px 10px -6px rgba(70,50,90,.35);white-space:nowrap}
+  .fight-counter:hover{border-color:#d2bde0;transform:translateY(-1px)}
+  .fight-counter .fc-label{color:#8a7a96;font-weight:700}
+  .fight-counter .fc-sep{color:#b7a8c2}
+  .stage.game-mode .fight-counter{display:inline-flex}
+  @media(max-width:420px){
+    .fight-counter{font-size:.6rem;padding:4px 7px;gap:3px}
+    .game-card-btn{font-size:.66rem;padding:4px 7px}
+  }
 
   /* Spielmodus: Spielkarten-Ansicht */
   .stage.game-mode .cat-card{position:relative;max-width:min(560px,100%);width:100%;padding:0;overflow:hidden;border-width:4px;border-radius:16px;background:#f6f8fb;display:flex;flex-direction:column;height:calc(100vh - 16px);height:calc(100dvh - 16px)}
@@ -449,6 +461,13 @@
       <div class="cat-card" id="catCard">
         <button class="game-card-btn" type="button" id="surpriseGame" title="Nächste Katze">nächste Katze
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2Q13.1 9.4 20.8 12 13.1 14.6 12 21.8 10.9 14.6 3.2 12 10.9 9.4 12 2.2Z"/></svg>
+        </button>
+        <button type="button" class="fight-counter" id="fightCounter" title="Kampfzähler (Tippen zum Zurücksetzen)" aria-label="Kampfzähler">
+          <span class="fc-label">Satz</span> <span id="fcSet">1/3</span>
+          <span class="fc-sep">·</span>
+          <span class="fc-label">Spiel</span> <span id="fcGame">1/5</span>
+          <span class="fc-sep">·</span>
+          <span class="fc-label">Kampf</span> <span id="fcFight">1/5</span>
         </button>
         <div id="scene">
           <div class="placeholder" id="placeholder">
@@ -2560,7 +2579,7 @@
 
     const speedCapNote = () => {
       if (stats.zeroSpeed) return "extrem schwer: kaum Tempo";
-      if (stats.gewicht >= 6.0) return "Tempo begrenzt (Gewicht)";
+      if (stats.gewicht >= 6.0) return "Tempo begr.";
       return "";
     };
 
@@ -2619,6 +2638,16 @@
         ? `<span class="rarity-badge silver">★ SILBER ×1,25</span>`
         : "";
 
+    const capped = stats.gewicht >= 6.0 || stats.zeroSpeed;
+    const tempoLink = capped ? `
+        <div class="tempo-link" aria-hidden="true" title="Gewicht begrenzt Tempo">
+          <svg viewBox="0 0 20 18" width="16" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 16 L3 6 C3 2 7 2 11 2"/>
+            <polyline points="8.5,0.4 12.5,2.2 8.5,4"/>
+          </svg>
+          <span>Gewicht begrenzt Tempo</span>
+        </div>` : "";
+
     steckbrief.innerHTML = `
       <h3>Steckbrief ${badge}</h3>
       <div class="stats">
@@ -2626,6 +2655,7 @@
           <div class="label"><span>Gewicht</span><span>${weightVal}</span></div>
           <div class="bar${statusCls}"><span class="mark" style="left:${(6 / 12) * 100}%"></span><i style="width:${weightPct}%"></i></div>
         </div>
+        ${tempoLink}
         ${statRow("Geschwindigkeit", "speed")}
         ${statRow("Ausdauer", "endurance")}
         ${statRow("Stärke", "strength")}
@@ -2790,8 +2820,48 @@
     $("#wesen").value = wesen;
     generate({ name, age, gender, wesen });
   });
+
+  // Kampfzähler (Spielmodus): 3 Sätze x 5 Spiele x 5 Kämpfe
+  const fightState = { set: 1, game: 1, fight: 1 };
+  function updateFightCounterUI() {
+    const s = document.getElementById("fcSet");
+    const g = document.getElementById("fcGame");
+    const f = document.getElementById("fcFight");
+    if (s) s.textContent = fightState.set + "/3";
+    if (g) g.textContent = fightState.game + "/5";
+    if (f) f.textContent = fightState.fight + "/5";
+  }
+  function resetFightCounter() {
+    fightState.set = 1; fightState.game = 1; fightState.fight = 1;
+    updateFightCounterUI();
+  }
+  function advanceFightCounter() {
+    fightState.fight += 1;
+    if (fightState.fight > 5) {
+      fightState.fight = 1;
+      fightState.game += 1;
+      if (fightState.game > 5) {
+        fightState.game = 1;
+        fightState.set += 1;
+        if (fightState.set > 3) {
+          // kompletter Durchlauf fertig -> von vorn
+          fightState.set = 1; fightState.game = 1; fightState.fight = 1;
+        }
+      }
+    }
+    updateFightCounterUI();
+  }
+  updateFightCounterUI();
+  const fightCounterBtn = document.getElementById("fightCounter");
+  if (fightCounterBtn) fightCounterBtn.addEventListener("click", () => {
+    if (confirm("Kampfzähler zurücksetzen (Satz 1/3 · Spiel 1/5 · Kampf 1/5)?")) resetFightCounter();
+  });
+
   const surpriseGameBtn = $("#surpriseGame");
-  if (surpriseGameBtn) surpriseGameBtn.addEventListener("click", () => $("#surprise").click());
+  if (surpriseGameBtn) surpriseGameBtn.addEventListener("click", () => {
+    if (isGameMode()) advanceFightCounter();
+    $("#surprise").click();
+  });
 
   // ---------- Audio: Schnurren & Miauen ----------
   let audioCtx = null;

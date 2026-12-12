@@ -2779,8 +2779,8 @@
       const ul = document.getElementById("updateLink");
       if (uc) uc.classList.remove("open");
       if (ul) ul.setAttribute("aria-expanded", "false");
-      if (typeof fightState !== "undefined" && fightState.fight === 0 && currentCat) {
-        fightState.fight = 1;
+      if (typeof fightState !== "undefined" && !fightState.started && currentCat) {
+        fightState.started = true;
         if (typeof updateFightCounterUI === "function") updateFightCounterUI();
       }
     }
@@ -2845,7 +2845,7 @@
   });
 
   // Kampfzähler (Spielmodus): 3 Sätze x 5 Spiele x 5 Kämpfe
-  const fightState = { set: 1, game: 1, fight: 1 };
+  const fightState = { set: 1, game: 1, fight: 1, started: false };
   function updateFightCounterUI() {
     const s = document.getElementById("fcSet");
     const g = document.getElementById("fcGame");
@@ -2855,7 +2855,7 @@
     if (f) f.textContent = fightState.fight + "/5";
   }
   function resetFightCounter() {
-    fightState.set = 1; fightState.game = 1; fightState.fight = 1;
+    fightState.set = 1; fightState.game = 1; fightState.fight = 1; fightState.started = false;
     updateFightCounterUI();
   }
   function advanceFightCounter() {
@@ -2882,7 +2882,11 @@
 
   const surpriseGameBtn = $("#surpriseGame");
   if (surpriseGameBtn) surpriseGameBtn.addEventListener("click", () => {
-    if (isGameMode()) advanceFightCounter();
+    if (isGameMode()) {
+      if (fightState.started) advanceFightCounter();
+      fightState.started = true;
+      updateFightCounterUI();
+    }
     $("#surprise").click();
   });
 

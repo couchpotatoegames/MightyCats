@@ -1835,9 +1835,11 @@
         </g>` };
       }
       if (key === "soap") {
+        const soapScale = (wesen === "Haudegen") ? 1.35 : 1;
+        const SS = (v) => S(v) * soapScale;
         const sx = cx + pawX + 0.30 * bodyRX + offX;
         const sy = pawY - 0.35 * bodyRY + offY;
-        return { hand: `<g transform="rotate(-12 ${sx} ${sy})"><rect x="${sx - S(16)}" y="${sy - S(10)}" width="${S(32)}" height="${S(20)}" rx="6" fill="#f7b3c8" stroke="#e08faa" stroke-width="2"/><text x="${sx}" y="${sy + S(3)}" text-anchor="middle" font-size="${Math.max(6,S(7))}" font-weight="700" fill="#a84d68" font-family="sans-serif">SOAP</text></g>` };
+        return { hand: `<g transform="rotate(-12 ${sx} ${sy})"><rect x="${sx - SS(16)}" y="${sy - SS(10)}" width="${SS(32)}" height="${SS(20)}" rx="${6 * soapScale}" fill="#f7b3c8" stroke="#e08faa" stroke-width="${2 * soapScale}"/><text x="${sx}" y="${sy + SS(3)}" text-anchor="middle" font-size="${Math.max(6,SS(7))}" font-weight="700" fill="#a84d68" font-family="sans-serif">SOAP</text></g>` };
       }
       return {};
     }

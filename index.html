@@ -1066,7 +1066,21 @@
         <path d="M ${cx} ${noseY + 8} q ${noseW * 1.1} ${noseW * 1.6} ${noseW * 2.6} ${noseW * 0.3}" fill="none" stroke="#6d5a63" stroke-width="${mouthStroke}" stroke-linecap="round"/>
       `;
     }
-    const mouth = `
+    const mouth = isQueenLook ? `
+      <g class="mouth queen-mouth">
+        <path d="M ${cx - noseW} ${noseY - 1} Q ${cx} ${noseY - 6} ${cx + noseW} ${noseY - 1} Q ${cx} ${noseY + 10} ${cx - noseW} ${noseY - 1} Z" fill="#f08fa1"/>
+        <g class="mouth-open">
+          <ellipse cx="${cx}" cy="${noseY + 14}" rx="${noseW * 1.8}" ry="${noseW * 0.6}" fill="#5a3040">
+            <animate attributeName="ry" values="${noseW*0.5};${noseW*2.1};${noseW*0.5};${noseW*1.6};${noseW*0.5}" dur="1.412s" repeatCount="indefinite"/>
+            <animate attributeName="cy" values="${noseY + 12};${noseY + 14};${noseY + 12};${noseY + 13.5};${noseY + 12}" dur="1.412s" repeatCount="indefinite"/>
+          </ellipse>
+          <ellipse cx="${cx}" cy="${noseY + 15}" rx="${noseW * 1.1}" ry="${noseW * 0.3}" fill="#f08fa1" opacity=".9">
+            <animate attributeName="ry" values="${noseW*0.2};${noseW*1.0};${noseW*0.2};${noseW*0.8};${noseW*0.2}" dur="1.412s" repeatCount="indefinite"/>
+            <animate attributeName="cy" values="${noseY + 13};${noseY + 15};${noseY + 13};${noseY + 14.5};${noseY + 13}" dur="1.412s" repeatCount="indefinite"/>
+          </ellipse>
+        </g>
+      </g>
+    ` : `
       <g class="mouth">
         <path d="M ${cx - noseW} ${noseY - 1} Q ${cx} ${noseY - 6} ${cx + noseW} ${noseY - 1} Q ${cx} ${noseY + 10} ${cx - noseW} ${noseY - 1} Z" fill="#f08fa1"/>
         <g class="mouth-closed">${mouthPaths}</g>
@@ -3587,18 +3601,23 @@
     }
     function meow(t, dur = 0.28, f0 = 520, f1 = 720, f2 = 420) {
       const o = ctx.createOscillator();
+      const o2 = ctx.createOscillator();
       const g = ctx.createGain();
       const f = ctx.createBiquadFilter();
-      f.type = "bandpass"; f.frequency.value = 1800; f.Q.value = 1.2;
+      f.type = "bandpass"; f.frequency.value = 1600; f.Q.value = 1.0;
       o.type = "sawtooth";
       o.frequency.setValueAtTime(f0, t);
       o.frequency.linearRampToValueAtTime(f1, t + dur * 0.3);
       o.frequency.linearRampToValueAtTime(f2, t + dur);
+      o2.type = "triangle";
+      o2.frequency.setValueAtTime(f0 * 1.01, t);
+      o2.frequency.linearRampToValueAtTime(f1 * 1.01, t + dur * 0.3);
+      o2.frequency.linearRampToValueAtTime(f2 * 1.01, t + dur);
       g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(0.10, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.30, t + 0.02);
       g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      o.connect(f).connect(g).connect(ctx.destination);
-      o.start(t); o.stop(t + dur + 0.02);
+      o.connect(f); o2.connect(f); f.connect(g).connect(ctx.destination);
+      o.start(t); o2.start(t); o.stop(t + dur + 0.02); o2.stop(t + dur + 0.02);
     }
     function scheduleBar(startAt) {
       stomp(startAt + beat * 0);

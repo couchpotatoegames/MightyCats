@@ -3127,7 +3127,7 @@
       }
       updateFightCounterUI();
       if (runCompleted) {
-        showGameEndOverlay("Alle Sets sind gespielt. Match-Ende! Spieler mit den wenigsten Punkten beginnt das neue Spiel.", "Match-Ende", "Neues Spiel", () => {
+        showGameEndOverlay("Alle Sets sind gespielt. Match-Ende!", "Match-Ende", "Neues Spiel", () => {
           resetFightCounter();
           if (isGameMode()) showStartPlayerOverlay();
         });

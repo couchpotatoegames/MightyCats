@@ -1937,32 +1937,32 @@
             </g>
           </g>`;
       } else {
-        const hatTipX = cx + 0.42 * headR;
-        const hatTipY = headCY - 1.45 * headR;
-        const brimY = headCY - 0.78 * headR;
+        const hatTipX = cx + 0.30 * headR;
+        const hatTipY = headCY - 1.35 * headR;
+        const brimY = headCY - 0.68 * headR;
         eventHeadBack = `
           <g class="event-santa-hat">
             <path d="M ${cx - 0.78 * headR} ${brimY}
-                     Q ${cx - 0.55 * headR} ${headCY - 1.18 * headR} ${hatTipX} ${hatTipY}
-                     Q ${cx + 0.25 * headR} ${headCY - 1.02 * headR} ${cx + 0.82 * headR} ${brimY}
+                     Q ${cx - 0.55 * headR} ${headCY - 1.12 * headR} ${hatTipX} ${hatTipY}
+                     Q ${cx + 0.25 * headR} ${headCY - 0.96 * headR} ${cx + 0.82 * headR} ${brimY}
                      Z" fill="#d93a3a" stroke="#b72a2a" stroke-width="2.2"/>
-            <path d="M ${cx - 0.55 * headR} ${brimY - 0.06 * headR} Q ${cx - 0.05 * headR} ${headCY - 1.05 * headR} ${hatTipX - 0.05 * headR} ${hatTipY + 0.08 * headR}"
+            <path d="M ${cx - 0.55 * headR} ${brimY - 0.06 * headR} Q ${cx - 0.05 * headR} ${headCY - 0.98 * headR} ${hatTipX - 0.05 * headR} ${hatTipY + 0.08 * headR}"
                   fill="none" stroke="rgba(255,255,255,.18)" stroke-width="5" stroke-linecap="round"/>
           </g>`;
         eventHeadFront = `
           <g class="event-santa-hat-front">
             <rect x="${cx - 0.92 * headR}" y="${brimY - 0.06 * headR}" width="${1.84 * headR}" height="${0.24 * headR}" rx="${0.12 * headR}" fill="#fff7f7" stroke="#eadfdf" stroke-width="1.8"/>
             <circle cx="${hatTipX}" cy="${hatTipY}" r="${0.13 * headR}" fill="#fff7f7" stroke="#eadfdf" stroke-width="1.5"/>
-            <path d="M ${cx - 0.56 * headR} ${headCY + 0.16 * headR}
-                     Q ${cx - 0.72 * headR} ${headCY + 0.56 * headR} ${cx - 0.34 * headR} ${headCY + 0.98 * headR}
-                     Q ${cx} ${headCY + 1.28 * headR} ${cx + 0.34 * headR} ${headCY + 0.98 * headR}
-                     Q ${cx + 0.72 * headR} ${headCY + 0.56 * headR} ${cx + 0.56 * headR} ${headCY + 0.16 * headR}
-                     Q ${cx + 0.32 * headR} ${headCY + 0.46 * headR} ${cx} ${headCY + 0.58 * headR}
-                     Q ${cx - 0.32 * headR} ${headCY + 0.46 * headR} ${cx - 0.56 * headR} ${headCY + 0.16 * headR} Z"
+            <path d="M ${cx - 0.56 * headR} ${headCY + 0.24 * headR}
+                     Q ${cx - 0.72 * headR} ${headCY + 0.66 * headR} ${cx - 0.34 * headR} ${headCY + 1.08 * headR}
+                     Q ${cx} ${headCY + 1.38 * headR} ${cx + 0.34 * headR} ${headCY + 1.08 * headR}
+                     Q ${cx + 0.72 * headR} ${headCY + 0.66 * headR} ${cx + 0.56 * headR} ${headCY + 0.24 * headR}
+                     Q ${cx + 0.32 * headR} ${headCY + 0.54 * headR} ${cx} ${headCY + 0.66 * headR}
+                     Q ${cx - 0.32 * headR} ${headCY + 0.54 * headR} ${cx - 0.56 * headR} ${headCY + 0.24 * headR} Z"
                   fill="#fff8f8" stroke="#efe3e3" stroke-width="1.6" opacity=".98"/>
-            <path d="M ${cx - 0.36 * headR} ${headCY + 0.62 * headR} Q ${cx} ${headCY + 1.05 * headR} ${cx + 0.36 * headR} ${headCY + 0.62 * headR}"
+            <path d="M ${cx - 0.36 * headR} ${headCY + 0.72 * headR} Q ${cx} ${headCY + 1.15 * headR} ${cx + 0.36 * headR} ${headCY + 0.72 * headR}"
                   fill="none" stroke="#e8dada" stroke-width="1.5" stroke-linecap="round"/>
-            <path d="M ${cx - 0.20 * headR} ${headCY + 0.78 * headR} Q ${cx} ${headCY + 1.12 * headR} ${cx + 0.20 * headR} ${headCY + 0.78 * headR}"
+            <path d="M ${cx - 0.20 * headR} ${headCY + 0.88 * headR} Q ${cx} ${headCY + 1.22 * headR} ${cx + 0.20 * headR} ${headCY + 0.88 * headR}"
                   fill="none" stroke="#efe6e6" stroke-width="1.2" stroke-linecap="round"/>
           </g>`;
       }

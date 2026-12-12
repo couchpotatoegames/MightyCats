@@ -4163,13 +4163,13 @@
   function playQueenBeat() {
     stopQueenBeat();
     const ctx = ensureAudio();
-    const bpm = 138;
+    const bpm = 152;
     const beat = 60 / bpm;
     const barDur = beat * 4;
     function stomp(t, strong=false) {
-      const voices = 12; // viele Füße / BUMM (Menge)
+      const voices = 16; // viele Füße / BUMM (Menge)
       for (let i = 0; i < voices; i++) {
-        const tt = t + Math.random() * 0.03;
+        const tt = t + Math.random() * 0.04;
         const o = ctx.createOscillator();
         const g = ctx.createGain();
         o.type = "sine";
@@ -4190,9 +4190,9 @@
       }
     }
     function clap(t) {
-      const voices = 16; // viele Klatscher / TSCHACK (Menge)
+      const voices = 22; // viele Klatscher / TSCHACK (Menge)
       for (let i = 0; i < voices; i++) {
-        const tt = t + Math.random() * 0.04;
+        const tt = t + Math.random() * 0.05;
         const len = 0.06 + Math.random() * 0.05;
         const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * len), ctx.sampleRate);
         const d = buf.getChannelData(0);

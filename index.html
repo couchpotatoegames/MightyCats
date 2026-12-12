@@ -587,7 +587,7 @@
       <div class="mode-note" id="modeNote">Spielmodus: nur Zufallskatzen möglich.</div>
       <div class="hint-wrap">
         <button type="button" class="hint-toggle" id="hintToggle" aria-expanded="false" aria-controls="hintText">Tipp anzeigen</button>
-        <p class="hint" id="hintText" hidden>Tipp: Alter 0 ergibt ein winziges Kätzchen, ab 8 Jahren wird sie gemütlich. Streichele die Katze zum Schnurren.</p>
+        <p class="hint" id="hintText" hidden>Tipp: Alter 0 ergibt ein winziges Kätzchen, ab 8 J wird sie gemütlich. Streichele die Katze zum Schnurren.</p>
         <p class="intro-note">Name, Alter, Geschlecht, Wesen eingeben – und deine Katze wird gezeichnet. Name und Alter prägen ihr Aussehen.</p>
       </div>
     </section>
@@ -1072,12 +1072,12 @@
         <path d="M ${cx - noseW} ${noseY - 1} Q ${cx} ${noseY - 6} ${cx + noseW} ${noseY - 1} Q ${cx} ${noseY + 10} ${cx - noseW} ${noseY - 1} Z" fill="#f08fa1"/>
         <g class="mouth-open">
           <ellipse cx="${cx}" cy="${noseY + 14}" rx="${noseW * 1.8}" ry="${noseW * 0.6}" fill="#5a3040">
-            <animate attributeName="ry" values="${noseW*0.5};${noseW*2.1};${noseW*0.5};${noseW*1.6};${noseW*0.5}" dur="1.412s" repeatCount="indefinite"/>
-            <animate attributeName="cy" values="${noseY + 12};${noseY + 14};${noseY + 12};${noseY + 13.5};${noseY + 12}" dur="1.412s" repeatCount="indefinite"/>
+            <animate attributeName="ry" values="${noseW*0.4};${noseW*0.4};${noseW*1.8};${noseW*0.5};${noseW*1.9};${noseW*0.5};${noseW*1.5};${noseW*0.5};${noseW*2.2};${noseW*0.4}" keyTimes="0;0.60;0.66;0.72;0.78;0.82;0.86;0.90;0.95;1" dur="2.857s" repeatCount="indefinite"/>
+            <animate attributeName="cy" values="${noseY + 12};${noseY + 12};${noseY + 14};${noseY + 12};${noseY + 14};${noseY + 12};${noseY + 13.5};${noseY + 12};${noseY + 14};${noseY + 12}" keyTimes="0;0.60;0.66;0.72;0.78;0.82;0.86;0.90;0.95;1" dur="2.857s" repeatCount="indefinite"/>
           </ellipse>
           <ellipse cx="${cx}" cy="${noseY + 15}" rx="${noseW * 1.1}" ry="${noseW * 0.3}" fill="#f08fa1" opacity=".9">
-            <animate attributeName="ry" values="${noseW*0.2};${noseW*1.0};${noseW*0.2};${noseW*0.8};${noseW*0.2}" dur="1.412s" repeatCount="indefinite"/>
-            <animate attributeName="cy" values="${noseY + 13};${noseY + 15};${noseY + 13};${noseY + 14.5};${noseY + 13}" dur="1.412s" repeatCount="indefinite"/>
+            <animate attributeName="ry" values="${noseW*0.2};${noseW*0.2};${noseW*0.9};${noseW*0.2};${noseW*1.0};${noseW*0.2};${noseW*0.8};${noseW*0.2};${noseW*1.1};${noseW*0.2}" keyTimes="0;0.60;0.66;0.72;0.78;0.82;0.86;0.90;0.95;1" dur="2.857s" repeatCount="indefinite"/>
+            <animate attributeName="cy" values="${noseY + 13};${noseY + 13};${noseY + 15};${noseY + 13};${noseY + 15};${noseY + 13};${noseY + 14.5};${noseY + 13};${noseY + 15};${noseY + 13}" keyTimes="0;0.60;0.66;0.72;0.78;0.82;0.86;0.90;0.95;1" dur="2.857s" repeatCount="indefinite"/>
           </ellipse>
         </g>
       </g>
@@ -2134,6 +2134,8 @@
     const hasBoombox = acc.hand === "ghettoblaster" || (acc.extras || []).includes("ghettoblaster");
     const isNietzscheLook = nameLower.includes("nietzsche");
     const isQueenLook = nameLower.includes("the queen") || nameLower === "queen";
+    const isErnoldLook = nameLower.includes("ernold") || nameLower.includes("arnold");
+    const isMartyLook = nameLower.includes("marty");
     if (nameLower.includes("cat stevens")) {
       // Mikrofon (Ständer links)
       handAcc += `<g transform="translate(${cx - 78}, ${bodyCY - 30})">
@@ -2208,6 +2210,45 @@
         <line x1="-12" y1="85" x2="12" y2="85" stroke="#9aa1aa" stroke-width="3" stroke-linecap="round"/>
         <rect x="-6" y="-34" width="12" height="16" rx="5" fill="#8a8f99" stroke="#5f6670" stroke-width="1.2"/>
         <line x1="0" y1="-20" x2="0" y2="-18" stroke="#9aa1aa" stroke-width="3"/>
+      </g>`;
+    }
+    if (isErnoldLook) {
+      // Terminator-inspiriert: Sonnenbrille, Lederjacke, rotes Auge/Metall-Andeutung
+      faceAcc += `<g>
+        <rect x="${cx - 44}" y="${headCY - 24}" width="36" height="16" rx="4" fill="#1f1f24" stroke="#555" stroke-width="1.2"/>
+        <rect x="${cx + 8}" y="${headCY - 24}" width="36" height="16" rx="4" fill="#1f1f24" stroke="#555" stroke-width="1.2"/>
+        <rect x="${cx - 8}" y="${headCY - 19}" width="16" height="4" rx="2" fill="#444"/>
+        <circle cx="${cx + 26}" cy="${headCY - 16}" r="3.2" fill="#ff3b3b" opacity="0.9"/>
+        <circle cx="${cx + 26}" cy="${headCY - 16}" r="1.4" fill="#ffd0d0"/>
+        <path d="M ${cx - 30} ${headCY + 24} Q ${cx} ${headCY + 30} ${cx + 30} ${headCY + 24}" fill="none" stroke="#6b4a42" stroke-width="2" stroke-linecap="round"/>
+        <path d="M ${cx + 18} ${headCY + 8} L ${cx + 42} ${headCY + 10} L ${cx + 40} ${headCY + 28} L ${cx + 22} ${headCY + 30} Z" fill="#9aa3ad" opacity="0.18" stroke="#9aa3ad" stroke-width="1"/>
+      </g>`;
+      bodyAcc += `<g>
+        <path d="M ${cx - bodyRX*0.95} ${bodyCY - bodyRY*0.55}
+                 Q ${cx} ${bodyCY - bodyRY*0.82} ${cx + bodyRX*0.95} ${bodyCY - bodyRY*0.55}
+                 L ${cx + bodyRX*0.82} ${bodyCY + bodyRY*0.45}
+                 Q ${cx} ${bodyCY + bodyRY*0.72} ${cx - bodyRX*0.82} ${bodyCY + bodyRY*0.45} Z"
+              fill="#2f343a" stroke="#1a1e22" stroke-width="2"/>
+        <path d="M ${cx} ${bodyCY - bodyRY*0.68} L ${cx - bodyRX*0.18} ${bodyCY - bodyRY*0.05} L ${cx} ${bodyCY + bodyRY*0.05} L ${cx + bodyRX*0.18} ${bodyCY - bodyRY*0.05} Z" fill="#1f2328" stroke="#555" stroke-width="1"/>
+        <path d="M ${cx - bodyRX*0.35} ${bodyCY - bodyRY*0.15} L ${cx - bodyRX*0.55} ${bodyCY + bodyRY*0.25}" stroke="#555" stroke-width="1.5"/>
+        <path d="M ${cx + bodyRX*0.35} ${bodyCY - bodyRY*0.15} L ${cx + bodyRX*0.55} ${bodyCY + bodyRY*0.25}" stroke="#555" stroke-width="1.5"/>
+      </g>`;
+    }
+    if (isMartyLook) {
+      // Marty: rote Daunenweste ohne Ärmel
+      bodyAcc += `<g>
+        <path d="M ${cx - bodyRX*0.92} ${bodyCY - bodyRY*0.45}
+                 Q ${cx} ${bodyCY - bodyRY*0.78} ${cx + bodyRX*0.92} ${bodyCY - bodyRY*0.45}
+                 L ${cx + bodyRX*0.78} ${bodyCY + bodyRY*0.55}
+                 Q ${cx} ${bodyCY + bodyRY*0.75} ${cx - bodyRX*0.78} ${bodyCY + bodyRY*0.55} Z"
+              fill="#e24a3b" stroke="#b83a2f" stroke-width="2"/>
+        <path d="M ${cx} ${bodyCY - bodyRY*0.60} L ${cx} ${bodyCY + bodyRY*0.58}" stroke="#b83a2f" stroke-width="1.8"/>
+        <path d="M ${cx - bodyRX*0.70} ${bodyCY - bodyRY*0.05} Q ${cx - bodyRX*0.55} ${bodyCY - bodyRY*0.25} ${cx - bodyRX*0.35} ${bodyCY - bodyRY*0.35}" fill="none" stroke="#b83a2f" stroke-width="2"/>
+        <path d="M ${cx + bodyRX*0.70} ${bodyCY - bodyRY*0.05} Q ${cx + bodyRX*0.55} ${bodyCY - bodyRY*0.25} ${cx + bodyRX*0.35} ${bodyCY - bodyRY*0.35}" fill="none" stroke="#b83a2f" stroke-width="2"/>
+        ${[-0.25,-0.05,0.15,0.35].map(dy => `<path d="M ${cx - bodyRX*0.62} ${bodyCY + bodyRY*dy} L ${cx - bodyRX*0.12} ${bodyCY + bodyRY*dy} M ${cx + bodyRX*0.12} ${bodyCY + bodyRY*dy} L ${cx + bodyRX*0.62} ${bodyCY + bodyRY*dy}" stroke="#c94135" stroke-width="1.2"/>`).join("")}
+        <circle cx="${cx - bodyRX*0.18}" cy="${bodyCY - bodyRY*0.05}" r="2.2" fill="#d8d8d8" stroke="#aaa" stroke-width="0.6"/>
+        <circle cx="${cx - bodyRX*0.18}" cy="${bodyCY + bodyRY*0.18}" r="2.2" fill="#d8d8d8" stroke="#aaa" stroke-width="0.6"/>
+        <circle cx="${cx - bodyRX*0.18}" cy="${bodyCY + bodyRY*0.41}" r="2.2" fill="#d8d8d8" stroke="#aaa" stroke-width="0.6"/>
       </g>`;
     }
 
@@ -2718,11 +2759,11 @@
     const years = catYears(base.age);
     const fact = pick(FACTS);
     const yearsText = years === 0 ? "noch kein Katzenjahr" : `ca. ${years} Katzenjahre`;
-    const ageText = base.age === 0 ? "Baby" : `${base.age} ${base.age === 1 ? "Jahr" : "Jahre"} alt`;
+    const ageText = base.age === 0 ? "Baby" : `${base.age} J alt`;
     const cleanLabel = base.clean.key === "sauber" ? "sauber" : base.clean.key;
 
     caption.innerHTML = `
-      <div><strong>${esc(base.name)}</strong> · ${ageText} (${base.ageInfo.label}) · ${genderLabel} · ${esc(base.wesen)} · ${cleanLabel}</div>
+      <div><strong>${esc(base.name)}</strong> · ${ageText} · ${genderLabel} · ${esc(base.wesen)} · ${cleanLabel}</div>
       <div class="sub">${visuals.pal.adj} Katze, ${patternLabel}, ${base.build.label} · ${yearsText} · zum Schnurren streicheln · zum Miauen anstupsen</div>
     `;
     if (catFact) catFact.textContent = fact;
@@ -3202,6 +3243,32 @@
       };
       stats.bonus = { speed: 0, endurance: 0, strength: 0 };
     }
+    const isErnoldCat = (name || "").toLowerCase().includes("ernold") || (name || "").toLowerCase().includes("arnold");
+    if (isErnoldCat) {
+      stats.ability = {
+        id: "ernold",
+        name: "The Ernold",
+        type: "special",
+        mod: null,
+        effect: "Terminator-Modus: +1 stärker bei allem (Tempo, Ausdauer, Stärke, Gewicht)."
+      };
+      stats.bonus = { speed: 1, endurance: 1, strength: 1 };
+      stats.speed = stats.speed + 1;
+      stats.endurance = stats.endurance + 1;
+      stats.strength = stats.strength + 1;
+      stats.gewicht = Math.round((stats.gewicht + 1) * 10) / 10;
+      if (stats.base) {
+        stats.base.speed = stats.base.speed; // Anzeige bleibt konsistent (Bonus zeigt +1)
+        stats.base.endurance = stats.base.endurance;
+        stats.base.strength = stats.base.strength;
+      }
+      // Gewichtslimit-Regel konsistent halten
+      if (stats.weightOnlyDefense && !stats.zeroSpeed) {
+        const g = stats.gewicht;
+        const cap = g > 10.0 ? 1.5 : g >= 9.5 ? 2.0 : g >= 8.0 ? 3.0 : g >= 7.5 ? 4.0 : g >= 7.0 ? 4.5 : g >= 6.5 ? 5.0 : g >= 6.0 ? 5.5 : Infinity;
+        if (stats.speed > cap) stats.speed = cap;
+      }
+    }
     const isSpaceCat = !!(stats && stats.ability && stats.ability.id === "weltraumkatze");
     name = applySpaceTitle(name, isSpaceCat);
     const audioProfile = computeAudioProfile({ stage, build, wesen, stats, name, gender });
@@ -3302,7 +3369,7 @@
   });
 
   const SIMPLE_CAT_NAMES = ["Mimi", "Momo", "Krümel", "Nala", "Simba", "Pünktchen", "Flocke", "Kalle", "Zimt", "Oreo", "Luna", "Balu", "Winter", "Rose", "Schnee", "Ruby", "Shadow", "Goldie", "Pfeffer", "Lavendel", "Minty", "Sunny", "Loki", "Mila", "Findus", "Susi", "Leo", "Cleo", "Tiger", "Wolke", "Nougat", "Cookie", "Mokka", "Pixel", "Gizmo", "Lilo", "Nino", "Mausi", "Fritzi", "Bella", "Tapsi", "Otto", "Bismark", "Freddy", "Paulchen"];
-  const RARE_CAT_NAMES = ["Depp", "Joni Depp", "Blechschädel", "Doofes Vieh", "Drecksvieh", "Dödel", "Muschi", "Dicker", "Stinker", "Cat Stevens", "Catharina die Große", "The Queen", "Marty"];
+  const RARE_CAT_NAMES = ["Depp", "Joni Depp", "Blechschädel", "Doofes Vieh", "Drecksvieh", "Dödel", "Muschi", "Dicker", "Stinker", "Cat Stevens", "Catharina die Große", "The Queen", "Marty", "The Ernold"];
   const COMPOUND_TITLES = ["Herr", "Frau", "Tante", "Onkel", "Prinz", "Prinzessin", "Käpt’n", "Professor", "Doktor", "Baron", "Gräfin"];
   const COMPOUND_CORES = ["Schnurri", "Tatze", "Pfötchen", "Flauschi", "Kratz", "Mauzi", "Schnurrbert", "Fellchen", "Brummi", "Naseweis", "Schmuse", "Wuschel", "Funkel", "Stupsi", "Murrli", "Otto", "Bismark"];
   function randomCatName() {
@@ -3575,7 +3642,7 @@
   function playQueenBeat() {
     stopQueenBeat();
     const ctx = ensureAudio();
-    const bpm = 170;
+    const bpm = 84;
     const beat = 60 / bpm;
     const barDur = beat * 4;
     function stomp(t, strong=false) {
@@ -3641,15 +3708,15 @@
       o.start(t); o2.start(t); o.stop(t + dur + 0.02); o2.stop(t + dur + 0.02);
     }
     function scheduleBar(startAt) {
-      stomp(startAt + beat * 0);
-      stomp(startAt + beat * 1);
+      // We-Will-Rock-You: STOMP STOMP CLAP (Pause)
+      stomp(startAt + beat * 0, true);
+      stomp(startAt + beat * 1, false);
       clap(startAt + beat * 2);
-      // automatisch miauend über dem Beat
-      meow(startAt + beat * 0.55, 0.16, 520, 760, 460);
+      // Miauen rhythmisch passend (auf "we will rock you"-Phrase)
       meow(startAt + beat * 2.55, 0.18, 480, 700, 420);
-      meow(startAt + beat * 3.0, 0.18, 480, 680, 420);
-      meow(startAt + beat * 3.35, 0.14, 420, 560, 380);
-      meow(startAt + beat * 3.6, 0.30, 500, 760, 360);
+      meow(startAt + beat * 3.0, 0.18, 520, 760, 440);
+      meow(startAt + beat * 3.35, 0.16, 420, 600, 380);
+      meow(startAt + beat * 3.65, 0.32, 500, 780, 360);
     }
     scheduleBar(ctx.currentTime + 0.02);
     queenLoop = setInterval(() => {
@@ -4206,7 +4273,8 @@
       { status:"silver", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:5, name:"Nietzsche-Katze", label:"Nietzsche-Katze (silber)" },
       { status:"gold", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:5, name:"Nietzsche-Katze", label:"Nietzsche-Katze (gold)" },
       { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:5, name:"The Queen", label:"The Queen (Freddy)" },
-      { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:3, name:"Marty", label:"Marty (Zeitreise)" }
+      { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:3, name:"Marty", label:"Marty (Zeitreise)" },
+      { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:6, name:"The Ernold", label:"The Ernold (Terminator)" }
     ];
   }
 

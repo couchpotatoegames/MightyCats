@@ -568,6 +568,8 @@
         throw new Error("MightyCats: mobile only");
       }
       sessionStorage.setItem("mc_access_token", token);
+      const qrLink = document.querySelector('a[href="qr.html"]');
+      if (qrLink) qrLink.style.display = "none";
       // Token aus der Adresszeile entfernen (bleibt in Session)
       if (params.has("t") || hash.has("t")) {
         const clean = new URL(location.href);

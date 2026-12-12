@@ -3645,6 +3645,17 @@
       };
       stats.bonus = { speed: 0, endurance: 0, strength: 0 };
     }
+    const isCatStevensName = (name || "").toLowerCase().includes("cat stevens");
+    if (isCatStevensName) {
+      stats.ability = {
+        id: "cat-stevens",
+        name: "Cat Stevens",
+        type: "special",
+        mod: null,
+        effect: "Singt alle in den Schlaf: Bei allen Katzen Geschwindigkeit, Ausdauer und Stärke -1."
+      };
+      stats.bonus = { speed: 0, endurance: 0, strength: 0 };
+    }
     const isSpaceCat = !!(stats && stats.ability && stats.ability.id === "weltraumkatze");
     name = applySpaceTitle(name, isSpaceCat);
     const audioProfile = computeAudioProfile({ stage, build, wesen, stats, name, gender });

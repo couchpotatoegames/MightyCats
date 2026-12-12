@@ -488,8 +488,8 @@
         <button class="game-card-btn" type="button" id="surpriseGame" title="Nächste Katze">nächste Katze
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2Q13.1 9.4 20.8 12 13.1 14.6 12 21.8 10.9 14.6 3.2 12 10.9 9.4 12 2.2Z"/></svg>
         </button>
-        <button type="button" class="fight-counter" id="fightCounter" title="Kampfzähler (Tippen zum Zurücksetzen)" aria-label="Kampfzähler: Kampf, Game, Satz">
-          <span class="fc-row"><span class="fc-label">K</span> <span id="fcFight">1/5</span></span>
+        <button type="button" class="fight-counter" id="fightCounter" title="Zähler (Tippen zum Zurücksetzen)" aria-label="Zähler: Fight, Game, Set">
+          <span class="fc-row"><span class="fc-label">F</span> <span id="fcFight">1/5</span></span>
           <span class="fc-row"><span class="fc-label">G</span> <span id="fcGame">1/5</span></span>
           <span class="fc-row"><span class="fc-label">S</span> <span id="fcSet">1/3</span></span>
         </button>
@@ -1292,17 +1292,33 @@
       const isOutdoor = ["gasse","muelltonne","muelleimer","arena"].includes(kind);
       const snowSeason = (month === 12 || month <= 3);
       let weatherOverlay = "";
+      let weatherState = (typeof window !== "undefined" && window.__mcatWeatherState) ? window.__mcatWeatherState : null;
+      const wState = { rain: false, snow: false, snowGround: false };
       if (isOutdoor) {
         const doSnow = snowSeason ? (Math.random() < 0.75) : false;
         const doRain = !doSnow ? (Math.random() < 0.35) : false;
+        const snowOnGround = snowSeason && (doSnow || Math.random() < 0.55);
+        if (snowOnGround) {
+          wState.snowGround = true;
+          weatherOverlay += `<g class="weather-snow-ground" opacity=".92">
+            <path d="M0 286 C30 280 55 292 86 286 C118 279 146 292 176 286 C206 280 236 292 268 286 C286 283 304 288 320 286 L320 340 L0 340 Z" fill="#eef5fb" opacity=".55"/>
+            <path d="M0 300 C26 296 52 304 82 299 C112 294 142 305 172 299 C202 294 232 305 262 299 C282 296 302 302 320 299 L320 340 L0 340 Z" fill="#f7fbff" opacity=".72"/>
+            <ellipse cx="42" cy="304" rx="18" ry="5" fill="#ffffff" opacity=".55"/>
+            <ellipse cx="156" cy="308" rx="24" ry="6" fill="#ffffff" opacity=".5"/>
+            <ellipse cx="268" cy="304" rx="20" ry="5" fill="#ffffff" opacity=".55"/>
+          </g>`;
+        }
         if (doSnow) {
+          wState.snow = true;
           const flakes = [[20,30,2.2,0],[70,18,1.8,1.2],[120,40,2.5,0.6],[170,22,1.6,1.8],[220,35,2.3,0.3],[270,16,1.9,1.5],[300,42,2.0,0.9],[45,70,1.7,2.1],[95,85,2.1,0.4],[150,75,1.5,1.1],[200,90,2.4,1.7],[255,78,1.8,0.8],[295,95,1.6,2.0],[35,120,2.0,1.3],[85,135,1.7,0.2],[140,125,2.2,1.6],[190,140,1.5,0.7],[245,128,2.0,1.9],[285,145,1.8,0.5]].map(([x,y,r,d],i)=>`<circle class="snowflake" cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${0.55 + (i%3)*0.15}" style="animation-delay:${d}s"/>`).join("");
-          weatherOverlay = `<g class="weather-snow">${flakes}</g>`;
+          weatherOverlay += `<g class="weather-snow">${flakes}</g>`;
         } else if (doRain) {
+          wState.rain = true;
           const drops = [[18,20,0],[55,35,0.4],[90,15,0.8],[130,28,0.2],[170,18,1.0],[210,32,0.5],[250,20,0.9],[290,30,0.1],[35,70,0.6],[75,85,1.1],[115,75,0.3],[155,90,0.7],[195,72,1.2],[235,88,0.4],[275,78,0.8],[305,65,0.2],[60,120,0.9],[100,130,0.1],[145,118,0.5],[185,132,1.0],[225,122,0.3],[265,135,0.7],[300,115,1.1]].map(([x,y,d])=>`<line class="raindrop" x1="${x}" y1="${y}" x2="${x-2}" y2="${y+10}" stroke="#a9d4f5" stroke-width="1.6" stroke-linecap="round" opacity=".7" style="animation-delay:${d}s"/>`).join("");
-          weatherOverlay = `<g class="weather-rain">${drops}</g>`;
+          weatherOverlay += `<g class="weather-rain">${drops}</g>`;
         }
       }
+      if (typeof globalThis !== "undefined") globalThis.__mcatWeatherState = wState;
       const treeOnLeft = christmasTree && hasBoxsack && ["boxring", "dojo", "gasse", "keller", "arena"].includes(kind);
       const isBoxring = kind === "boxring";
       const fireplaceOverlay = (fireplaceSeason && indoorForFireplace && ! (christmasTree && hasBoxsack && ["boxring","dojo","gasse","keller","arena"].includes(kind)) && Math.random() < 0.6) ? `
@@ -1706,7 +1722,18 @@
       }
       return "";
     }
+    if (typeof globalThis !== "undefined") globalThis.__mcatWeatherState = { rain:false, snow:false, snowGround:false };
     const backgroundLayer = renderBackground(background, { clean, christmasTree });
+    const weatherNow = (typeof globalThis !== "undefined" && globalThis.__mcatWeatherState) ? globalThis.__mcatWeatherState : { rain:false };
+    const wetOverlay = weatherNow.rain ? `
+      <g opacity=".55">
+        <path d="M ${cx - headR*0.35} ${headCY - headR*0.15} q 2 6 0 10" fill="none" stroke="#9fd3ff" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M ${cx + headR*0.25} ${headCY - headR*0.05} q 2 6 0 10" fill="none" stroke="#9fd3ff" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M ${cx - bodyRX*0.2} ${bodyCY - bodyRY*0.2} q 2 7 0 12" fill="none" stroke="#a8d8ff" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M ${cx + bodyRX*0.35} ${bodyCY + bodyRY*0.1} q 2 7 0 12" fill="none" stroke="#a8d8ff" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M ${cx - bodyRX*0.55} ${bodyCY + bodyRY*0.2} q 2 7 0 12" fill="none" stroke="#a8d8ff" stroke-width="1.6" stroke-linecap="round"/>
+        <ellipse cx="${cx + bodyRX*0.1}" cy="${bodyCY + bodyRY*0.72}" rx="${bodyRX*0.9}" ry="${bodyRY*0.18}" fill="#8fc7f2" opacity=".10"/>
+      </g>` : "";
 
     function drawAccessory(key, opts = {}) {
       if (!key || key === "none") return {};
@@ -2128,6 +2155,7 @@
     ${puddleLayer}
     ${poopLayer}
     ${eventFront}
+    ${wetOverlay}
     ${sparkle}
   </g>
 </svg>`;
@@ -2872,7 +2900,7 @@
     generate({ name, age, gender, wesen });
   });
 
-  // Kampfzähler (Spielmodus): 3 Sätze x 5 Spiele x 5 Kämpfe
+  // Zähler (Spielmodus): 3 Sets x 5 Games x 5 Fights
   const fightState = { set: 1, game: 1, fight: 1, started: false };
   function updateFightCounterUI() {
     const s = document.getElementById("fcSet");
@@ -2905,7 +2933,7 @@
   updateFightCounterUI();
   const fightCounterBtn = document.getElementById("fightCounter");
   if (fightCounterBtn) fightCounterBtn.addEventListener("click", () => {
-    if (confirm("Kampfzähler zurücksetzen (Satz 1 · Spiel 1 · Kampf 1)?")) resetFightCounter();
+    if (confirm("Zähler zurücksetzen (Set 1 · Game 1 · Fight 1)?")) resetFightCounter();
   });
 
   const surpriseGameBtn = $("#surpriseGame");

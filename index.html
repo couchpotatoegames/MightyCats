@@ -2194,7 +2194,7 @@
       </g>`;
     }
     if (isQueenLook) {
-      // Freddy-Mercury-inspiriert: Schnurrbart + Mikro + gelbe Jacke + weiße Hose
+      // Freddy-Mercury-inspiriert: Pose, Schnurrbart + Mikro + gelbe Jacke + weiße Hose
       faceAcc += `<g>
         <path d="M ${cx - 26} ${headCY + 18} Q ${cx - 14} ${headCY + 12} ${cx} ${headCY + 17} Q ${cx + 14} ${headCY + 12} ${cx + 26} ${headCY + 18} Q ${cx + 16} ${headCY + 26} ${cx} ${headCY + 22} Q ${cx - 16} ${headCY + 26} ${cx - 26} ${headCY + 18} Z" fill="#2f2522" stroke="#1f1816" stroke-width="1.1"/>
         <path d="M ${cx - 20} ${headCY - 16} Q ${cx - 12} ${headCY - 20} ${cx - 5} ${headCY - 17}" fill="none" stroke="#2f2522" stroke-width="2.4" stroke-linecap="round"/>
@@ -2219,11 +2219,17 @@
                  Q ${cx} ${bodyCY + bodyRY*0.65} ${cx - bodyRX*0.72} ${bodyCY + bodyRY*0.15} Z"
               fill="#f5f5f2" stroke="#d8d8d2" stroke-width="1.8"/>
       </g>`;
-      handAcc += `<g transform="translate(${cx + 70}, ${bodyCY - 10})">
-        <line x1="0" y1="-20" x2="0" y2="85" stroke="#9aa1aa" stroke-width="3" stroke-linecap="round"/>
-        <line x1="-12" y1="85" x2="12" y2="85" stroke="#9aa1aa" stroke-width="3" stroke-linecap="round"/>
-        <rect x="-6" y="-34" width="12" height="16" rx="5" fill="#8a8f99" stroke="#5f6670" stroke-width="1.2"/>
-        <line x1="0" y1="-20" x2="0" y2="-18" stroke="#9aa1aa" stroke-width="3"/>
+      handAcc += `<g>
+        <!-- Freddy-Pose: linker Arm hoch (Faust) -->
+        <path d="M ${cx - bodyRX*0.65} ${bodyCY - bodyRY*0.05} Q ${cx - bodyRX*0.95} ${bodyCY - bodyRY*0.75} ${cx - bodyRX*0.45} ${bodyCY - bodyRY*1.45}" fill="none" stroke="#f2c84b" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="${cx - bodyRX*0.45}" cy="${bodyCY - bodyRY*1.55}" r="10" fill="#f2d6c2" stroke="#d8b9a5" stroke-width="1.4"/>
+        <!-- Mikroständer rechts -->
+        <g transform="translate(${cx + 70}, ${bodyCY - 10})">
+          <line x1="0" y1="-20" x2="0" y2="85" stroke="#9aa1aa" stroke-width="3" stroke-linecap="round"/>
+          <line x1="-12" y1="85" x2="12" y2="85" stroke="#9aa1aa" stroke-width="3" stroke-linecap="round"/>
+          <rect x="-6" y="-34" width="12" height="16" rx="5" fill="#8a8f99" stroke="#5f6670" stroke-width="1.2"/>
+          <line x1="0" y1="-20" x2="0" y2="-18" stroke="#9aa1aa" stroke-width="3"/>
+        </g>
       </g>`;
     }
     if (isErnoldLook) {

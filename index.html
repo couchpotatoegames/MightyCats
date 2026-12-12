@@ -368,12 +368,13 @@
   #scene svg.purring .eyes{animation:none !important;transform:scaleY(0.08)}
   #scene svg .paw-r{transition:transform .35s ease;transform-box:fill-box;transform-origin:50% 20%}
   #scene svg.purring .paw-r{transform:translateY(-7px) rotate(-10deg)}
-  #scene svg.catson-dance .cat{animation:catsonDance .55s ease-in-out infinite;transform-origin:50% 78%;transform-box:fill-box}
+  #scene svg.catson-dance .cat{animation:catsonDance 1.2s ease-in-out infinite;transform-origin:50% 80%;transform-box:fill-box}
   @keyframes catsonDance{
-    0%,100%{transform:rotate(-3deg) translateY(0)}
-    25%{transform:rotate(3deg) translateY(-4px)}
-    50%{transform:rotate(-3deg) translateY(0)}
-    75%{transform:rotate(3deg) translateY(-3px)}
+    0%   {transform:translateX(18px) translateY(0) rotate(-2deg)}
+    25%  {transform:translateX(6px)  translateY(-2px) rotate(0deg)}
+    50%  {transform:translateX(-18px) translateY(0) rotate(2deg)}
+    75%  {transform:translateX(-6px)  translateY(-2px) rotate(0deg)}
+    100% {transform:translateX(18px) translateY(0) rotate(-2deg)}
   }
   #scene svg .mouth-open{opacity:0;transition:opacity .08s ease}
   #scene svg .mouth-closed{transition:opacity .08s ease}

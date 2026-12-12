@@ -2285,17 +2285,50 @@
       </g>`;
     }
     if (isCatsonLook) {
-      // Michael Catson: schwarzer Hut + weißer Handschuh
-      headAcc += `<g transform="translate(${cx}, ${headCY - headR - 6}) rotate(-8)">
-        <ellipse cx="0" cy="10" rx="38" ry="8" fill="#1f1f1f" stroke="#444" stroke-width="1.2"/>
-        <rect x="-18" y="-18" width="36" height="28" rx="4" fill="#1f1f1f" stroke="#444" stroke-width="1.2"/>
-        <rect x="-18" y="2" width="36" height="5" fill="#d8d8d8"/>
+      // Michael Catson (Thriller/MJ-Vibe): Hut, Locken, rote Jacke, weißer Handschuh, weiße Socken
+      headAcc += `<g>
+        <!-- Locken -->
+        <path d="M ${cx - 44} ${headCY - 10} q -8 -10 2 -18 q 6 2 8 10" fill="none" stroke="#2a1c14" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M ${cx + 44} ${headCY - 10} q 8 -10 -2 -18 q -6 2 -8 10" fill="none" stroke="#2a1c14" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M ${cx - 30} ${headCY - 34} q 10 -10 20 -2" fill="none" stroke="#2a1c14" stroke-width="3" stroke-linecap="round"/>
+        <path d="M ${cx + 10} ${headCY - 36} q 10 -8 20 2" fill="none" stroke="#2a1c14" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(${cx}, ${headCY - headR - 8}) rotate(-10)">
+        <ellipse cx="0" cy="10" rx="42" ry="8" fill="#1b1b1b" stroke="#444" stroke-width="1.2"/>
+        <rect x="-20" y="-20" width="40" height="30" rx="4" fill="#1b1b1b" stroke="#444" stroke-width="1.2"/>
+        <rect x="-20" y="1" width="40" height="5" fill="#3a3a3a"/>
       </g>`;
-      handAcc += `<g transform="translate(${cx + 72}, ${bodyCY - 5}) rotate(20)">
-        <ellipse cx="0" cy="2" rx="14" ry="12" fill="#ffffff" stroke="#d8d8d8" stroke-width="1.4"/>
-        <path d="M -9 -8 l -3 -12 M -2 -11 l 0 -14 M 5 -10 l 3 -13 M 11 -6 l 6 -9" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
-        <path d="M -9 -8 l -3 -12 M -2 -11 l 0 -14 M 5 -10 l 3 -13 M 11 -6 l 6 -9" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round"/>
-        <circle cx="6" cy="-2" r="2" fill="#e8f2ff" opacity="0.7"/>
+      faceAcc += `<g>
+        <!-- Sonnenbrille -->
+        <rect x="${cx - 42}" y="${headCY - 24}" width="34" height="14" rx="5" fill="#1f1f24" stroke="#555" stroke-width="1.1"/>
+        <rect x="${cx + 8}" y="${headCY - 24}" width="34" height="14" rx="5" fill="#1f1f24" stroke="#555" stroke-width="1.1"/>
+        <rect x="${cx - 8}" y="${headCY - 19}" width="16" height="4" rx="2" fill="#555"/>
+      </g>`;
+      bodyAcc += `<g>
+        <!-- rote Thriller-Jacke -->
+        <path d="M ${cx - bodyRX*0.95} ${bodyCY - bodyRY*0.55}
+                 Q ${cx} ${bodyCY - bodyRY*0.82} ${cx + bodyRX*0.95} ${bodyCY - bodyRY*0.55}
+                 L ${cx + bodyRX*0.86} ${bodyCY + bodyRY*0.45}
+                 Q ${cx} ${bodyCY + bodyRY*0.72} ${cx - bodyRX*0.86} ${bodyCY + bodyRY*0.45} Z"
+              fill="#d93a3a" stroke="#a82828" stroke-width="2"/>
+        <path d="M ${cx} ${bodyCY - bodyRY*0.70} L ${cx} ${bodyCY + bodyRY*0.45}" stroke="#1f1f1f" stroke-width="2"/>
+        <path d="M ${cx - bodyRX*0.28} ${bodyCY - bodyRY*0.65} L ${cx} ${bodyCY - bodyRY*0.10} L ${cx + bodyRX*0.28} ${bodyCY - bodyRY*0.65}" fill="none" stroke="#1f1f1f" stroke-width="2"/>
+        <path d="M ${cx - bodyRX*0.75} ${bodyCY - bodyRY*0.10} L ${cx - bodyRX*0.55} ${bodyCY + bodyRY*0.25}" stroke="#a82828" stroke-width="2"/>
+        <path d="M ${cx + bodyRX*0.75} ${bodyCY - bodyRY*0.10} L ${cx + bodyRX*0.55} ${bodyCY + bodyRY*0.25}" stroke="#a82828" stroke-width="2"/>
+        <!-- schwarze Hose / Beine-Andeutung -->
+        <path d="M ${cx - bodyRX*0.55} ${bodyCY + bodyRY*0.30} L ${cx - bodyRX*0.42} ${bodyCY + bodyRY*1.05} L ${cx - bodyRX*0.10} ${bodyCY + bodyRY*1.05} L ${cx} ${bodyCY + bodyRY*0.45}
+                 L ${cx + bodyRX*0.10} ${bodyCY + bodyRY*1.05} L ${cx + bodyRX*0.42} ${bodyCY + bodyRY*1.05} L ${cx + bodyRX*0.55} ${bodyCY + bodyRY*0.30}" fill="#2a2a2f" stroke="#1a1a1e" stroke-width="1.6"/>
+        <!-- weiße Socken -->
+        <rect x="${cx - bodyRX*0.42}" y="${bodyCY + bodyRY*0.88}" width="${bodyRX*0.28}" height="${bodyRY*0.16}" rx="2" fill="#f4f4f4"/>
+        <rect x="${cx + bodyRX*0.14}" y="${bodyCY + bodyRY*0.88}" width="${bodyRX*0.28}" height="${bodyRY*0.16}" rx="2" fill="#f4f4f4"/>
+      </g>`;
+      handAcc += `<g transform="translate(${cx + 74}, ${bodyCY - 18}) rotate(18)">
+        <!-- weißer Glitzerhandschuh -->
+        <ellipse cx="0" cy="2" rx="15" ry="13" fill="#ffffff" stroke="#d8d8d8" stroke-width="1.5"/>
+        <path d="M -10 -8 l -3 -13 M -2 -12 l 0 -15 M 6 -11 l 3 -14 M 12 -6 l 7 -9" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M -10 -8 l -3 -13 M -2 -12 l 0 -15 M 6 -11 l 3 -14 M 12 -6 l 7 -9" stroke="#d6d6d6" stroke-width="1.1" stroke-linecap="round"/>
+        <circle cx="4" cy="-2" r="2.2" fill="#eef6ff" opacity="0.85"/>
+        <circle cx="-4" cy="4" r="1.2" fill="#eef6ff" opacity="0.8"/>
       </g>`;
     }
     if (isJackCatLook) {

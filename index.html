@@ -2604,6 +2604,9 @@
     base.goldCollar = !!visuals.goldCollar;
     renderSteckbrief(base.stats, base.goldCollar, base.clean);
     spawnHearts();
+    if (hasGhettoblaster(visuals)) {
+      try { playHipHopBeat(); } catch (err) { /* Audio evtl. blockiert */ }
+    }
   }
 
   function rerollAppearance() {
@@ -3284,6 +3287,72 @@
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === "suspended") audioCtx.resume();
     return audioCtx;
+  }
+
+  function hasGhettoblaster(visuals) {
+    const acc = visuals && visuals.accessories;
+    if (!acc) return false;
+    if (typeof acc === "string") return acc === "ghettoblaster";
+    return acc.hand === "ghettoblaster" || (Array.isArray(acc.extras) && acc.extras.includes("ghettoblaster"));
+  }
+
+  function playHipHopBeat() {
+    const ctx = ensureAudio();
+    const now = ctx.currentTime + 0.02;
+    const bpm = 92;
+    const step = 60 / bpm / 4; // 16th
+    const steps = 16; // 1 Takt
+    function kick(t) {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(120, t);
+      o.frequency.exponentialRampToValueAtTime(35, t + 0.12);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.7, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+      o.connect(g).connect(ctx.destination);
+      o.start(t); o.stop(t + 0.3);
+    }
+    function snare(t) {
+      const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.18), ctx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      const n = ctx.createBufferSource(); n.buffer = buf;
+      const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 1400;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.22, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+      n.connect(hp).connect(g).connect(ctx.destination);
+      const o = ctx.createOscillator(); const og = ctx.createGain();
+      o.type = "triangle"; o.frequency.setValueAtTime(190, t);
+      og.gain.setValueAtTime(0.12, t); og.gain.exponentialRampToValueAtTime(0.0001, t + 0.08);
+      o.connect(og).connect(ctx.destination);
+      n.start(t); n.stop(t + 0.18); o.start(t); o.stop(t + 0.1);
+    }
+    function hat(t, open=false) {
+      const len = open ? 0.12 : 0.04;
+      const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * len), ctx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      const n = ctx.createBufferSource(); n.buffer = buf;
+      const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 6500;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(open ? 0.07 : 0.045, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      n.connect(hp).connect(g).connect(ctx.destination);
+      n.start(t); n.stop(t + len + 0.01);
+    }
+    const kickSteps = [0, 8, 10];
+    const snareSteps = [4, 12];
+    const hatSteps = [0,2,4,6,8,10,12,14];
+    const openHatSteps = [14];
+    for (let i = 0; i < steps; i++) {
+      const t = now + i * step;
+      if (kickSteps.includes(i)) kick(t);
+      if (snareSteps.includes(i)) snare(t);
+      if (hatSteps.includes(i)) hat(t, openHatSteps.includes(i));
+    }
   }
 
   function playPurr(profile, intensity = 1) {

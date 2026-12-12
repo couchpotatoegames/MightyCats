@@ -2136,6 +2136,7 @@
     const isQueenLook = nameLower.includes("the queen") || nameLower === "queen";
     const isErnoldLook = nameLower.includes("ernold") || nameLower.includes("arnold");
     const isMartyLook = nameLower.includes("marty");
+    const isCatsonLook = nameLower.includes("catson");
     if (nameLower.includes("cat stevens")) {
       // Mikrofon (Ständer links)
       handAcc += `<g transform="translate(${cx - 78}, ${bodyCY - 30})">
@@ -2251,6 +2252,19 @@
         <circle cx="${cx - bodyRX*0.18}" cy="${bodyCY - bodyRY*0.05}" r="2.2" fill="#d8d8d8" stroke="#aaa" stroke-width="0.6"/>
         <circle cx="${cx - bodyRX*0.18}" cy="${bodyCY + bodyRY*0.18}" r="2.2" fill="#d8d8d8" stroke="#aaa" stroke-width="0.6"/>
         <circle cx="${cx - bodyRX*0.18}" cy="${bodyCY + bodyRY*0.41}" r="2.2" fill="#d8d8d8" stroke="#aaa" stroke-width="0.6"/>
+      </g>`;
+    }
+    if (isCatsonLook) {
+      // Michael Catson: schwarzer Hut + weißer Handschuh
+      headAcc += `<g transform="translate(${cx}, ${headCY - headR - 6}) rotate(-8)">
+        <ellipse cx="0" cy="10" rx="38" ry="8" fill="#1f1f1f" stroke="#444" stroke-width="1.2"/>
+        <rect x="-18" y="-18" width="36" height="28" rx="4" fill="#1f1f1f" stroke="#444" stroke-width="1.2"/>
+        <rect x="-18" y="2" width="36" height="5" fill="#d8d8d8"/>
+      </g>`;
+      handAcc += `<g transform="translate(${cx + 68}, ${bodyCY + 18}) rotate(15)">
+        <ellipse cx="0" cy="0" rx="12" ry="10" fill="#f5f5f5" stroke="#d0d0d0" stroke-width="1.2"/>
+        <path d="M -8 -8 l -2 -10 M -2 -10 l 0 -12 M 4 -10 l 2 -11 M 10 -6 l 5 -8" stroke="#f5f5f5" stroke-width="4" stroke-linecap="round"/>
+        <path d="M -8 -8 l -2 -10 M -2 -10 l 0 -12 M 4 -10 l 2 -11 M 10 -6 l 5 -8" stroke="#d0d0d0" stroke-width="1" stroke-linecap="round"/>
       </g>`;
     }
 
@@ -2776,6 +2790,7 @@
     stopHipHopBeat();
     stopQueenBeat();
     stopCatStevensSound();
+    stopCatsonSound();
     if (hasGhettoblaster(visuals)) {
       try { playHipHopBeat(); } catch (err) { /* Audio evtl. blockiert */ }
     }
@@ -2784,6 +2799,9 @@
     }
     if (isCatStevens(base)) {
       try { playCatStevensSound(); } catch (err) { /* Audio evtl. blockiert */ }
+    }
+    if (isMichaelCatson(base)) {
+      try { playCatsonSound(); } catch (err) { /* Audio evtl. blockiert */ }
     }
     if (isSpaceCat(base, visuals)) {
       try { playSpaceSound(); } catch (err) { /* Audio evtl. blockiert */ }
@@ -3394,7 +3412,7 @@
   });
 
   const SIMPLE_CAT_NAMES = ["Mimi", "Momo", "Krümel", "Nala", "Simba", "Pünktchen", "Flocke", "Kalle", "Zimt", "Oreo", "Luna", "Balu", "Winter", "Rose", "Schnee", "Ruby", "Shadow", "Goldie", "Pfeffer", "Lavendel", "Minty", "Sunny", "Loki", "Mila", "Findus", "Susi", "Leo", "Cleo", "Tiger", "Wolke", "Nougat", "Cookie", "Mokka", "Pixel", "Gizmo", "Lilo", "Nino", "Mausi", "Fritzi", "Bella", "Tapsi", "Otto", "Bismark", "Freddy", "Paulchen"];
-  const RARE_CAT_NAMES = ["Depp", "Joni Depp", "Blechschädel", "Doofes Vieh", "Drecksvieh", "Dödel", "Muschi", "Dicker", "Stinker", "Cat Stevens", "Catharina die Große", "The Queen", "Marty", "The Ernold", "Don Catleone"];
+  const RARE_CAT_NAMES = ["Depp", "Joni Depp", "Blechschädel", "Doofes Vieh", "Drecksvieh", "Dödel", "Muschi", "Dicker", "Stinker", "Cat Stevens", "Catharina die Große", "The Queen", "Marty", "The Ernold", "Don Catleone", "Michael Catson"];
   const COMPOUND_TITLES = ["Herr", "Frau", "Tante", "Onkel", "Prinz", "Prinzessin", "Käpt’n", "Professor", "Doktor", "Baron", "Gräfin"];
   const COMPOUND_CORES = ["Schnurri", "Tatze", "Pfötchen", "Flauschi", "Kratz", "Mauzi", "Schnurrbert", "Fellchen", "Brummi", "Naseweis", "Schmuse", "Wuschel", "Funkel", "Stupsi", "Murrli", "Otto", "Bismark"];
   function randomCatName() {
@@ -3615,6 +3633,67 @@
   function isCatStevens(base) {
     const n = ((base && base.name) || "").toLowerCase();
     return n.includes("cat stevens");
+  }
+
+  function isMichaelCatson(base) {
+    const n = ((base && base.name) || "").toLowerCase();
+    return n.includes("catson") || n.includes("michael catson");
+  }
+
+  let catsonLoop = null;
+  function stopCatsonSound() { if (catsonLoop) { clearInterval(catsonLoop); catsonLoop = null; } }
+  function playCatsonSound() {
+    stopCatsonSound();
+    const ctx = ensureAudio();
+    const bpm = 118;
+    const beat = 60 / bpm;
+    const barDur = beat * 4;
+    function bass(t, freq, dur = beat * 0.45, gainVal = 0.14) {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      const f = ctx.createBiquadFilter();
+      f.type = "lowpass"; f.frequency.value = 520;
+      o.type = "sawtooth"; o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(gainVal, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(f).connect(g).connect(ctx.destination);
+      o.start(t); o.stop(t + dur + 0.02);
+    }
+    function stab(t, freqs, dur = beat * 0.22, gainVal = 0.06) {
+      freqs.forEach((freq) => {
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        const f = ctx.createBiquadFilter();
+        f.type = "highpass"; f.frequency.value = 500;
+        o.type = "square"; o.frequency.setValueAtTime(freq, t);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(gainVal, t + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        o.connect(f).connect(g).connect(ctx.destination);
+        o.start(t); o.stop(t + dur + 0.02);
+      });
+    }
+    function hat(t) {
+      const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.04), ctx.sampleRate);
+      const d = buf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      const n = ctx.createBufferSource(); n.buffer = buf;
+      const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 6000;
+      const g = ctx.createGain(); g.gain.setValueAtTime(0.05, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.04);
+      n.connect(hp).connect(g).connect(ctx.destination); n.start(t); n.stop(t + 0.05);
+    }
+    function scheduleBar(startAt) {
+      // spooky disco-groove (Original), Thriller-Vibe
+      const b = [82.41, 82.41, 98.00, 82.41, 73.42, 73.42, 82.41, 82.41]; // E2/G2-ish pulse
+      b.forEach((f, i) => bass(startAt + i * (beat/2), f, beat * 0.22, 0.12));
+      stab(startAt + beat * 1, [329.63, 392.00, 493.88], beat*0.18, 0.045); // E minor-ish stab
+      stab(startAt + beat * 2.5, [329.63, 392.00, 493.88], beat*0.18, 0.035);
+      for (let i=0;i<8;i++) hat(startAt + i*(beat/2));
+    }
+    scheduleBar(ctx.currentTime + 0.02);
+    catsonLoop = setInterval(() => {
+      try { scheduleBar(ctx.currentTime + 0.02); } catch (err) { stopCatsonSound(); }
+    }, barDur * 1000);
   }
 
   let catStevensLoop = null;
@@ -4300,7 +4379,8 @@
       { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:5, name:"The Queen", label:"The Queen (Freddy)" },
       { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:3, name:"Marty", label:"Marty (Zeitreise)" },
       { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:6, name:"The Ernold", label:"The Ernold (Terminator)" },
-      { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:8, name:"Don Catleone", label:"Don Catleone (dick/Ausdauer)" }
+      { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:8, name:"Don Catleone", label:"Don Catleone (dick/Ausdauer)" },
+      { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:6, name:"Michael Catson", label:"Michael Catson (Thriller-Vibe)" }
     ];
   }
 

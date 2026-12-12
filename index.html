@@ -791,7 +791,7 @@
     return acc.head === key || acc.neck === key || acc.body === key || acc.hand === key || acc.face === key || acc.leg === key || (acc.extras && acc.extras.includes(key));
   }
 
-  function buildSVG({ pal, pattern, eyeColor, accent, accentDark, stage, age, accessories, build, clean, wesen, look, tattoo, poop, puddle, goldCollar, background, spaceCat, event = null, eventVariant = null, christmasTree = false, gewicht = 4 }) {
+  function buildSVG({ pal, pattern, eyeColor, accent, accentDark, stage, age, accessories, build, clean, wesen, look, tattoo, poop, puddle, goldCollar, background, spaceCat, event = null, eventVariant = null, christmasTree = false, gewicht = 4, stink = false }) {
     const acc = typeof accessories === "string" ? { head: (["bow","flower","baseballcap"].includes(accessories)?accessories:"none"), neck: (accessories==="scarf"||accessories==="bandana"?accessories:"none"), body:"none", hand:(["spraydose","ghettoblaster","baseballschlaeger","springmesser"].includes(accessories)?accessories:"none"), face:(["glasses","augenklappe"].includes(accessories)?accessories:"none"), leg:(accessories==="holzbein"?"holzbein":"none"), extras:[] } : (accessories || {head:"none",neck:"none",body:"none",hand:"none",face:"none",leg:"none",extras:[]});
     const cx = 160;
     look = look || wesenLook(wesen);
@@ -1733,6 +1733,20 @@
         <path d="M ${cx + bodyRX*0.35} ${bodyCY + bodyRY*0.1} q 2 7 0 12" fill="none" stroke="#a8d8ff" stroke-width="1.8" stroke-linecap="round"/>
         <path d="M ${cx - bodyRX*0.55} ${bodyCY + bodyRY*0.2} q 2 7 0 12" fill="none" stroke="#a8d8ff" stroke-width="1.6" stroke-linecap="round"/>
         <ellipse cx="${cx + bodyRX*0.1}" cy="${bodyCY + bodyRY*0.72}" rx="${bodyRX*0.9}" ry="${bodyRY*0.18}" fill="#8fc7f2" opacity=".10"/>
+      </g>
+      <g opacity=".45" fill="none" stroke="${pal.dark}" stroke-width="1.4" stroke-linecap="round">
+        <path d="M ${cx - bodyRX*0.55} ${bodyCY + bodyRY*0.55} q 3 8 0 14"/>
+        <path d="M ${cx - bodyRX*0.25} ${bodyCY + bodyRY*0.62} q 3 8 0 14"/>
+        <path d="M ${cx + bodyRX*0.05} ${bodyCY + bodyRY*0.65} q 3 8 0 14"/>
+        <path d="M ${cx + bodyRX*0.35} ${bodyCY + bodyRY*0.58} q 3 8 0 14"/>
+        <path d="M ${cx + bodyRX*0.60} ${bodyCY + bodyRY*0.45} q 3 8 0 14"/>
+      </g>` : "";
+    const stinkLines = stink ? `
+      <g opacity=".72" fill="none" stroke="#8aa05a" stroke-width="2" stroke-linecap="round">
+        <path d="M ${cx + bodyRX*0.78} ${bodyCY - bodyRY*0.15} q 8 -8 2 -16 q -6 -8 2 -16"/>
+        <path d="M ${cx + bodyRX*0.98} ${bodyCY + bodyRY*0.02} q 7 -7 2 -14 q -5 -7 2 -14"/>
+        <path d="M ${cx + bodyRX*0.62} ${bodyCY - bodyRY*0.35} q 6 -6 2 -12 q -4 -6 2 -12"/>
+        <path d="M ${cx + bodyRX*1.10} ${bodyCY - bodyRY*0.22} q 5 -6 1 -11 q -4 -6 1 -10"/>
       </g>` : "";
 
     function drawAccessory(key, opts = {}) {
@@ -2156,6 +2170,7 @@
     ${poopLayer}
     ${eventFront}
     ${wetOverlay}
+    ${stinkLines}
     ${sparkle}
   </g>
 </svg>`;
@@ -2380,7 +2395,8 @@
       event: visuals.event || null,
       eventVariant: visuals.eventVariant || null,
       christmasTree: !!visuals.christmasTree,
-      gewicht: base.stats ? base.stats.gewicht : 4
+      gewicht: base.stats ? base.stats.gewicht : 4,
+      stink: !!(base.stats && base.stats.stinkAbility)
     });
   }
 
@@ -2549,9 +2565,12 @@
     endurance = Math.round(endurance * 10) / 10;
     strength = Math.round(strength * 10) / 10;
 
+    const isDirtyCat = !!(clean && ((clean.dirt || 0) >= 1 || clean.key === "dreckig" || clean.key === "verwahrlost"));
+    const stinkAbility = isDirtyCat ? { id:"stinkt", name:"Stinkt", type:"special", mod:null, effect:"Alle Katzen mit Ausdauer < 5 scheiden aus (optional)." } : null;
+
     return {
       gewicht, speed, endurance, strength,
-      base, bonus: bonusVals, ability,
+      base, bonus: bonusVals, ability, stinkAbility,
       status, statusMult: mult,
       isGold: status === "gold", isSilver: status === "silver",
       zeroSpeed
@@ -2706,6 +2725,11 @@
           <div class="eff">Besteche eine Katze aus der Spielrunde. Die genannte Katze spielt in der aktuellen Runde nicht mit.</div>
         </div>` : "";
     if (goldCollar && !stats.ability) abilityHtml = "";
+    const stinkHtml = stats.stinkAbility ? `
+        <div class="ability">
+          <div>💨 Stinkt</div>
+          <div class="eff">${esc(stats.stinkAbility.effect || "")}</div>
+        </div>` : "";
 
     const badge = status === "gold"
       ? `<span class="rarity-badge gold">★ GOLD</span>`
@@ -2736,6 +2760,7 @@
         ${statRow("Stärke", "strength")}
       </div>
       ${abilityHtml}
+      ${stinkHtml}
       ${goldCollarHtml}
     `;
     steckbrief.hidden = false;

@@ -696,23 +696,28 @@
   function pickCleanliness(wesen) {
     const r = Math.random();
     if (wesen === "Straßenstreuner") {
-      if (r < 0.20) return CLEAN[0];
-      if (r < 0.55) return CLEAN[1];
-      return CLEAN[2];
+      if (r < 0.15) return CLEAN[0];
+      if (r < 0.40) return CLEAN[1];
+      if (r < 0.75) return CLEAN[2];
+      return CLEAN[3]; // verwahrlost
     }
     if (wesen === "Haudegen") {
-      if (r < 0.35) return CLEAN[0];
-      if (r < 0.75) return CLEAN[1];
-      return CLEAN[2];
+      if (r < 0.30) return CLEAN[0];
+      if (r < 0.65) return CLEAN[1];
+      if (r < 0.90) return CLEAN[2];
+      return CLEAN[3];
     }
     if (wesen === "faul") {
-      if (r < 0.45) return CLEAN[0];
-      if (r < 0.85) return CLEAN[1];
-      return CLEAN[2];
+      if (r < 0.35) return CLEAN[0];
+      if (r < 0.75) return CLEAN[1];
+      if (r < 0.93) return CLEAN[2];
+      return CLEAN[3];
     }
-    if (r < 0.55) return CLEAN[0];
-    if (r < 0.85) return CLEAN[1];
-    return CLEAN[2];
+    // alle anderen: selten verwahrlost, aber möglich
+    if (r < 0.50) return CLEAN[0];
+    if (r < 0.80) return CLEAN[1];
+    if (r < 0.95) return CLEAN[2];
+    return CLEAN[3];
   }
 
   function ageLook(age) {
@@ -1107,6 +1112,7 @@
     if (look && look.scruffy) scruffLevel += 1;
     if (clean.dirt >= 1) scruffLevel += 1;
     if (clean.dirt >= 2) scruffLevel += 1; // dreckig = total zerzaust
+    if (clean.dirt >= 3) scruffLevel += 1; // verwahrlost = extrem zerzaust
     scruffLevel = Math.min(3, scruffLevel);
 
     let scruffLayer = "";
@@ -1175,6 +1181,22 @@
       dirtLayer += `<g stroke="#6b553d" stroke-width="2.2" opacity=".28" fill="none" stroke-linecap="round">
         <path d="M ${cx - 0.14 * bodyRX} ${bodyCY + 0.38 * bodyRY} q 7 -5 14 0"/>
         <path d="M ${cx + 0.18 * headR} ${headCY + 0.18 * headR} q 5 -4 10 1"/>
+      </g>`;
+    }
+    if (clean.dirt >= 3) {
+      const d3 = [
+        [cx + 0.42 * bodyRX, bodyCY + 0.08 * bodyRY, 0.18 * bodyRX, 0.10 * bodyRY],
+        [cx - 0.48 * bodyRX, bodyCY - 0.05 * bodyRY, 0.14 * bodyRX, 0.09 * bodyRY],
+        [cx + 0.00 * headR, headCY + 0.55 * headR, 0.14 * headR, 0.08 * headR],
+        [cx - 0.45 * headR, headCY + 0.20 * headR, 0.10 * headR, 0.06 * headR],
+        [cx + 0.35 * headR, headCY + 0.35 * headR, 0.12 * headR, 0.07 * headR]
+      ];
+      dirtLayer += d3.map((d, idx) => `<ellipse cx="${d[0]}" cy="${d[1]}" rx="${d[2]}" ry="${d[3]}" fill="#4a3a28" opacity="${0.26 + idx * 0.02}" transform="rotate(${10 + idx * 22} ${d[0]} ${d[1]})"/>`).join("");
+      dirtLayer += `<g stroke="#4f3f2f" stroke-width="2" opacity=".35" fill="none" stroke-linecap="round">
+        <path d="M ${cx - 0.32 * bodyRX} ${bodyCY + 0.48 * bodyRY} q 10 -6 20 0 q 8 5 16 -2"/>
+        <path d="M ${cx + 0.08 * bodyRX} ${bodyCY + 0.52 * bodyRY} q 8 -5 16 1"/>
+        <path d="M ${cx - 0.18 * headR} ${headCY + 0.62 * headR} q 6 -4 12 0"/>
+        <path d="M ${cx + bodyRX*0.60} ${bodyCY + bodyRY*0.25} l 4 8 l -8 0 z" fill="#6a5a3a" opacity=".25" stroke="none"/>
       </g>`;
     }
 
@@ -2396,7 +2418,7 @@
       eventVariant: visuals.eventVariant || null,
       christmasTree: !!visuals.christmasTree,
       gewicht: base.stats ? base.stats.gewicht : 4,
-      stink: !!(base.stats && base.stats.stinkAbility)
+      stink: !!(base.stats && (base.stats.stinks || (base.stats.ability && base.stats.ability.id === "stinkt")))
     });
   }
 
@@ -2565,15 +2587,21 @@
     endurance = Math.round(endurance * 10) / 10;
     strength = Math.round(strength * 10) / 10;
 
-    const isDirtyCat = !!(clean && ((clean.dirt || 0) >= 1 || clean.key === "dreckig" || clean.key === "verwahrlost"));
-    const stinkAbility = isDirtyCat ? { id:"stinkt", name:"Stinkt", type:"special", mod:null, effect:"Alle Katzen mit Ausdauer < 5 scheiden aus (optional)." } : null;
+    const isReallyDirty = !!(clean && ((clean.dirt || 0) >= 2 || clean.key === "dreckig" || clean.key === "verwahrlost"));
+    const stinkChance = clean && clean.key === "verwahrlost" ? 0.45 : (isReallyDirty ? 0.25 : 0);
+    const stinks = isReallyDirty && Math.random() < stinkChance;
+    if (stinks) {
+      ability = { id:"stinkt", name:"Stinkt", type:"special", mod:null, effect:"Alle Katzen mit Ausdauer < 5 scheiden aus (optional)." };
+      bonusVals = { speed:0, endurance:0, strength:0 };
+    }
 
     return {
       gewicht, speed, endurance, strength,
-      base, bonus: bonusVals, ability, stinkAbility,
+      base, bonus: bonusVals, ability,
       status, statusMult: mult,
       isGold: status === "gold", isSilver: status === "silver",
-      zeroSpeed
+      zeroSpeed,
+      stinks
     };
   }
 
@@ -2725,11 +2753,6 @@
           <div class="eff">Besteche eine Katze aus der Spielrunde. Die genannte Katze spielt in der aktuellen Runde nicht mit.</div>
         </div>` : "";
     if (goldCollar && !stats.ability) abilityHtml = "";
-    const stinkHtml = stats.stinkAbility ? `
-        <div class="ability">
-          <div>💨 Stinkt</div>
-          <div class="eff">${esc(stats.stinkAbility.effect || "")}</div>
-        </div>` : "";
 
     const badge = status === "gold"
       ? `<span class="rarity-badge gold">★ GOLD</span>`
@@ -2760,7 +2783,6 @@
         ${statRow("Stärke", "strength")}
       </div>
       ${abilityHtml}
-      ${stinkHtml}
       ${goldCollarHtml}
     `;
     steckbrief.hidden = false;

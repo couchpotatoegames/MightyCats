@@ -2752,7 +2752,7 @@
     const stats = computeStats({ age, stage, build, wesen, clean, gender, status, goldCollar });
     const isSpaceCat = !!(stats && stats.ability && stats.ability.id === "weltraumkatze");
     name = applySpaceTitle(name, isSpaceCat);
-    const audioProfile = computeAudioProfile({ stage, build, wesen, stats, name, gender: base.gender });
+    const audioProfile = computeAudioProfile({ stage, build, wesen, stats, name, gender });
 
     const base = { name, age, gender, wesen, ageInfo, stage, build, clean, status, isGold: status === "gold", goldCollar, stats, audioProfile };
     const visuals = rollVisuals(base);

@@ -490,6 +490,15 @@
     body.test-mode-active .hint-wrap { display: none !important; }
     body.test-mode-active .fight-counter { display: none !important; }
     body.test-mode-active .cat-fact { display: none !important; }
+    body.test-mode-active .wrap { padding: 6px 8px 8px; gap: 6px; }
+    body.test-mode-active header { margin: 0 0 4px; }
+    body.test-mode-active header p { display: none; }
+    body.test-mode-active .stage { max-width: 460px; margin: 0 auto; width: 100%; padding: 4px 6px; gap: 4px; }
+    body.test-mode-active .stage.game-mode .cat-card { height: auto; min-height: 0; max-width: min(460px, 100%); }
+    body.test-mode-active .stage.game-mode #scene { flex: 0 0 auto; aspect-ratio: 1/1; max-height: 48vh; }
+    body.test-mode-active .stage.game-mode .card-info { padding: 6px 8px 6px; }
+    body.test-mode-active .stage.game-mode .caption { font-size: .82rem; }
+    body.test-mode-active .stage.game-mode .stat { font-size: .68rem; }
 </style>
 </head>
 <body>
@@ -511,17 +520,17 @@
     </nav>
   </header>
 
-  <section class="card" id="testModePanel" style="display:none; margin-bottom:12px;">
-    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:space-between;">
-      <div>
-        <div style="font-weight:800; color:#7a4a8a;">Testmodus: alle Kombinationen</div>
-        <div id="testModeInfo" style="font-size:.85rem; color:#6f607a;">–</div>
+  <section class="card" id="testModePanel" style="display:none; margin:0 0 6px; padding:8px 10px;">
+    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:space-between;">
+      <div style="min-width:0;">
+        <span style="font-weight:800; color:#7a4a8a; font-size:.9rem;">Testmodus</span>
+        <span id="testModeInfo" style="font-size:.8rem; color:#6f607a; margin-left:8px;">–</span>
       </div>
-      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-        <label style="display:inline-flex; align-items:center; gap:6px; font-size:.9rem; color:#5a4a63;">
-          <input type="checkbox" id="testSeasonToggle"> Saison-Edition
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <label style="display:inline-flex; align-items:center; gap:4px; font-size:.78rem; color:#5a4a63;">
+          <input type="checkbox" id="testSeasonToggle"> Saison
         </label>
-        <button type="button" id="testNextBtn">Weiter</button>
+        <button type="button" id="testNextBtn" style="padding:8px 14px; font-size:.9rem;">Weiter</button>
       </div>
     </div>
   </section>
@@ -1703,6 +1712,19 @@
       }
       if (kind === "gasse") {
         const prop = haudegenProp;
+        const fireBarrel = Math.random() < 0.35 ? `
+          <g>
+            <ellipse cx="78" cy="232" rx="18" ry="5" fill="#2a2f35" opacity=".35"/>
+            <path d="M62 186 h32 l-4 46 q-12 6 -24 0 z" fill="#5a616a" stroke="#3e444c" stroke-width="2"/>
+            <ellipse cx="78" cy="186" rx="16" ry="5" fill="#6a727c" stroke="#3e444c" stroke-width="1.5"/>
+            <path d="M70 182 q4 -10 8 -2 q3 -12 8 -2 q4 -10 6 4" fill="#ff9a3c" opacity=".9">
+              <animate attributeName="d" values="M70 182 q4 -10 8 -2 q3 -12 8 -2 q4 -10 6 4;M71 180 q3 -12 7 -1 q4 -14 8 -3 q3 -8 5 5;M70 182 q4 -10 8 -2 q3 -12 8 -2 q4 -10 6 4" dur="0.8s" repeatCount="indefinite"/>
+            </path>
+            <path d="M72 184 q3 -8 6 -2 q3 -9 6 -1 q3 -8 4 3" fill="#ffd36a" opacity=".95">
+              <animate attributeName="d" values="M72 184 q3 -8 6 -2 q3 -9 6 -1 q3 -8 4 3;M73 182 q2 -10 5 -1 q4 -11 6 -2 q2 -7 3 4;M72 184 q3 -8 6 -2 q3 -9 6 -1 q3 -8 4 3" dur="0.6s" repeatCount="indefinite"/>
+            </path>
+            <path d="M76 184 q2 -5 3 -1 q2 -6 3 0 q2 -5 2 2" fill="#fff3b0" opacity=".9"/>
+          </g>` : "";
         return `<g>
           <rect x="0" y="0" width="320" height="340" fill="#6f7b87"/>
           <rect x="0" y="0" width="112" height="250" fill="#86715f" stroke="#6d594a" stroke-width="2"/>
@@ -1730,6 +1752,7 @@
             <ellipse cx="154" cy="136" rx="18" ry="24" fill="#ffeaa8" opacity=".12"/>
           </g>
           <ellipse cx="182" cy="282" rx="28" ry="6" fill="#2f3842" opacity=".18"/>
+          ${fireBarrel}
           ${prop}
         ${fireplaceOverlay}${treeOverlay}${weatherOverlay}</g>`;
       }
@@ -3395,33 +3418,49 @@
   function playSpaceSound() {
     const ctx = ensureAudio();
     const now = ctx.currentTime + 0.02;
+    const dur = 2.6 + Math.random() * 2.0;
+    const f1 = 160 + Math.random() * 140;
+    const f2 = 700 + Math.random() * 700;
+    const f3 = 180 + Math.random() * 220;
     const o1 = ctx.createOscillator();
     const o2 = ctx.createOscillator();
+    const o3 = ctx.createOscillator();
     const g = ctx.createGain();
     const f = ctx.createBiquadFilter();
     f.type = "lowpass";
-    f.frequency.setValueAtTime(1800, now);
-    f.frequency.exponentialRampToValueAtTime(500, now + 1.2);
+    f.frequency.setValueAtTime(1400 + Math.random() * 900, now);
+    f.frequency.exponentialRampToValueAtTime(350 + Math.random() * 250, now + dur);
     o1.type = "sine";
-    o1.frequency.setValueAtTime(220, now);
-    o1.frequency.exponentialRampToValueAtTime(880, now + 0.25);
-    o1.frequency.exponentialRampToValueAtTime(330, now + 1.1);
+    o1.frequency.setValueAtTime(f1, now);
+    o1.frequency.exponentialRampToValueAtTime(f2, now + dur * (0.18 + Math.random() * 0.12));
+    o1.frequency.exponentialRampToValueAtTime(f3, now + dur);
     o2.type = "triangle";
-    o2.frequency.setValueAtTime(440, now);
-    o2.frequency.exponentialRampToValueAtTime(1760, now + 0.18);
-    o2.frequency.exponentialRampToValueAtTime(220, now + 1.0);
+    o2.frequency.setValueAtTime(f2 * 0.5, now);
+    o2.frequency.exponentialRampToValueAtTime(f2 * (1.0 + Math.random() * 0.5), now + dur * 0.22);
+    o2.frequency.exponentialRampToValueAtTime(f1 * 0.8, now + dur);
+    o3.type = "sine";
+    o3.frequency.setValueAtTime(90 + Math.random() * 50, now);
+    o3.frequency.linearRampToValueAtTime(55 + Math.random() * 35, now + dur);
     g.gain.setValueAtTime(0.0001, now);
-    g.gain.exponentialRampToValueAtTime(0.18, now + 0.05);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + 1.2);
+    g.gain.exponentialRampToValueAtTime(0.16, now + 0.08);
+    g.gain.setValueAtTime(0.13, now + dur * 0.6);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
     const lfo = ctx.createOscillator();
     const lfoG = ctx.createGain();
     lfo.type = "sine";
-    lfo.frequency.value = 8;
-    lfoG.gain.value = 30;
+    lfo.frequency.value = 4 + Math.random() * 7;
+    lfoG.gain.value = 18 + Math.random() * 28;
     lfo.connect(lfoG).connect(o1.frequency);
-    o1.connect(f); o2.connect(f); f.connect(g).connect(ctx.destination);
-    o1.start(now); o2.start(now); lfo.start(now);
-    o1.stop(now + 1.25); o2.stop(now + 1.25); lfo.stop(now + 1.25);
+    const lfo2 = ctx.createOscillator();
+    const lfo2G = ctx.createGain();
+    lfo2.type = "sine";
+    lfo2.frequency.value = 0.4 + Math.random() * 1.4;
+    lfo2G.gain.value = 0.02;
+    lfo2.connect(lfo2G).connect(g.gain);
+    o1.connect(f); o2.connect(f); o3.connect(f); f.connect(g).connect(ctx.destination);
+    o1.start(now); o2.start(now); o3.start(now); lfo.start(now); lfo2.start(now);
+    const end = now + dur + 0.05;
+    o1.stop(end); o2.stop(end); o3.stop(end); lfo.stop(end); lfo2.stop(end);
   }
 
   function isQueenCat(base) {

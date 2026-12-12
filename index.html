@@ -2151,6 +2151,7 @@
     const isCatSinatraLook = nameLower.includes("sinatra");
     const isCatdonnaLook = nameLower.includes("catdonna");
     const isCatneyLook = nameLower.includes("catney") || nameLower.includes("spears");
+    const isFalcoLook = nameLower.includes("falco");
     if (nameLower.includes("cat stevens")) {
       // Mikrofon (Ständer links)
       handAcc += `<g transform="translate(${cx - 78}, ${bodyCY - 30})">
@@ -2491,6 +2492,23 @@
       bodyAcc += `<g>
         <path d="M ${cx - bodyRX*0.80} ${bodyCY - bodyRY*0.45} Q ${cx} ${bodyCY - bodyRY*0.80} ${cx + bodyRX*0.80} ${bodyCY - bodyRY*0.45} L ${cx + bodyRX*0.62} ${bodyCY + bodyRY*0.35} Q ${cx} ${bodyCY + bodyRY*0.60} ${cx - bodyRX*0.62} ${bodyCY + bodyRY*0.35} Z" fill="#ff8fb1" stroke="#e06f95" stroke-width="1.8"/>
         <path d="M ${cx - bodyRX*0.25} ${bodyCY - bodyRY*0.60} Q ${cx} ${bodyCY - bodyRY*0.25} ${cx + bodyRX*0.25} ${bodyCY - bodyRY*0.60}" fill="none" stroke="#ffd0df" stroke-width="1.6"/>
+      </g>`;
+    }
+    if (isFalcoLook) {
+      // Falco: 80s Look, Sonnenbrille, Sakko
+      headAcc += `<g>
+        <path d="M ${cx - 34} ${headCY - headR + 12} Q ${cx} ${headCY - headR - 6} ${cx + 34} ${headCY - headR + 12}" fill="none" stroke="#2a1f1a" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M ${cx - 36} ${headCY - 8} Q ${cx - 46} ${headCY + 10} ${cx - 38} ${headCY + 24}" fill="none" stroke="#2a1f1a" stroke-width="3.5" stroke-linecap="round"/>
+      </g>`;
+      faceAcc += `<g>
+        <rect x="${cx - 44}" y="${headCY - 22}" width="38" height="14" rx="4" fill="#1f1f24" stroke="#666" stroke-width="1.1"/>
+        <rect x="${cx + 6}" y="${headCY - 22}" width="38" height="14" rx="4" fill="#1f1f24" stroke="#666" stroke-width="1.1"/>
+        <rect x="${cx - 6}" y="${headCY - 18}" width="12" height="4" rx="2" fill="#555"/>
+      </g>`;
+      bodyAcc += `<g>
+        <path d="M ${cx - bodyRX*0.95} ${bodyCY - bodyRY*0.50} Q ${cx} ${bodyCY - bodyRY*0.80} ${cx + bodyRX*0.95} ${bodyCY - bodyRY*0.50} L ${cx + bodyRX*0.82} ${bodyCY + bodyRY*0.55} Q ${cx} ${bodyCY + bodyRY*0.78} ${cx - bodyRX*0.82} ${bodyCY + bodyRY*0.55} Z" fill="#2f2f35" stroke="#1f1f24" stroke-width="2"/>
+        <path d="M ${cx - bodyRX*0.22} ${bodyCY - bodyRY*0.62} L ${cx} ${bodyCY - bodyRY*0.05} L ${cx + bodyRX*0.22} ${bodyCY - bodyRY*0.62}" fill="#f0ede8" stroke="#d7d2c8" stroke-width="1"/>
+        <path d="M ${cx} ${bodyCY - bodyRY*0.28} L ${cx - 6} ${bodyCY + bodyRY*0.05} L ${cx} ${bodyCY + bodyRY*0.30} L ${cx + 6} ${bodyCY + bodyRY*0.05} Z" fill="#8a2f2f"/>
       </g>`;
     }
 
@@ -3021,6 +3039,7 @@
     stopSinatraSound();
     stopCatdonnaSound();
     stopCatneySound();
+    stopFalcoSound();
     const catson = isMichaelCatson(base);
     const svgEl = scene.querySelector("svg");
     if (svgEl) svgEl.classList.toggle("catson-dance", catson);
@@ -3050,6 +3069,10 @@
     }
     if (isCatneySpears(base)) {
       try { playCatneySound(); } catch (err) { /* Audio evtl. blockiert */ }
+      return;
+    }
+    if (isFalco(base)) {
+      try { playFalcoSound(); } catch (err) { /* Audio evtl. blockiert */ }
       return;
     }
     if (hasGhettoblaster(visuals)) {
@@ -3601,6 +3624,17 @@
       };
       stats.bonus = { speed: 0, endurance: 0, strength: 0 };
     }
+    const isFalco = (name || "").toLowerCase().includes("falco");
+    if (isFalco) {
+      stats.ability = {
+        id: "falco",
+        name: "Falco",
+        type: "special",
+        mod: null,
+        effect: "Hat immer recht: Falco darf sich einen Wert aussuchen, der diesen Fight gewinnt."
+      };
+      stats.bonus = { speed: 0, endurance: 0, strength: 0 };
+    }
     const isSpaceCat = !!(stats && stats.ability && stats.ability.id === "weltraumkatze");
     name = applySpaceTitle(name, isSpaceCat);
     const audioProfile = computeAudioProfile({ stage, build, wesen, stats, name, gender });
@@ -3701,7 +3735,7 @@
   });
 
   const SIMPLE_CAT_NAMES = ["Mimi", "Momo", "Krümel", "Nala", "Simba", "Pünktchen", "Flocke", "Kalle", "Zimt", "Oreo", "Luna", "Balu", "Winter", "Rose", "Schnee", "Ruby", "Shadow", "Goldie", "Pfeffer", "Lavendel", "Minty", "Sunny", "Loki", "Mila", "Findus", "Susi", "Leo", "Cleo", "Tiger", "Wolke", "Nougat", "Cookie", "Mokka", "Pixel", "Gizmo", "Lilo", "Nino", "Mausi", "Fritzi", "Bella", "Tapsi", "Otto", "Bismark", "Freddy", "Paulchen"];
-  const RARE_CAT_NAMES = ["Depp", "Joni Depp", "Blechschädel", "Doofes Vieh", "Drecksvieh", "Dödel", "Muschi", "Dicker", "Stinker", "Cat Stevens", "Catharina die Große", "The Queen", "Marty", "The Ernold", "Don Catleone", "Michael Catson", "Jack Cat", "John CatLain", "Cat Gruber", "Cat Sinatra", "Catdonna", "Catney Spears"];
+  const RARE_CAT_NAMES = ["Depp", "Joni Depp", "Blechschädel", "Doofes Vieh", "Drecksvieh", "Dödel", "Muschi", "Dicker", "Stinker", "Cat Stevens", "Catharina die Große", "The Queen", "Marty", "The Ernold", "Don Catleone", "Michael Catson", "Jack Cat", "John CatLain", "Cat Gruber", "Cat Sinatra", "Catdonna", "Catney Spears", "Falco"];
   const COMPOUND_TITLES = ["Herr", "Frau", "Tante", "Onkel", "Prinz", "Prinzessin", "Käpt’n", "Professor", "Doktor", "Baron", "Gräfin"];
   const COMPOUND_CORES = ["Schnurri", "Tatze", "Pfötchen", "Flauschi", "Kratz", "Mauzi", "Schnurrbert", "Fellchen", "Brummi", "Naseweis", "Schmuse", "Wuschel", "Funkel", "Stupsi", "Murrli", "Otto", "Bismark"];
   function randomCatName() {
@@ -4012,6 +4046,30 @@
     function pop(t,freq,dur){ const o=ctx.createOscillator(); const g=ctx.createGain(); o.type="square"; o.frequency.setValueAtTime(freq,t); const f=ctx.createBiquadFilter(); f.type="lowpass"; f.frequency.value=3000; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.045,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+dur); o.connect(f).connect(g).connect(ctx.destination); o.start(t); o.stop(t+dur+0.02);} 
     function scheduleBar(startAt){ [0,1,2,3].forEach(i=>kick(startAt+i*beat)); for(let i=0;i<8;i++) hat(startAt+i*beat*0.5); [0,1,2,2.5,3].forEach((s,i)=>pop(startAt+s*beat,[659.25,783.99,880,783.99,659.25][i],beat*0.25)); }
     scheduleBar(ctx.currentTime+0.02); catneyLoop=setInterval(()=>{try{scheduleBar(ctx.currentTime+0.02);}catch(e){stopCatneySound();}}, barDur*1000);
+  }
+
+  function isFalco(base) {
+    const n = ((base && base.name) || "").toLowerCase();
+    return n.includes("falco");
+  }
+  let falcoLoop = null;
+  function stopFalcoSound() { if (falcoLoop) { clearInterval(falcoLoop); falcoLoop = null; } }
+  function playFalcoSound() {
+    stopFalcoSound();
+    const ctx = ensureAudio();
+    const bpm = 124; const beat = 60/bpm; const barDur = beat*4;
+    function kick(t){ const o=ctx.createOscillator(); const g=ctx.createGain(); o.type="sine"; o.frequency.setValueAtTime(125,t); o.frequency.exponentialRampToValueAtTime(45,t+0.07); g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.3,t+0.005); g.gain.exponentialRampToValueAtTime(0.0001,t+0.16); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t+0.18);} 
+    function sn(t){ const b=ctx.createBuffer(1,Math.floor(ctx.sampleRate*0.06),ctx.sampleRate); const d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; const n=ctx.createBufferSource(); n.buffer=b; const hp=ctx.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=1800; const g=ctx.createGain(); g.gain.setValueAtTime(0.16,t); g.gain.exponentialRampToValueAtTime(0.0001,t+0.07); n.connect(hp).connect(g).connect(ctx.destination); n.start(t); n.stop(t+0.08);} 
+    function bass(t,freq,dur){ const o=ctx.createOscillator(); const g=ctx.createGain(); const f=ctx.createBiquadFilter(); f.type="lowpass"; f.frequency.value=900; o.type="sawtooth"; o.frequency.setValueAtTime(freq,t); g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.11,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+dur); o.connect(f).connect(g).connect(ctx.destination); o.start(t); o.stop(t+dur+0.02);} 
+    function stab(t,freq,dur){ const o=ctx.createOscillator(); const g=ctx.createGain(); const f=ctx.createBiquadFilter(); f.type="bandpass"; f.frequency.value=1800; o.type="square"; o.frequency.setValueAtTime(freq,t); g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.05,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+dur); o.connect(f).connect(g).connect(ctx.destination); o.start(t); o.stop(t+dur+0.02);} 
+    function scheduleBar(startAt){
+      // 80s New-Wave/Kommissar-Vibe (original), kein Zitat
+      [0,1,2,3].forEach(i=>kick(startAt+i*beat)); sn(startAt+beat*1); sn(startAt+beat*3);
+      const bassLine=[110,110,138.59,110, 98,98,110,130.81];
+      bassLine.forEach((f,i)=>bass(startAt+i*beat*0.5,f,beat*0.22));
+      stab(startAt+beat*0.5,440,beat*0.12); stab(startAt+beat*1.5,523.25,beat*0.12); stab(startAt+beat*2.5,659.25,beat*0.12);
+    }
+    scheduleBar(ctx.currentTime+0.02); falcoLoop=setInterval(()=>{try{scheduleBar(ctx.currentTime+0.02);}catch(e){stopFalcoSound();}}, barDur*1000);
   }
 
   let catsonLoop = null;
@@ -4808,7 +4866,8 @@
       { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:7, name:"Cat Gruber", label:"Cat Gruber (Gegenspieler)" },
       { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:8, name:"Cat Sinatra", label:"Cat Sinatra (singt)" },
       { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:6, name:"Catdonna", label:"Catdonna (Pop)" },
-      { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:5, name:"Catney Spears", label:"Catney Spears (Pop)" }
+      { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:5, name:"Catney Spears", label:"Catney Spears (Pop)" },
+      { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:7, name:"Falco", label:"Falco (Kommissar-Vibe)" }
     ];
   }
 

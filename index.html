@@ -420,6 +420,13 @@
     20%{opacity:.95}
     100%{opacity:0;transform:translateY(-150px) scale(1.15)}
   }
+  @keyframes headBop{
+    0%,100%{ transform: translateY(0) rotate(0deg); }
+    50%{ transform: translateY(4px) rotate(-3deg); }
+  }
+  .head-bop{
+    animation: headBop 0.652s ease-in-out infinite;
+  }
 
     /* Spiel-Overlays (Startspieler / Game-Ende) */
     .modal-overlay {
@@ -2051,6 +2058,7 @@
     }
 
     const nameLower = (name || "").toLowerCase();
+    const hasBoombox = acc.hand === "ghettoblaster" || (acc.extras || []).includes("ghettoblaster");
     if (nameLower.includes("cat stevens")) {
       // Mikrofon (Ständer links)
       handAcc += `<g transform="translate(${cx - 78}, ${bodyCY - 30})">
@@ -2299,7 +2307,7 @@
     ${paw(cx - pawX, false, "l")}
     ${paw(cx + pawX, acc.leg === "holzbein", "r")}
 
-    <g class="head" style="transform-box:fill-box;transform-origin:${cx}px ${headPivotY}px">
+    <g class="head${hasBoombox ? " head-bop" : ""}" style="transform-box:fill-box;transform-origin:${cx}px ${headPivotY}px">
       ${eventHeadBack}
       ${look.missingEar === "L" ? "" : `<polygon points="${earL.a[0]},${earL.a[1]} ${earL.b[0]},${earL.b[1]} ${earL.c[0]},${earL.c[1]}" fill="${fur}" stroke="${fur}" stroke-width="12" stroke-linejoin="round"/><polygon points="${innerEar(earL).a[0]},${innerEar(earL).a[1]} ${innerEar(earL).b[0]},${innerEar(earL).b[1]} ${innerEar(earL).c[0]},${innerEar(earL).c[1]}" fill="#f7a8b8" opacity=".85"/>`}
       ${look.missingEar === "R" ? "" : `<polygon points="${earR.a[0]},${earR.a[1]} ${earR.b[0]},${earR.b[1]} ${earR.c[0]},${earR.c[1]}" fill="${fur}" stroke="${fur}" stroke-width="12" stroke-linejoin="round"/><polygon points="${innerEar(earR).a[0]},${innerEar(earR).a[1]} ${innerEar(earR).b[0]},${innerEar(earR).b[1]} ${innerEar(earR).c[0]},${innerEar(earR).c[1]}" fill="#f7a8b8" opacity=".85"/>`}

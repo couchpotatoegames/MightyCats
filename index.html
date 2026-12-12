@@ -1066,7 +1066,8 @@
         <path d="M ${cx} ${noseY + 8} q ${noseW * 1.1} ${noseW * 1.6} ${noseW * 2.6} ${noseW * 0.3}" fill="none" stroke="#6d5a63" stroke-width="${mouthStroke}" stroke-linecap="round"/>
       `;
     }
-    const mouth = isQueenLook ? `
+    const _isQueenLook = ((name || "").toLowerCase().includes("the queen") || (name || "").toLowerCase() === "queen");
+    const mouth = _isQueenLook ? `
       <g class="mouth queen-mouth">
         <path d="M ${cx - noseW} ${noseY - 1} Q ${cx} ${noseY - 6} ${cx + noseW} ${noseY - 1} Q ${cx} ${noseY + 10} ${cx - noseW} ${noseY - 1} Z" fill="#f08fa1"/>
         <g class="mouth-open">
@@ -3181,6 +3182,17 @@
       }
       stats.zeroSpeed = false;
     }
+    const isMartyCat = (name || "").toLowerCase().includes("marty");
+    if (isMartyCat) {
+      stats.ability = {
+        id: "marty",
+        name: "Zeitreise (Marty)",
+        type: "special",
+        mod: null,
+        effect: "Kann in der Zeit reisen: Marty darf alleine weiter würfeln. Seine Katze bleibt dann für 2 Fights."
+      };
+      stats.bonus = { speed: 0, endurance: 0, strength: 0 };
+    }
     const isSpaceCat = !!(stats && stats.ability && stats.ability.id === "weltraumkatze");
     name = applySpaceTitle(name, isSpaceCat);
     const audioProfile = computeAudioProfile({ stage, build, wesen, stats, name, gender });
@@ -3281,7 +3293,7 @@
   });
 
   const SIMPLE_CAT_NAMES = ["Mimi", "Momo", "Krümel", "Nala", "Simba", "Pünktchen", "Flocke", "Kalle", "Zimt", "Oreo", "Luna", "Balu", "Winter", "Rose", "Schnee", "Ruby", "Shadow", "Goldie", "Pfeffer", "Lavendel", "Minty", "Sunny", "Loki", "Mila", "Findus", "Susi", "Leo", "Cleo", "Tiger", "Wolke", "Nougat", "Cookie", "Mokka", "Pixel", "Gizmo", "Lilo", "Nino", "Mausi", "Fritzi", "Bella", "Tapsi", "Otto", "Bismark", "Freddy", "Paulchen"];
-  const RARE_CAT_NAMES = ["Depp", "Joni Depp", "Blechschädel", "Doofes Vieh", "Drecksvieh", "Dödel", "Muschi", "Dicker", "Stinker", "Cat Stevens", "Catharina die Große", "The Queen"];
+  const RARE_CAT_NAMES = ["Depp", "Joni Depp", "Blechschädel", "Doofes Vieh", "Drecksvieh", "Dödel", "Muschi", "Dicker", "Stinker", "Cat Stevens", "Catharina die Große", "The Queen", "Marty"];
   const COMPOUND_TITLES = ["Herr", "Frau", "Tante", "Onkel", "Prinz", "Prinzessin", "Käpt’n", "Professor", "Doktor", "Baron", "Gräfin"];
   const COMPOUND_CORES = ["Schnurri", "Tatze", "Pfötchen", "Flauschi", "Kratz", "Mauzi", "Schnurrbert", "Fellchen", "Brummi", "Naseweis", "Schmuse", "Wuschel", "Funkel", "Stupsi", "Murrli", "Otto", "Bismark"];
   function randomCatName() {
@@ -4184,7 +4196,8 @@
       { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:5, name:"Nietzsche-Katze", label:"Nietzsche-Katze (normal)" },
       { status:"silver", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:5, name:"Nietzsche-Katze", label:"Nietzsche-Katze (silber)" },
       { status:"gold", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:5, name:"Nietzsche-Katze", label:"Nietzsche-Katze (gold)" },
-      { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:5, name:"The Queen", label:"The Queen (Freddy)" }
+      { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:5, name:"The Queen", label:"The Queen (Freddy)" },
+      { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:3, name:"Marty", label:"Marty (Zeitreise)" }
     ];
   }
 

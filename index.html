@@ -373,14 +373,21 @@
 </style>
 </head>
 <body>
-<div class="wrap">
+<div id="gate" style="display:none;position:fixed;inset:0;z-index:99999;background:linear-gradient(180deg,#fff7fb,#f7f1ff 55%,#fff9f2);padding:24px;font-family:Nunito,system-ui,sans-serif;color:#5b4b66;">
+  <div style="max-width:420px;margin:10vh auto;background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.9);border-radius:22px;padding:22px;box-shadow:0 10px 28px rgba(122,95,140,.12);text-align:center;">
+    <div style="font-size:2rem;line-height:1;margin-bottom:10px;">🐾</div>
+    <h2 style="margin:0 0 10px;font-family:Fredoka,cursive;color:#8a63c9;">Mighty Cats</h2>
+    <p id="gateMsg" style="margin:0;color:#6f607a;line-height:1.5;"></p>
+  </div>
+</div>
+<div class="wrap" id="appWrap">
   <header>
     <h1><span class="grad">Mighty Cats</span> <svg class="ico paw" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><ellipse cx="7.2" cy="7.8" rx="2.5" ry="3"/><ellipse cx="12" cy="6.2" rx="2.6" ry="3.2"/><ellipse cx="16.8" cy="7.8" rx="2.5" ry="3"/><ellipse cx="4.4" cy="13" rx="2" ry="2.4" transform="rotate(-28 4.4 13)"/><ellipse cx="19.6" cy="13" rx="2" ry="2.4" transform="rotate(28 19.6 13)"/><path d="M12 11.2c3.3 0 5.9 2.4 5.9 5.1 0 2.2-1.6 3.4-3.6 3.4-.9 0-1.6-.3-2.3-.3-.7 0-1.4.3-2.3.3-2 0-3.6-1.2-3.6-3.4 0-2.7 2.6-5.1 5.9-5.1z"/></g></svg> <button type="button" id="gameModeBtn" class="game-mode-btn" aria-pressed="false" title="Spielmodus ein/aus"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="5" y="3.5" width="11" height="15" rx="2.2"/><rect x="8" y="5.5" width="11" height="15" rx="2.2" fill="currentColor" fill-opacity=".08"/></g></svg><span>Spielmodus</span></button></h1>
     <div id="editionBanner" class="edition-banner" aria-live="polite"></div>
     <nav class="top-menu" aria-label="Hauptmenü">
       <a class="qr-link" href="anleitung.html">Anleitung</a>
       <a class="qr-link" href="qr.html">QR-Codes zum Teilen</a>
-      <button type="button" class="qr-link menu-btn" id="updateLink" aria-expanded="false" aria-controls="updateCard">Info &amp; Update</button>
+      <button type="button" class="qr-link menu-btn" id="updateLink" aria-expanded="false" aria-controls="updateCard" hidden>Info &amp; Update</button>
     </nav>
   </header>
 
@@ -484,6 +491,48 @@
 <script>
 (() => {
   "use strict";
+
+  // --- Public-Gate (nur auf öffentlichem Hosting aktiv) ---
+  const PUBLIC_ACCESS_TOKEN = "rBs3Z6CVX3uK6svJAuup77rm";
+  (function publicGate() {
+    const host = location.hostname || "";
+    const isLocal =
+      location.protocol === "file:" ||
+      host === "localhost" || host === "127.0.0.1" || host === "::1" ||
+      /^10\./.test(host) || /^192\.168\./.test(host) || /^172\.(1[6-9]|2\d|3[0-1])\./.test(host) ||
+      host.endsWith(".local");
+    if (!isLocal) {
+      const params = new URLSearchParams(location.search);
+      const hash = new URLSearchParams((location.hash || "").replace(/^#/, ""));
+      const token = params.get("t") || hash.get("t") || sessionStorage.getItem("mc_access_token") || "";
+      const gate = document.getElementById("gate");
+      const wrap = document.getElementById("appWrap");
+      const msg = document.getElementById("gateMsg");
+      const isMobile = (navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) <= 900)
+        || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+
+      if (token !== PUBLIC_ACCESS_TOKEN) {
+        if (wrap) wrap.style.display = "none";
+        if (msg) msg.textContent = "Zugriff nur per QR-Code. Bitte scanne den QR-Code, um die App zu öffnen.";
+        if (gate) gate.style.display = "block";
+        throw new Error("MightyCats: access token required");
+      }
+      if (!isMobile) {
+        if (wrap) wrap.style.display = "none";
+        if (msg) msg.textContent = "Mighty Cats ist hier nur auf dem Smartphone verfügbar. Bitte öffne den QR-Code mit deinem Handy.";
+        if (gate) gate.style.display = "block";
+        throw new Error("MightyCats: mobile only");
+      }
+      sessionStorage.setItem("mc_access_token", token);
+      // Token aus der Adresszeile entfernen (bleibt in Session)
+      if (params.has("t") || hash.has("t")) {
+        const clean = new URL(location.href);
+        clean.searchParams.delete("t");
+        clean.hash = "";
+        history.replaceState(null, "", clean.pathname + clean.search + clean.hash);
+      }
+    }
+  })();
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const rnd = (a, b) => a + Math.random() * (b - a);
@@ -3078,14 +3127,15 @@
       } else {
         setUpdStatus(s.has_previous ? "Vorherige Version verfügbar: " + s.previous_release : "Bereit.", "ok");
       }
+      const updateLinkBtn = document.getElementById("updateLink");
+      if (updateLinkBtn) updateLinkBtn.hidden = false; // nur auf dem echten Gerät anzeigen
       return s;
     } catch (e) {
-      updVersion.textContent = "nur auf MightyCats";
-      updSource.textContent = "";
-      const fallback = "https://github.com/couchpotatoegames/MightyCats/releases/latest/download/mightycats-app.zip";
-      updUrlLink.textContent = fallback;
-      updUrlLink.href = fallback;
-      setUpdStatus("Update-Funktion nur auf dem MightyCats-Gerät verfügbar (hier nur Anzeige der URL).", "");
+      // Kein Update-Backend (z. B. statisches Public-Hosting): Update-UI ausblenden.
+      const updateLinkBtn = document.getElementById("updateLink");
+      if (updateLinkBtn) updateLinkBtn.hidden = true;
+      const updateCardEl = document.getElementById("updateCard");
+      if (updateCardEl) updateCardEl.classList.remove("open");
       return null;
     }
   }

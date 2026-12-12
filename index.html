@@ -71,13 +71,18 @@
   .edition-banner{display:none;margin:4px 0 2px;font-size:.86rem;font-weight:800;letter-spacing:.2px}
   .edition-banner.show{display:inline-block;padding:4px 12px;border-radius:999px;background:#fff0f7;color:#b35d8f;border:1px solid #f2d3e4}
   .edition-banner[data-event="weihnachten"].show{background:linear-gradient(90deg,#fff3f3,#fffaf0);color:#c63b3b;border-color:#efcaca}
-  .stink-lines path{transform-box:fill-box;transform-origin:50% 100%;animation:stinkWiggle 1.6s ease-in-out infinite}
-  .stink-lines path:nth-child(2){animation-delay:.2s}
-  .stink-lines path:nth-child(3){animation-delay:.4s}
+  .stink-lines path{transform-box:fill-box;transform-origin:50% 100%;animation:stinkRise 1.8s ease-in-out infinite}
+  .stink-lines path:nth-child(2){animation-delay:.25s}
+  .stink-lines path:nth-child(3){animation-delay:.5s}
   .stink-lines path:nth-child(4){animation-delay:.1s}
-  .stink-lines path:nth-child(5){animation-delay:.35s}
-  .stink-lines path:nth-child(6){animation-delay:.5s}
-  @keyframes stinkWiggle{0%,100%{transform:translateY(0) scale(1);opacity:.65}50%{transform:translateY(-4px) scale(1.05);opacity:.9}}
+  .stink-lines path:nth-child(5){animation-delay:.7s}
+  .stink-lines path:nth-child(6){animation-delay:.4s}
+  @keyframes stinkRise{
+    0%   { transform:translateY(8px) scaleY(0.6); opacity:0; }
+    20%  { transform:translateY(2px) scaleY(1); opacity:.78; }
+    70%  { transform:translateY(-6px) scaleY(1); opacity:.72; }
+    100% { transform:translateY(-14px) scaleY(0.7); opacity:0; }
+  }
   .intro-note{margin:8px 0 0;color:var(--muted);font-size:.84rem;line-height:1.35}
 
   .layout{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}

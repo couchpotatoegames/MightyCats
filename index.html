@@ -4072,6 +4072,17 @@
     if (!panel) return;
     document.body.classList.add("test-mode-active");
     if (stageCard) stageCard.classList.add("game-mode");
+    const catCard = stageCard ? stageCard.querySelector(".cat-card") : null;
+    if (catCard && panel.parentElement !== catCard) {
+      panel.style.margin = "0";
+      panel.style.border = "0";
+      panel.style.borderBottom = "1px solid #eadcf2";
+      panel.style.borderRadius = "0";
+      panel.style.boxShadow = "none";
+      panel.style.padding = "6px 8px";
+      panel.style.background = "linear-gradient(180deg,#fffafc,#fff3f8)";
+      catCard.insertBefore(panel, catCard.firstChild);
+    }
     panel.style.display = "block";
     const cases = buildTestCases();
     let idx = 0;

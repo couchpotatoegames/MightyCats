@@ -3104,8 +3104,14 @@
     const stats = computeStats({ age, stage, build, wesen, clean, gender, status, goldCollar, overrides });
     const isNietzscheCat = (name || "").toLowerCase().includes("nietzsche");
     if (isNietzscheCat) {
-      // Nietzsche-Katze: keine Spezialfähigkeit, zwei starke Werte, ein schwacher
-      stats.ability = null;
+      // Nietzsche-Katze: keine echte Spezialfähigkeit (kein Bonus), aber Regeltext anzeigen
+      stats.ability = {
+        id: "nietzsche-katze",
+        name: "Nietzsche-Katze",
+        type: "special",
+        mod: null,
+        effect: "Hinterfragt alles: Alle legen ihre Werte offen. Diskutiert, wer anhand aller Werte gewinnt (alle Möglichkeiten durchgehen)."
+      };
       stats.bonus = { speed: 0, endurance: 0, strength: 0 };
       const keys = ["speed", "endurance", "strength"];
       const weak = keys[Math.floor(Math.random() * keys.length)];

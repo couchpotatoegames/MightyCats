@@ -376,7 +376,7 @@
     75%  {transform:translateX(-6px)  translateY(-2px) rotate(0deg)}
     100% {transform:translateX(18px) translateY(0) rotate(-2deg)}
   }
-  #scene svg.queen-pose .cat{transform:rotate(-10deg) translate(-8px, 6px);transform-origin:50% 82%;transform-box:fill-box}
+  #scene svg.queen-pose .cat{transform:rotate(14deg) translate(10px, 14px);transform-origin:50% 82%;transform-box:fill-box}
   #scene svg .mouth-open{opacity:0;transition:opacity .08s ease}
   #scene svg .mouth-closed{transition:opacity .08s ease}
   #scene svg.meowing .mouth-open{opacity:1}
@@ -2227,19 +2227,21 @@
       handAcc += `<g>
         <!-- Faust hoch (Freddy-Pose) -->
         <g>
-          <path d="M ${cx - bodyRX*0.55} ${bodyCY + bodyRY*0.05} C ${cx - bodyRX*1.05} ${bodyCY - bodyRY*0.35}, ${cx - bodyRX*0.95} ${bodyCY - bodyRY*1.10}, ${cx - bodyRX*0.35} ${bodyCY - bodyRY*1.45}" fill="none" stroke="${fur}" stroke-width="8" stroke-linecap="round"/>
-          <path d="M ${cx - bodyRX*0.55} ${bodyCY + bodyRY*0.05} C ${cx - bodyRX*1.05} ${bodyCY - bodyRY*0.35}, ${cx - bodyRX*0.95} ${bodyCY - bodyRY*1.10}, ${cx - bodyRX*0.35} ${bodyCY - bodyRY*1.45}" fill="none" stroke="${dark}" stroke-width="2" stroke-linecap="round" opacity="0.25"/>
-          <circle cx="${cx - bodyRX*0.33}" cy="${bodyCY - bodyRY*1.52}" r="9" fill="#f2d6c2" stroke="#d8b9a5" stroke-width="1.4"/>
-          <path d="M ${cx - bodyRX*0.42} ${bodyCY - bodyRY*1.56} L ${cx - bodyRX*0.24} ${bodyCY - bodyRY*1.56}" stroke="#d8b9a5" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M ${cx - bodyRX*0.55} ${bodyCY + bodyRY*0.10} C ${cx - bodyRX*1.10} ${bodyCY - bodyRY*0.25}, ${cx - bodyRX*1.00} ${bodyCY - bodyRY*1.10}, ${cx - bodyRX*0.40} ${bodyCY - bodyRY*1.45}" fill="none" stroke="${fur}" stroke-width="8" stroke-linecap="round"/>
+          <path d="M ${cx - bodyRX*0.55} ${bodyCY + bodyRY*0.10} C ${cx - bodyRX*1.10} ${bodyCY - bodyRY*0.25}, ${cx - bodyRX*1.00} ${bodyCY - bodyRY*1.10}, ${cx - bodyRX*0.40} ${bodyCY - bodyRY*1.45}" fill="none" stroke="${dark}" stroke-width="2" stroke-linecap="round" opacity="0.25"/>
+          <circle cx="${cx - bodyRX*0.38}" cy="${bodyCY - bodyRY*1.52}" r="9" fill="#f2d6c2" stroke="#d8b9a5" stroke-width="1.4"/>
+          <path d="M ${cx - bodyRX*0.46} ${bodyCY - bodyRY*1.56} L ${cx - bodyRX*0.30} ${bodyCY - bodyRY*1.56}" stroke="#d8b9a5" stroke-width="1.2" stroke-linecap="round"/>
         </g>
-        <!-- ins Mikro beugen -->
-        <g transform="translate(${cx + 62}, ${headCY + 10}) rotate(-10)">
-          <line x1="0" y1="-25" x2="0" y2="120" stroke="#9aa1aa" stroke-width="3" stroke-linecap="round"/>
-          <line x1="-12" y1="120" x2="12" y2="120" stroke="#9aa1aa" stroke-width="3" stroke-linecap="round"/>
-          <rect x="-7" y="-42" width="14" height="20" rx="6" fill="#8a8f99" stroke="#5f6670" stroke-width="1.2"/>
-          <line x1="0" y1="-25" x2="0" y2="-22" stroke="#9aa1aa" stroke-width="3"/>
+        <!-- Mikrofonständer in der Hand, ins Mikro gebeugt -->
+        <g transform="translate(${cx + 52}, ${headCY + 20}) rotate(18)">
+          <line x1="0" y1="-40" x2="0" y2="95" stroke="#9aa1aa" stroke-width="3.2" stroke-linecap="round"/>
+          <line x1="-10" y1="95" x2="10" y2="95" stroke="#9aa1aa" stroke-width="3" stroke-linecap="round"/>
+          <rect x="-7" y="-58" width="14" height="20" rx="6" fill="#8a8f99" stroke="#5f6670" stroke-width="1.2"/>
+          <line x1="0" y1="-40" x2="0" y2="-38" stroke="#9aa1aa" stroke-width="3"/>
         </g>
-        <path d="M ${cx + bodyRX*0.50} ${bodyCY + bodyRY*0.05} Q ${cx + bodyRX*0.85} ${bodyCY - bodyRY*0.10} ${cx + 58} ${headCY + 8}" fill="none" stroke="${fur}" stroke-width="7" stroke-linecap="round"/>
+        <!-- Arm hält Mikrofonständer -->
+        <path d="M ${cx + bodyRX*0.45} ${bodyCY + bodyRY*0.15} Q ${cx + bodyRX*0.80} ${bodyCY + bodyRY*0.05} ${cx + 58} ${headCY + 35}" fill="none" stroke="${fur}" stroke-width="7" stroke-linecap="round"/>
+        <path d="M ${cx + bodyRX*0.30} ${bodyCY + bodyRY*0.35} Q ${cx + bodyRX*0.55} ${bodyCY + bodyRY*0.30} ${cx + 52} ${headCY + 58}" fill="none" stroke="${fur}" stroke-width="6" stroke-linecap="round"/>
       </g>`;
     }
     if (isErnoldLook) {

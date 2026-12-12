@@ -2663,6 +2663,9 @@
     if (isQueenCat(base)) {
       try { playQueenBeat(); } catch (err) { /* Audio evtl. blockiert */ }
     }
+    if (isSpaceCat(base, visuals)) {
+      try { playSpaceSound(); } catch (err) { /* Audio evtl. blockiert */ }
+    }
   }
 
   function rerollAppearance() {
@@ -3363,6 +3366,41 @@
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === "suspended") audioCtx.resume();
     return audioCtx;
+  }
+
+  function isSpaceCat(base, visuals) {
+    return !!((base && base.stats && base.stats.ability && base.stats.ability.id === "weltraumkatze") || (visuals && visuals.spaceCat));
+  }
+  function playSpaceSound() {
+    const ctx = ensureAudio();
+    const now = ctx.currentTime + 0.02;
+    const o1 = ctx.createOscillator();
+    const o2 = ctx.createOscillator();
+    const g = ctx.createGain();
+    const f = ctx.createBiquadFilter();
+    f.type = "lowpass";
+    f.frequency.setValueAtTime(1800, now);
+    f.frequency.exponentialRampToValueAtTime(500, now + 1.2);
+    o1.type = "sine";
+    o1.frequency.setValueAtTime(220, now);
+    o1.frequency.exponentialRampToValueAtTime(880, now + 0.25);
+    o1.frequency.exponentialRampToValueAtTime(330, now + 1.1);
+    o2.type = "triangle";
+    o2.frequency.setValueAtTime(440, now);
+    o2.frequency.exponentialRampToValueAtTime(1760, now + 0.18);
+    o2.frequency.exponentialRampToValueAtTime(220, now + 1.0);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(0.18, now + 0.05);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 1.2);
+    const lfo = ctx.createOscillator();
+    const lfoG = ctx.createGain();
+    lfo.type = "sine";
+    lfo.frequency.value = 8;
+    lfoG.gain.value = 30;
+    lfo.connect(lfoG).connect(o1.frequency);
+    o1.connect(f); o2.connect(f); f.connect(g).connect(ctx.destination);
+    o1.start(now); o2.start(now); lfo.start(now);
+    o1.stop(now + 1.25); o2.stop(now + 1.25); lfo.stop(now + 1.25);
   }
 
   function isQueenCat(base) {

@@ -2262,20 +2262,25 @@
       </g>`;
     }
     if (isMartyLook) {
-      // Marty: rote Daunenweste ohne Ärmel
+      // Marty (BTTF2): orange-rote Daunenweste ohne Ärmel, puffy
       bodyAcc += `<g>
-        <path d="M ${cx - bodyRX*0.92} ${bodyCY - bodyRY*0.45}
-                 Q ${cx} ${bodyCY - bodyRY*0.78} ${cx + bodyRX*0.92} ${bodyCY - bodyRY*0.45}
-                 L ${cx + bodyRX*0.78} ${bodyCY + bodyRY*0.55}
-                 Q ${cx} ${bodyCY + bodyRY*0.75} ${cx - bodyRX*0.78} ${bodyCY + bodyRY*0.55} Z"
-              fill="#e24a3b" stroke="#b83a2f" stroke-width="2"/>
-        <path d="M ${cx} ${bodyCY - bodyRY*0.60} L ${cx} ${bodyCY + bodyRY*0.58}" stroke="#b83a2f" stroke-width="1.8"/>
-        <path d="M ${cx - bodyRX*0.70} ${bodyCY - bodyRY*0.05} Q ${cx - bodyRX*0.55} ${bodyCY - bodyRY*0.25} ${cx - bodyRX*0.35} ${bodyCY - bodyRY*0.35}" fill="none" stroke="#b83a2f" stroke-width="2"/>
-        <path d="M ${cx + bodyRX*0.70} ${bodyCY - bodyRY*0.05} Q ${cx + bodyRX*0.55} ${bodyCY - bodyRY*0.25} ${cx + bodyRX*0.35} ${bodyCY - bodyRY*0.35}" fill="none" stroke="#b83a2f" stroke-width="2"/>
-        ${[-0.25,-0.05,0.15,0.35].map(dy => `<path d="M ${cx - bodyRX*0.62} ${bodyCY + bodyRY*dy} L ${cx - bodyRX*0.12} ${bodyCY + bodyRY*dy} M ${cx + bodyRX*0.12} ${bodyCY + bodyRY*dy} L ${cx + bodyRX*0.62} ${bodyCY + bodyRY*dy}" stroke="#c94135" stroke-width="1.2"/>`).join("")}
-        <circle cx="${cx - bodyRX*0.18}" cy="${bodyCY - bodyRY*0.05}" r="2.2" fill="#d8d8d8" stroke="#aaa" stroke-width="0.6"/>
-        <circle cx="${cx - bodyRX*0.18}" cy="${bodyCY + bodyRY*0.18}" r="2.2" fill="#d8d8d8" stroke="#aaa" stroke-width="0.6"/>
-        <circle cx="${cx - bodyRX*0.18}" cy="${bodyCY + bodyRY*0.41}" r="2.2" fill="#d8d8d8" stroke="#aaa" stroke-width="0.6"/>
+        <path d="M ${cx - bodyRX*0.90} ${bodyCY - bodyRY*0.42}
+                 Q ${cx} ${bodyCY - bodyRY*0.78} ${cx + bodyRX*0.90} ${bodyCY - bodyRY*0.42}
+                 L ${cx + bodyRX*0.76} ${bodyCY + bodyRY*0.58}
+                 Q ${cx} ${bodyCY + bodyRY*0.80} ${cx - bodyRX*0.76} ${bodyCY + bodyRY*0.58} Z"
+              fill="#e85a3a" stroke="#c84a2f" stroke-width="2"/>
+        <!-- Kragen -->
+        <path d="M ${cx - bodyRX*0.28} ${bodyCY - bodyRY*0.62} L ${cx - bodyRX*0.12} ${bodyCY - bodyRY*0.28} L ${cx} ${bodyCY - bodyRY*0.38} L ${cx + bodyRX*0.12} ${bodyCY - bodyRY*0.28} L ${cx + bodyRX*0.28} ${bodyCY - bodyRY*0.62}" fill="#ef6a4a" stroke="#c84a2f" stroke-width="1.4"/>
+        <!-- Ärmel-Ausschnitte (weste ohne Ärmel) -->
+        <path d="M ${cx - bodyRX*0.72} ${bodyCY - bodyRY*0.05} Q ${cx - bodyRX*0.56} ${bodyCY - bodyRY*0.30} ${cx - bodyRX*0.34} ${bodyCY - bodyRY*0.38}" fill="none" stroke="#c84a2f" stroke-width="2.2"/>
+        <path d="M ${cx + bodyRX*0.72} ${bodyCY - bodyRY*0.05} Q ${cx + bodyRX*0.56} ${bodyCY - bodyRY*0.30} ${cx + bodyRX*0.34} ${bodyCY - bodyRY*0.38}" fill="none" stroke="#c84a2f" stroke-width="2.2"/>
+        <!-- Puffy-Segmente -->
+        ${[-0.28,-0.06,0.16,0.38].map((dy, i) => `<path d="M ${cx - bodyRX*0.64} ${bodyCY + bodyRY*dy} Q ${cx - bodyRX*0.38} ${bodyCY + bodyRY*(dy+0.05)} ${cx - bodyRX*0.12} ${bodyCY + bodyRY*dy} M ${cx + bodyRX*0.12} ${bodyCY + bodyRY*dy} Q ${cx + bodyRX*0.38} ${bodyCY + bodyRY*(dy+0.05)} ${cx + bodyRX*0.64} ${bodyCY + bodyRY*dy}" fill="none" stroke="#cf4f36" stroke-width="1.5"/>`).join("")}
+        <path d="M ${cx} ${bodyCY - bodyRY*0.38} L ${cx} ${bodyCY + bodyRY*0.60}" stroke="#c84a2f" stroke-width="1.8"/>
+        <!-- Druckknöpfe -->
+        <circle cx="${cx - bodyRX*0.10}" cy="${bodyCY - bodyRY*0.02}" r="2.4" fill="#e7e7e7" stroke="#bdbdbd" stroke-width="0.7"/>
+        <circle cx="${cx - bodyRX*0.10}" cy="${bodyCY + bodyRY*0.20}" r="2.4" fill="#e7e7e7" stroke="#bdbdbd" stroke-width="0.7"/>
+        <circle cx="${cx - bodyRX*0.10}" cy="${bodyCY + bodyRY*0.42}" r="2.4" fill="#e7e7e7" stroke="#bdbdbd" stroke-width="0.7"/>
       </g>`;
     }
     if (isCatsonLook) {

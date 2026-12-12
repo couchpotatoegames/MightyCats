@@ -2477,7 +2477,7 @@
     return pick(active);
   }
 
-  function rollVisuals(base) {
+  function rollVisuals(base, overrides = null) {
     const activeEvents = getActiveEvents(new Date());
     const event = pickEventCat();
     let pal = pickPaletteForName(base.name);
@@ -2487,7 +2487,7 @@
     let accent = pick(contrastAccents.length ? contrastAccents : ACCENTS);
     let accentDark = shade(accent, -22);
     let look = wesenLook(base.wesen);
-    let accessories = pickAccessories(base.wesen, look);
+    let accessories = (overrides && overrides.accessories) ? overrides.accessories : pickAccessories(base.wesen, look);
     const tattoo = (base.wesen === "Straßenstreuner" || base.wesen === "Haudegen") && Math.random() < 0.45
       ? pick(["star", "bolt", "heart", "skull", "stripe"]) : null;
     const gewicht = (base.stats && base.stats.gewicht) || 4;
@@ -3034,7 +3034,7 @@
     const audioProfile = computeAudioProfile({ stage, build, wesen, stats, name, gender });
 
     const base = { name, age, gender, wesen, ageInfo, stage, build, clean, status, isGold: status === "gold", goldCollar, stats, audioProfile };
-    const visuals = rollVisuals(base);
+    const visuals = rollVisuals(base, overrides);
     renderCat(base, visuals);
   }
 
@@ -3824,9 +3824,12 @@
         cases.push(c);
       }
     }
-    // Zusatzfälle: Gewicht begrenzt / 0-Tempo
+    // Zusatzfälle: Gewicht begrenzt / 0-Tempo / Ghettoblaster / Specials
     cases.push({ status:"normal", forcedAbility: null, goldCollar:false, forceWeightLimited:true, clean: CLEAN[0], age: 9, label:"NORMAL + Gewicht begrenzt Tempo" });
     cases.push({ status:"gold", forcedAbility: "standhaft", goldCollar:false, forceVeryHeavy:true, forceZeroSpeed:true, forceZeroSpeedStandhaft:true, clean: CLEAN[0], age: 9, label:"GOLD + 0 Tempo / Standhaft" });
+    cases.push({ status:"normal", forcedAbility: null, goldCollar:false, clean: CLEAN[0], age: 4, label:"NORMAL + Ghettoblaster (Hip-Hop)", accessories: { head:"none", neck:"none", body:"none", hand:"ghettoblaster", face:"none", leg:"none", extras:[] } });
+    cases.push({ status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:4, name:"Cat Stevens", label:"SPECIAL + Cat Stevens (Gitarre/Mikro)" });
+    cases.push({ status:"silver", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:6, name:"Catarine die Große", label:"SPECIAL + Catarine die Große (Krone)" });
     return cases;
   }
 
@@ -3849,7 +3852,7 @@
       TEST_MODE.seasonEnabled = !!(seasonToggle && seasonToggle.checked);
       if (typeof renderEditionBanner === "function") renderEditionBanner();
       const input = {
-        name: "Test-" + n,
+        name: c.name || ("Test-" + n),
         age: pick([0, 0.5, 2, 4, 9, 14]),
         gender: pick(["w","m","d"]),
         wesen: pick(WESEN)
@@ -3863,7 +3866,8 @@
         forceWeightLimited: !!c.forceWeightLimited,
         forceVeryHeavy: !!c.forceVeryHeavy,
         forceZeroSpeed: !!c.forceZeroSpeed,
-        forceZeroSpeedStandhaft: !!c.forceZeroSpeedStandhaft
+        forceZeroSpeedStandhaft: !!c.forceZeroSpeedStandhaft,
+        accessories: c.accessories || undefined
       });
       if (info) info.textContent = `${n}/${total}: ${c.label}`;
     }

@@ -521,12 +521,16 @@
 
   <section class="card" id="testModePanel" style="display:none; margin:0 0 6px; padding:8px 10px;">
     <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:space-between;">
-      <div style="min-width:0;">
+      <div style="min-width:0; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
         <span style="font-weight:800; color:#7a4a8a; font-size:.9rem;">Testmodus</span>
-        <span id="testModeInfo" style="font-size:.8rem; color:#6f607a; margin-left:8px;">–</span>
+        <select id="testModeTab" style="padding:4px 6px; font-size:.75rem; border:1px solid #e6d7ea; border-radius:8px; background:#fff;">
+          <option value="kombis">Kombinationen</option>
+          <option value="namen">Spezialnamen</option>
+        </select>
+        <span id="testModeInfo" style="font-size:.75rem; color:#6f607a;">–</span>
       </div>
       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-        <label style="display:inline-flex; align-items:center; gap:4px; font-size:.78rem; color:#5a4a63;">
+        <label style="display:inline-flex; align-items:center; gap:4px; font-size:.72rem; color:#5a4a63;">
           <input type="checkbox" id="testSeasonToggle"> Saison
         </label>
         <button type="button" id="testNextBtn" style="padding:8px 14px; font-size:.9rem;">Weiter</button>
@@ -4093,7 +4097,7 @@
   loadUpdateStatus();
 
   // ---------- Testmodus ----------
-  function buildTestCases() {
+  function buildTestCombos() {
     const statuses = ["normal", "silver", "gold"];
     const specials = [
       { label: "keine", forcedAbility: null },
@@ -4116,17 +4120,22 @@
         cases.push(c);
       }
     }
-    // Zusatzfälle: Gewicht begrenzt / 0-Tempo / Ghettoblaster / Specials
+    // Zusatzfälle
     cases.push({ status:"normal", forcedAbility: null, goldCollar:false, forceWeightLimited:true, clean: CLEAN[0], age: 9, label:"NORMAL + Gewicht begrenzt Tempo" });
     cases.push({ status:"gold", forcedAbility: "standhaft", goldCollar:false, forceVeryHeavy:true, forceZeroSpeed:true, forceZeroSpeedStandhaft:true, clean: CLEAN[0], age: 9, label:"GOLD + 0 Tempo / Standhaft" });
     cases.push({ status:"normal", forcedAbility: null, goldCollar:false, clean: CLEAN[0], age: 4, label:"NORMAL + Ghettoblaster (Hip-Hop)", accessories: { head:"none", neck:"none", body:"none", hand:"ghettoblaster", face:"none", leg:"none", extras:[] } });
-    cases.push({ status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:4, name:"Cat Stevens", label:"SPECIAL + Cat Stevens (Gitarre/Mikro)" });
-    cases.push({ status:"silver", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:6, name:"Catharina die Große", label:"SPECIAL + Catharina die Große" });
-    cases.push({ status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:5, name:"Nietzsche-Katze", label:"SPECIAL + Nietzsche-Katze (normal)" });
-    cases.push({ status:"silver", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:5, name:"Nietzsche-Katze", label:"SPECIAL + Nietzsche-Katze (silber)" });
-    cases.push({ status:"gold", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:5, name:"Nietzsche-Katze", label:"SPECIAL + Nietzsche-Katze (gold)" });
-    cases.push({ status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:5, name:"The Queen", label:"SPECIAL + The Queen (Freddy)" });
     return cases;
+  }
+
+  function buildTestNameCases() {
+    return [
+      { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:4, name:"Cat Stevens", label:"Cat Stevens (Gitarre/Mikro)" },
+      { status:"silver", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:6, name:"Catharina die Große", label:"Catharina die Große" },
+      { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:5, name:"Nietzsche-Katze", label:"Nietzsche-Katze (normal)" },
+      { status:"silver", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:5, name:"Nietzsche-Katze", label:"Nietzsche-Katze (silber)" },
+      { status:"gold", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:5, name:"Nietzsche-Katze", label:"Nietzsche-Katze (gold)" },
+      { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:5, name:"The Queen", label:"The Queen (Freddy)" }
+    ];
   }
 
   function startTestMode() {
@@ -4134,6 +4143,7 @@
     const info = document.getElementById("testModeInfo");
     const nextBtn = document.getElementById("testNextBtn");
     const seasonToggle = document.getElementById("testSeasonToggle");
+    const tab = document.getElementById("testModeTab");
     if (!panel) return;
     document.body.classList.add("test-mode-active");
     if (stageCard) stageCard.classList.add("game-mode");
@@ -4149,10 +4159,17 @@
       catCard.insertBefore(panel, catCard.firstChild);
     }
     panel.style.display = "block";
-    const cases = buildTestCases();
+    const comboCases = buildTestCombos();
+    const nameCases = buildTestNameCases();
     let idx = 0;
 
+    function activeCases() {
+      return (tab && tab.value === "namen") ? nameCases : comboCases;
+    }
+
     function renderCase() {
+      const cases = activeCases();
+      if (!cases.length) return;
       const c = cases[idx % cases.length];
       const total = cases.length;
       const n = (idx % cases.length) + 1;
@@ -4179,7 +4196,8 @@
       if (info) info.textContent = `${n}/${total}: ${c.label}`;
     }
 
-    if (nextBtn) nextBtn.addEventListener("click", () => { idx = (idx + 1) % cases.length; renderCase(); });
+    if (nextBtn) nextBtn.addEventListener("click", () => { idx = (idx + 1) % activeCases().length; renderCase(); });
+    if (tab) tab.addEventListener("change", () => { idx = 0; renderCase(); });
     if (seasonToggle) seasonToggle.addEventListener("change", () => { renderCase(); });
 
     renderCase();

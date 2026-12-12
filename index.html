@@ -2059,6 +2059,8 @@
 
     const nameLower = (name || "").toLowerCase();
     const hasBoombox = acc.hand === "ghettoblaster" || (acc.extras || []).includes("ghettoblaster");
+    const isNietzscheLook = nameLower.includes("nietzsche");
+    const isQueenLook = nameLower.includes("the queen") || nameLower === "queen";
     if (nameLower.includes("cat stevens")) {
       // Mikrofon (Ständer links)
       handAcc += `<g transform="translate(${cx - 78}, ${bodyCY - 30})">
@@ -2083,13 +2085,28 @@
         <path d="M-2 -52 L-2 10 M0 -52 L0 10 M2 -52 L2 10" stroke="#f3e6c8" stroke-width="0.6"/>
       </g>`;
     }
-    if (nameLower.includes("catarine")) {
-      headAcc += `<g transform="translate(${cx}, ${headCY - headR - 2})">
-        <path d="M-26 10 L-20 -18 L-8 2 L0 -26 L8 2 L20 -18 L26 10 Z" fill="#f4cf57" stroke="#c89a2e" stroke-width="1.8" stroke-linejoin="round"/>
-        <rect x="-26" y="8" width="52" height="8" rx="2" fill="#f4cf57" stroke="#c89a2e" stroke-width="1.5"/>
-        <circle cx="-20" cy="-18" r="2.5" fill="#ff8fb1"/>
-        <circle cx="0" cy="-26" r="3" fill="#8fd3ff"/>
-        <circle cx="20" cy="-18" r="2.5" fill="#ff8fb1"/>
+    if (isNietzscheLook) {
+      // Nietzsche: buschiger Schnurrbart + Augenbrauen
+      faceAcc += `<g>
+        <path d="M ${cx - 34} ${headCY + 18} Q ${cx - 18} ${headCY + 10} ${cx} ${headCY + 16} Q ${cx + 18} ${headCY + 10} ${cx + 34} ${headCY + 18} Q ${cx + 22} ${headCY + 30} ${cx} ${headCY + 24} Q ${cx - 22} ${headCY + 30} ${cx - 34} ${headCY + 18} Z" fill="#4a3a2a" stroke="#2f241a" stroke-width="1.2"/>
+        <path d="M ${cx - 24} ${headCY - 18} Q ${cx - 14} ${headCY - 24} ${cx - 6} ${headCY - 20}" fill="none" stroke="#3b2f24" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M ${cx + 6} ${headCY - 20} Q ${cx + 14} ${headCY - 24} ${cx + 24} ${headCY - 18}" fill="none" stroke="#3b2f24" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M ${cx - 44} ${headCY - 8} Q ${cx - 56} ${headCY - 2} ${cx - 48} ${headCY + 10}" fill="none" stroke="#5a4636" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M ${cx + 44} ${headCY - 8} Q ${cx + 56} ${headCY - 2} ${cx + 48} ${headCY + 10}" fill="none" stroke="#5a4636" stroke-width="2.2" stroke-linecap="round"/>
+      </g>`;
+    }
+    if (isQueenLook) {
+      // Freddy-Mercury-inspiriert: Schnurrbart + Mikro
+      faceAcc += `<g>
+        <path d="M ${cx - 26} ${headCY + 18} Q ${cx - 14} ${headCY + 12} ${cx} ${headCY + 17} Q ${cx + 14} ${headCY + 12} ${cx + 26} ${headCY + 18} Q ${cx + 16} ${headCY + 26} ${cx} ${headCY + 22} Q ${cx - 16} ${headCY + 26} ${cx - 26} ${headCY + 18} Z" fill="#2f2522" stroke="#1f1816" stroke-width="1.1"/>
+        <path d="M ${cx - 20} ${headCY - 16} Q ${cx - 12} ${headCY - 20} ${cx - 5} ${headCY - 17}" fill="none" stroke="#2f2522" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M ${cx + 5} ${headCY - 17} Q ${cx + 12} ${headCY - 20} ${cx + 20} ${headCY - 16}" fill="none" stroke="#2f2522" stroke-width="2.4" stroke-linecap="round"/>
+      </g>`;
+      handAcc += `<g transform="translate(${cx + 70}, ${bodyCY - 10})">
+        <line x1="0" y1="-20" x2="0" y2="85" stroke="#9aa1aa" stroke-width="3" stroke-linecap="round"/>
+        <line x1="-12" y1="85" x2="12" y2="85" stroke="#9aa1aa" stroke-width="3" stroke-linecap="round"/>
+        <rect x="-6" y="-34" width="12" height="16" rx="5" fill="#8a8f99" stroke="#5f6670" stroke-width="1.2"/>
+        <line x1="0" y1="-20" x2="0" y2="-18" stroke="#9aa1aa" stroke-width="3"/>
       </g>`;
     }
 
@@ -2613,8 +2630,12 @@
     renderSteckbrief(base.stats, base.goldCollar, base.clean);
     spawnHearts();
     stopHipHopBeat();
+    stopQueenBeat();
     if (hasGhettoblaster(visuals)) {
       try { playHipHopBeat(); } catch (err) { /* Audio evtl. blockiert */ }
+    }
+    if (isQueenCat(base)) {
+      try { playQueenBeat(); } catch (err) { /* Audio evtl. blockiert */ }
     }
   }
 
@@ -3156,7 +3177,7 @@
   });
 
   const SIMPLE_CAT_NAMES = ["Mimi", "Momo", "Krümel", "Nala", "Simba", "Pünktchen", "Flocke", "Kalle", "Zimt", "Oreo", "Luna", "Balu", "Winter", "Rose", "Schnee", "Ruby", "Shadow", "Goldie", "Pfeffer", "Lavendel", "Minty", "Sunny", "Loki", "Mila", "Findus", "Susi", "Leo", "Cleo", "Tiger", "Wolke", "Nougat", "Cookie", "Mokka", "Pixel", "Gizmo", "Lilo", "Nino", "Mausi", "Fritzi", "Bella", "Tapsi", "Otto", "Bismark", "Freddy", "Paulchen"];
-  const RARE_CAT_NAMES = ["Depp", "Joni Depp", "Blechschädel", "Doofes Vieh", "Drecksvieh", "Dödel", "Muschi", "Dicker", "Stinker", "Cat Stevens", "Catarine die Große"];
+  const RARE_CAT_NAMES = ["Depp", "Joni Depp", "Blechschädel", "Doofes Vieh", "Drecksvieh", "Dödel", "Muschi", "Dicker", "Stinker", "Cat Stevens", "Catharina die Große", "The Queen"];
   const COMPOUND_TITLES = ["Herr", "Frau", "Tante", "Onkel", "Prinz", "Prinzessin", "Käpt’n", "Professor", "Doktor", "Baron", "Gräfin"];
   const COMPOUND_CORES = ["Schnurri", "Tatze", "Pfötchen", "Flauschi", "Kratz", "Mauzi", "Schnurrbert", "Fellchen", "Brummi", "Naseweis", "Schmuse", "Wuschel", "Funkel", "Stupsi", "Murrli", "Otto", "Bismark"];
   function randomCatName() {
@@ -3316,6 +3337,61 @@
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === "suspended") audioCtx.resume();
     return audioCtx;
+  }
+
+  function isQueenCat(base) {
+    const n = ((base && base.name) || "").toLowerCase();
+    return n.includes("the queen") || n === "queen";
+  }
+
+  let queenLoop = null;
+  function stopQueenBeat() { if (queenLoop) { clearInterval(queenLoop); queenLoop = null; } }
+  function playQueenBeat() {
+    stopQueenBeat();
+    const ctx = ensureAudio();
+    const bpm = 84;
+    const beat = 60 / bpm;
+    const barDur = beat * 4;
+    function stomp(t, strong=false) {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(strong ? 90 : 80, t);
+      o.frequency.exponentialRampToValueAtTime(35, t + 0.08);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(strong ? 0.45 : 0.35, t + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+      o.connect(g).connect(ctx.destination);
+      o.start(t); o.stop(t + 0.2);
+      const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.08), ctx.sampleRate);
+      const d = buf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      const n = ctx.createBufferSource(); n.buffer = buf;
+      const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 220;
+      const ng = ctx.createGain(); ng.gain.setValueAtTime(0.18, t); ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.08);
+      n.connect(lp).connect(ng).connect(ctx.destination); n.start(t); n.stop(t + 0.09);
+    }
+    function clap(t) {
+      const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.12), ctx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      const n = ctx.createBufferSource(); n.buffer = buf;
+      const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1800; bp.Q.value = 0.7;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.35, t + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+      n.connect(bp).connect(g).connect(ctx.destination);
+      n.start(t); n.stop(t + 0.13);
+    }
+    function scheduleBar(startAt) {
+      stomp(startAt + beat * 0);
+      stomp(startAt + beat * 1);
+      clap(startAt + beat * 2);
+    }
+    scheduleBar(ctx.currentTime + 0.02);
+    queenLoop = setInterval(() => {
+      try { scheduleBar(ctx.currentTime + 0.02); } catch (err) { stopQueenBeat(); }
+    }, barDur * 1000);
   }
 
   function hasGhettoblaster(visuals) {
@@ -3857,10 +3933,11 @@
     cases.push({ status:"gold", forcedAbility: "standhaft", goldCollar:false, forceVeryHeavy:true, forceZeroSpeed:true, forceZeroSpeedStandhaft:true, clean: CLEAN[0], age: 9, label:"GOLD + 0 Tempo / Standhaft" });
     cases.push({ status:"normal", forcedAbility: null, goldCollar:false, clean: CLEAN[0], age: 4, label:"NORMAL + Ghettoblaster (Hip-Hop)", accessories: { head:"none", neck:"none", body:"none", hand:"ghettoblaster", face:"none", leg:"none", extras:[] } });
     cases.push({ status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:4, name:"Cat Stevens", label:"SPECIAL + Cat Stevens (Gitarre/Mikro)" });
-    cases.push({ status:"silver", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:6, name:"Catarine die Große", label:"SPECIAL + Catarine die Große (Krone)" });
+    cases.push({ status:"silver", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:6, name:"Catharina die Große", label:"SPECIAL + Catharina die Große" });
     cases.push({ status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:5, name:"Nietzsche-Katze", label:"SPECIAL + Nietzsche-Katze (normal)" });
     cases.push({ status:"silver", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:5, name:"Nietzsche-Katze", label:"SPECIAL + Nietzsche-Katze (silber)" });
     cases.push({ status:"gold", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:5, name:"Nietzsche-Katze", label:"SPECIAL + Nietzsche-Katze (gold)" });
+    cases.push({ status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:5, name:"The Queen", label:"SPECIAL + The Queen (Freddy)" });
     return cases;
   }
 

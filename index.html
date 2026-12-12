@@ -2350,21 +2350,24 @@
       </g>`;
     }
     if (isJohnCatLainLook) {
-      // John CatLain: nur dreckiges Unterhemd + Funkgerät
+      // John CatLain: dreckiges Unterhemd (Tank Top) + Funkgerät
       bodyAcc += `<g>
-        <path d="M ${cx - bodyRX*0.82} ${bodyCY - bodyRY*0.42}
-                 Q ${cx} ${bodyCY - bodyRY*0.72} ${cx + bodyRX*0.82} ${bodyCY - bodyRY*0.42}
-                 L ${cx + bodyRX*0.66} ${bodyCY + bodyRY*0.55}
-                 Q ${cx} ${bodyCY + bodyRY*0.72} ${cx - bodyRX*0.66} ${bodyCY + bodyRY*0.55} Z"
-              fill="#efe7d8" stroke="#cfc3ad" stroke-width="1.8"/>
-        <path d="M ${cx - bodyRX*0.26} ${bodyCY - bodyRY*0.58} Q ${cx} ${bodyCY - bodyRY*0.15} ${cx + bodyRX*0.26} ${bodyCY - bodyRY*0.58}" fill="none" stroke="#cfc3ad" stroke-width="1.6"/>
-        <path d="M ${cx - bodyRX*0.58} ${bodyCY - bodyRY*0.08} Q ${cx - bodyRX*0.44} ${bodyCY - bodyRY*0.26} ${cx - bodyRX*0.28} ${bodyCY - bodyRY*0.40}" fill="none" stroke="#cfc3ad" stroke-width="1.6"/>
-        <path d="M ${cx + bodyRX*0.58} ${bodyCY - bodyRY*0.08} Q ${cx + bodyRX*0.44} ${bodyCY - bodyRY*0.26} ${cx + bodyRX*0.28} ${bodyCY - bodyRY*0.40}" fill="none" stroke="#cfc3ad" stroke-width="1.6"/>
+        <path d="M ${cx - bodyRX*0.78} ${bodyCY - bodyRY*0.35}
+                 L ${cx - bodyRX*0.35} ${bodyCY - bodyRY*0.62}
+                 Q ${cx} ${bodyCY - bodyRY*0.52} ${cx + bodyRX*0.35} ${bodyCY - bodyRY*0.62}
+                 L ${cx + bodyRX*0.78} ${bodyCY - bodyRY*0.35}
+                 L ${cx + bodyRX*0.62} ${bodyCY + bodyRY*0.55}
+                 Q ${cx} ${bodyCY + bodyRY*0.72} ${cx - bodyRX*0.62} ${bodyCY + bodyRY*0.55} Z"
+              fill="#f2eadb" stroke="#d2c6ae" stroke-width="1.8"/>
+        <!-- Ausschnitt / Träger -->
+        <path d="M ${cx - bodyRX*0.24} ${bodyCY - bodyRY*0.56} Q ${cx} ${bodyCY - bodyRY*0.18} ${cx + bodyRX*0.24} ${bodyCY - bodyRY*0.56}" fill="none" stroke="#d2c6ae" stroke-width="1.6"/>
+        <path d="M ${cx - bodyRX*0.52} ${bodyCY - bodyRY*0.18} L ${cx - bodyRX*0.34} ${bodyCY - bodyRY*0.50}" fill="none" stroke="#d2c6ae" stroke-width="1.8"/>
+        <path d="M ${cx + bodyRX*0.52} ${bodyCY - bodyRY*0.18} L ${cx + bodyRX*0.34} ${bodyCY - bodyRY*0.50}" fill="none" stroke="#d2c6ae" stroke-width="1.8"/>
         <!-- Dreck/Flecken -->
-        <ellipse cx="${cx - bodyRX*0.25}" cy="${bodyCY + bodyRY*0.10}" rx="${bodyRX*0.18}" ry="${bodyRY*0.10}" fill="#b8a88a" opacity="0.35"/>
-        <ellipse cx="${cx + bodyRX*0.20}" cy="${bodyCY + bodyRY*0.28}" rx="${bodyRX*0.22}" ry="${bodyRY*0.12}" fill="#a99a7f" opacity="0.30"/>
-        <ellipse cx="${cx + bodyRX*0.05}" cy="${bodyCY - bodyRY*0.05}" rx="${bodyRX*0.12}" ry="${bodyRY*0.08}" fill="#c2b08f" opacity="0.28"/>
-        <path d="M ${cx - bodyRX*0.45} ${bodyCY + bodyRY*0.45} L ${cx - bodyRX*0.20} ${bodyCY + bodyRY*0.52}" stroke="#b7a98c" stroke-width="1.4" stroke-linecap="round"/>
+        <ellipse cx="${cx - bodyRX*0.18}" cy="${bodyCY + bodyRY*0.05}" rx="${bodyRX*0.16}" ry="${bodyRY*0.09}" fill="#b9a98a" opacity="0.35"/>
+        <ellipse cx="${cx + bodyRX*0.22}" cy="${bodyCY + bodyRY*0.30}" rx="${bodyRX*0.18}" ry="${bodyRY*0.10}" fill="#a79a82" opacity="0.30"/>
+        <path d="M ${cx - bodyRX*0.10} ${bodyCY + bodyRY*0.18} q ${bodyRX*0.10} ${bodyRY*0.08} ${bodyRX*0.22} 0" fill="none" stroke="#b7a98c" stroke-width="1.2" opacity="0.7"/>
+        <path d="M ${cx - bodyRX*0.38} ${bodyCY + bodyRY*0.45} l ${bodyRX*0.12} ${bodyRY*0.06}" stroke="#b7a98c" stroke-width="1.3" stroke-linecap="round"/>
       </g>`;
       handAcc += `<g transform="translate(${cx + 68}, ${bodyCY + 28})">
         <rect x="-10" y="-18" width="20" height="28" rx="3" fill="#4a4f55" stroke="#2f3338" stroke-width="1.2"/>

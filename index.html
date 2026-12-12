@@ -2589,7 +2589,7 @@
 
     const isReallyDirty = !!(clean && ((clean.dirt || 0) >= 2 || clean.key === "dreckig" || clean.key === "verwahrlost"));
     const stinkChance = clean && clean.key === "verwahrlost" ? 0.45 : (isReallyDirty ? 0.25 : 0);
-    const stinks = isReallyDirty && Math.random() < stinkChance;
+    const stinks = !goldCollar && isReallyDirty && Math.random() < stinkChance;
     if (stinks) {
       ability = { id:"stinkt", name:"Stinkt", type:"special", mod:null, effect:"Alle Katzen mit Ausdauer < 5 scheiden aus (optional)." };
       bonusVals = { speed:0, endurance:0, strength:0 };

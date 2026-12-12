@@ -303,22 +303,22 @@
   body.game-mode-active .stage{padding:4px 6px;gap:4px}
   body.game-mode-active #form .toolbar, body.game-mode-active .toolbar[style]{margin-top:8px !important}
   body.game-mode-active .layout > .card:first-child{display:none !important}
-  .game-card-btn{display:none;position:absolute;top:8px;right:8px;z-index:6;border:1px solid #d7deea;background:rgba(255,255,255,.94);color:#5b4a68;border-radius:999px;padding:5px 9px;font:inherit;font-size:.72rem;font-weight:800;line-height:1;cursor:pointer;align-items:center;gap:4px;box-shadow:0 4px 10px -6px rgba(70,50,90,.35)}
+  .game-card-btn{display:none;position:absolute;top:8px;left:8px;z-index:6;border:1px solid #d7deea;background:rgba(255,255,255,.94);color:#5b4a68;border-radius:999px;padding:5px 9px;font:inherit;font-size:.72rem;font-weight:800;line-height:1;cursor:pointer;align-items:center;gap:4px;box-shadow:0 4px 10px -6px rgba(70,50,90,.35)}
   .game-card-btn:hover{border-color:#bfc6d4;transform:translateY(-1px)}
   .game-card-btn .ico{width:.95em;height:.95em}
   .stage.game-mode .game-card-btn{display:inline-flex}
-  .fight-counter{display:none;position:absolute;top:44px;right:6px;left:auto;z-index:6;border:1px solid #eadcf2;background:rgba(255,255,255,.94);color:#6a5678;border-radius:12px;padding:7px 7px;font:inherit;font-size:.68rem;font-weight:800;line-height:1.1;cursor:pointer;flex-direction:column;align-items:flex-start;gap:5px;box-shadow:0 4px 10px -6px rgba(70,50,90,.35);white-space:nowrap}
+  .fight-counter{display:none;position:absolute;top:8px;right:8px;left:auto;z-index:6;border:1px solid #eadcf2;background:rgba(255,255,255,.94);color:#6a5678;border-radius:12px;padding:7px 8px;font:inherit;font-size:.68rem;font-weight:800;line-height:1.1;cursor:pointer;flex-direction:column;align-items:flex-start;gap:5px;box-shadow:0 4px 10px -6px rgba(70,50,90,.35);white-space:nowrap}
   .fight-counter:hover{border-color:#d2bde0;transform:translateY(-1px)}
   .fight-counter .fc-row{display:flex;align-items:center;gap:4px}
   .fight-counter .fc-label{color:#8a7a96;font-weight:800;min-width:1em}
   .stage.game-mode .fight-counter{display:inline-flex}
-  .card-plaque{display:none;position:absolute;top:8px;left:8px;z-index:6;padding:5px 10px;border-radius:7px;font-size:.72rem;font-weight:900;letter-spacing:.3px;box-shadow:0 4px 10px -6px rgba(0,0,0,.35), inset 0 2px 3px rgba(255,255,255,.75), inset 0 -4px 8px rgba(0,0,0,.12)}
+  .card-plaque{display:none;position:absolute;right:8px;bottom:8px;z-index:6;padding:5px 10px;border-radius:7px;font-size:.72rem;font-weight:900;letter-spacing:.3px;box-shadow:0 4px 10px -6px rgba(0,0,0,.35), inset 0 2px 3px rgba(255,255,255,.75), inset 0 -4px 8px rgba(0,0,0,.12);pointer-events:none}
   .card-plaque::before{content:"";position:absolute;inset:3px;border-radius:4px;border:1px solid rgba(255,255,255,.45);pointer-events:none}
   .card-plaque.gold{background:linear-gradient(160deg,#fff6bf 0%,#f2cf63 35%,#d8a93a 60%,#f6df8a 100%);color:#6b4a00;border:1px solid #c99a2e}
   .card-plaque.silver{background:linear-gradient(160deg,#f7f9fc 0%,#d8dfe9 35%,#b6c2d1 60%,#e8edf4 100%);color:#44576b;border:1px solid #aab6c6}
   .card-plaque.show{display:inline-flex}
   @media(max-width:420px){
-    .fight-counter{font-size:.6rem;padding:6px 6px;gap:4px;right:4px;top:40px}
+    .fight-counter{font-size:.6rem;padding:6px 6px;gap:4px;right:6px;top:8px}
     .game-card-btn{font-size:.66rem;padding:4px 7px}
   }
 
@@ -486,13 +486,13 @@
         <button class="game-card-btn" type="button" id="surpriseGame" title="Nächste Katze">nächste Katze
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2Q13.1 9.4 20.8 12 13.1 14.6 12 21.8 10.9 14.6 3.2 12 10.9 9.4 12 2.2Z"/></svg>
         </button>
-        <div class="card-plaque gold" id="cardPlaque" hidden>★ GOLD ×1,5</div>
         <button type="button" class="fight-counter" id="fightCounter" title="Kampfzähler (Tippen zum Zurücksetzen)" aria-label="Kampfzähler: Kampf, Game, Satz">
           <span class="fc-row"><span class="fc-label">K</span> <span id="fcFight">1/5</span></span>
           <span class="fc-row"><span class="fc-label">G</span> <span id="fcGame">1/5</span></span>
           <span class="fc-row"><span class="fc-label">S</span> <span id="fcSet">1/3</span></span>
         </button>
         <div id="scene">
+          <div class="card-plaque gold" id="cardPlaque" hidden>★ GOLD</div>
           <div class="placeholder" id="placeholder">
             <div class="ring">
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><ellipse cx="7.2" cy="7.8" rx="2.5" ry="3"/><ellipse cx="12" cy="6.2" rx="2.6" ry="3.2"/><ellipse cx="16.8" cy="7.8" rx="2.5" ry="3"/><ellipse cx="4.4" cy="13" rx="2" ry="2.4" transform="rotate(-28 4.4 13)"/><ellipse cx="19.6" cy="13" rx="2" ry="2.4" transform="rotate(28 19.6 13)"/><path d="M12 11.2c3.3 0 5.9 2.4 5.9 5.1 0 2.2-1.6 3.4-3.6 3.4-.9 0-1.6-.3-2.3-.3-.7 0-1.4.3-2.3.3-2 0-3.6-1.2-3.6-3.4 0-2.7 2.6-5.1 5.9-5.1z"/></g></svg>
@@ -2604,8 +2604,8 @@
     const statusTxt = statusLabel(status);
     const statusCls = status === "gold" ? " gold" : status === "silver" ? " silver" : "";
     if (cardPlaque) {
-      if (status === "gold") { cardPlaque.className = "card-plaque gold show"; cardPlaque.textContent = "★ GOLD ×1,5"; cardPlaque.hidden = false; }
-      else if (status === "silver") { cardPlaque.className = "card-plaque silver show"; cardPlaque.textContent = "★ SILBER ×1,25"; cardPlaque.hidden = false; }
+      if (status === "gold") { cardPlaque.className = "card-plaque gold show"; cardPlaque.textContent = "★ GOLD"; cardPlaque.hidden = false; }
+      else if (status === "silver") { cardPlaque.className = "card-plaque silver show"; cardPlaque.textContent = "★ SILBER"; cardPlaque.hidden = false; }
       else { cardPlaque.className = "card-plaque"; cardPlaque.hidden = true; cardPlaque.textContent = ""; }
     }
     const barMax = 15;
@@ -2663,9 +2663,9 @@
     if (goldCollar && !stats.ability) abilityHtml = "";
 
     const badge = status === "gold"
-      ? `<span class="rarity-badge gold">★ GOLD ×1,5</span>`
+      ? `<span class="rarity-badge gold">★ GOLD</span>`
       : status === "silver"
-        ? `<span class="rarity-badge silver">★ SILBER ×1,25</span>`
+        ? `<span class="rarity-badge silver">★ SILBER</span>`
         : "";
 
     const capped = stats.gewicht >= 6.0 || stats.zeroSpeed;

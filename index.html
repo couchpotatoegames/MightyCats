@@ -3902,7 +3902,7 @@
         o.frequency.setValueAtTime((strong ? 95 : 75) + Math.random() * 35, tt);
         o.frequency.exponentialRampToValueAtTime(32 + Math.random() * 10, tt + 0.08);
         g.gain.setValueAtTime(0.0001, tt);
-        g.gain.exponentialRampToValueAtTime((strong ? 0.38 : 0.30) / Math.sqrt(voices/2), tt + 0.005);
+        g.gain.exponentialRampToValueAtTime((strong ? 0.55 : 0.45) / Math.sqrt(voices/2), tt + 0.005);
         g.gain.exponentialRampToValueAtTime(0.0001, tt + 0.18);
         o.connect(g).connect(ctx.destination);
         o.start(tt); o.stop(tt + 0.2);
@@ -3911,7 +3911,7 @@
         const d = buf.getChannelData(0); for (let j = 0; j < d.length; j++) d[j] = Math.random() * 2 - 1;
         const n = ctx.createBufferSource(); n.buffer = buf;
         const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 180 + Math.random() * 120;
-        const ng = ctx.createGain(); ng.gain.setValueAtTime(0.22 / Math.sqrt(voices/2), tt); ng.gain.exponentialRampToValueAtTime(0.0001, tt + 0.09);
+        const ng = ctx.createGain(); ng.gain.setValueAtTime(0.32 / Math.sqrt(voices/2), tt); ng.gain.exponentialRampToValueAtTime(0.0001, tt + 0.09);
         n.connect(lp).connect(ng).connect(ctx.destination); n.start(tt); n.stop(tt + 0.09);
       }
     }
@@ -3928,7 +3928,7 @@
         const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 700;
         const g = ctx.createGain();
         g.gain.setValueAtTime(0.0001, tt);
-        g.gain.exponentialRampToValueAtTime(0.36 / Math.sqrt(voices/2), tt + 0.004);
+        g.gain.exponentialRampToValueAtTime(0.50 / Math.sqrt(voices/2), tt + 0.004);
         g.gain.exponentialRampToValueAtTime(0.0001, tt + len);
         n.connect(hp).connect(bp).connect(g).connect(ctx.destination);
         n.start(tt); n.stop(tt + len + 0.01);
@@ -3959,11 +3959,6 @@
       stomp(startAt + beat * 0, true);
       stomp(startAt + beat * 1, false);
       clap(startAt + beat * 2);
-      // Miauen rhythmisch passend (auf "we will rock you"-Phrase)
-      meow(startAt + beat * 2.55, 0.18, 480, 700, 420);
-      meow(startAt + beat * 3.0, 0.18, 520, 760, 440);
-      meow(startAt + beat * 3.35, 0.16, 420, 600, 380);
-      meow(startAt + beat * 3.65, 0.32, 500, 780, 360);
     }
     scheduleBar(ctx.currentTime + 0.02);
     queenLoop = setInterval(() => {

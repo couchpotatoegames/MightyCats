@@ -2949,7 +2949,8 @@
     stopJackCatSound();
     stopSinatraSound();
     const catson = isMichaelCatson(base);
-    if (svg) svg.classList.toggle("catson-dance", catson);
+    const svgEl = scene.querySelector("svg");
+    if (svgEl) svgEl.classList.toggle("catson-dance", catson);
     if (catson) {
       try { playCatsonSound(); } catch (err) { /* Audio evtl. blockiert */ }
       return; // Michael spielt nur seinen Sound

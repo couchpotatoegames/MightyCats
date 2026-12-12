@@ -75,6 +75,8 @@
   .stink-lines path:nth-child(2){animation-delay:.2s}
   .stink-lines path:nth-child(3){animation-delay:.4s}
   .stink-lines path:nth-child(4){animation-delay:.1s}
+  .stink-lines path:nth-child(5){animation-delay:.35s}
+  .stink-lines path:nth-child(6){animation-delay:.5s}
   @keyframes stinkWiggle{0%,100%{transform:translateY(0) scale(1);opacity:.65}50%{transform:translateY(-4px) scale(1.05);opacity:.9}}
   .intro-note{margin:8px 0 0;color:var(--muted);font-size:.84rem;line-height:1.35}
 
@@ -1770,10 +1772,12 @@
       </g>` : "";
     const stinkLines = (stink && !spaceCat) ? `
       <g class="stink-lines" opacity=".78" fill="none" stroke="#8aa05a" stroke-width="2.1" stroke-linecap="round">
-        <path d="M ${cx + bodyRX*1.28} ${bodyCY - bodyRY*0.10} q 8 -8 2 -16 q -6 -8 2 -16"/>
-        <path d="M ${cx + bodyRX*1.45} ${bodyCY + bodyRY*0.10} q 7 -7 2 -14 q -5 -7 2 -14"/>
-        <path d="M ${cx + bodyRX*1.18} ${bodyCY - bodyRY*0.42} q 6 -6 2 -12 q -4 -6 2 -12"/>
-        <path d="M ${cx + bodyRX*1.55} ${bodyCY - bodyRY*0.28} q 5 -6 1 -11 q -4 -6 1 -10"/>
+        <path d="M ${cx + bodyRX*1.25} ${bodyCY - bodyRY*0.10} q 8 -8 2 -16 q -6 -8 2 -16"/>
+        <path d="M ${cx - bodyRX*1.25} ${bodyCY - bodyRY*0.05} q -8 -8 -2 -16 q 6 -8 -2 -16"/>
+        <path d="M ${cx - headR*0.2} ${headCY - headR*1.35} q 6 -8 1 -15 q -5 -7 1 -14"/>
+        <path d="M ${cx + bodyRX*0.95} ${bodyCY + bodyRY*0.95} q 7 8 2 16 q -5 7 1 13"/>
+        <path d="M ${cx - bodyRX*0.95} ${bodyCY + bodyRY*0.95} q -7 8 -2 16 q 5 7 -1 13"/>
+        <path d="M ${cx + headR*0.95} ${headCY - headR*0.95} q 7 -7 2 -14 q -5 -6 1 -12"/>
       </g>` : "";
 
     function drawAccessory(key, opts = {}) {

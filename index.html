@@ -2220,15 +2220,17 @@
               fill="#f5f5f2" stroke="#d8d8d2" stroke-width="1.8"/>
       </g>`;
       handAcc += `<g>
-        <!-- Freddy-Pose: linker Arm hoch (Faust) -->
-        <path d="M ${cx - bodyRX*0.65} ${bodyCY - bodyRY*0.05} Q ${cx - bodyRX*0.95} ${bodyCY - bodyRY*0.75} ${cx - bodyRX*0.45} ${bodyCY - bodyRY*1.45}" fill="none" stroke="#f2c84b" stroke-width="10" stroke-linecap="round"/>
-        <circle cx="${cx - bodyRX*0.45}" cy="${bodyCY - bodyRY*1.55}" r="10" fill="#f2d6c2" stroke="#d8b9a5" stroke-width="1.4"/>
-        <!-- Mikroständer rechts -->
-        <g transform="translate(${cx + 70}, ${bodyCY - 10})">
-          <line x1="0" y1="-20" x2="0" y2="85" stroke="#9aa1aa" stroke-width="3" stroke-linecap="round"/>
-          <line x1="-12" y1="85" x2="12" y2="85" stroke="#9aa1aa" stroke-width="3" stroke-linecap="round"/>
-          <rect x="-6" y="-34" width="12" height="16" rx="5" fill="#8a8f99" stroke="#5f6670" stroke-width="1.2"/>
-          <line x1="0" y1="-20" x2="0" y2="-18" stroke="#9aa1aa" stroke-width="3"/>
+        <!-- Freddy-Pose: linke Faust hoch -->
+        <path d="M ${cx - bodyRX*0.65} ${bodyCY - bodyRY*0.05} Q ${cx - bodyRX*1.00} ${bodyCY - bodyRY*0.80} ${cx - bodyRX*0.45} ${bodyCY - bodyRY*1.55}" fill="none" stroke="#f2c84b" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="${cx - bodyRX*0.45}" cy="${bodyCY - bodyRY*1.62}" r="10" fill="#f2d6c2" stroke="#d8b9a5" stroke-width="1.4"/>
+        <!-- rechter Arm zum Mikro / ins Mikro brüllen -->
+        <path d="M ${cx + bodyRX*0.55} ${bodyCY - bodyRY*0.05} Q ${cx + bodyRX*0.95} ${bodyCY - bodyRY*0.15} ${cx + 42} ${headCY + 18}" fill="none" stroke="#f2c84b" stroke-width="10" stroke-linecap="round"/>
+        <!-- Mikroständer nah am Mund -->
+        <g transform="translate(${cx + 58}, ${headCY - 5}) rotate(-18)">
+          <line x1="0" y1="-10" x2="0" y2="120" stroke="#9aa1aa" stroke-width="3" stroke-linecap="round"/>
+          <line x1="-12" y1="120" x2="12" y2="120" stroke="#9aa1aa" stroke-width="3" stroke-linecap="round"/>
+          <rect x="-7" y="-28" width="14" height="20" rx="6" fill="#8a8f99" stroke="#5f6670" stroke-width="1.2"/>
+          <line x1="0" y1="-10" x2="0" y2="-8" stroke="#9aa1aa" stroke-width="3"/>
         </g>
       </g>`;
     }

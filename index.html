@@ -2759,7 +2759,7 @@
     const years = catYears(base.age);
     const fact = pick(FACTS);
     const yearsText = years === 0 ? "noch kein Katzenjahr" : `ca. ${years} Katzenjahre`;
-    const ageText = base.age === 0 ? "Baby" : `${base.age} J alt`;
+    const ageText = base.age === 0 ? "Baby" : `${base.age} J`;
     const cleanLabel = base.clean.key === "sauber" ? "sauber" : base.clean.key;
 
     caption.innerHTML = `

@@ -3028,26 +3028,32 @@
       try { playCatsonSound(); } catch (err) { /* Audio evtl. blockiert */ }
       return; // Michael spielt nur seinen Sound
     }
-    if (hasGhettoblaster(visuals)) {
-      try { playHipHopBeat(); } catch (err) { /* Audio evtl. blockiert */ }
-    }
     if (isQueenCat(base)) {
       try { playQueenBeat(); } catch (err) { /* Audio evtl. blockiert */ }
+      return;
     }
     if (isCatStevens(base)) {
       try { playCatStevensSound(); } catch (err) { /* Audio evtl. blockiert */ }
+      return;
     }
     if (isJackCat(base)) {
       try { playJackCatSound(); } catch (err) { /* Audio evtl. blockiert */ }
+      return;
     }
     if (isCatSinatra(base)) {
       try { playSinatraSound(); } catch (err) { /* Audio evtl. blockiert */ }
+      return;
     }
     if (isCatdonna(base)) {
       try { playCatdonnaSound(); } catch (err) { /* Audio evtl. blockiert */ }
+      return;
     }
     if (isCatneySpears(base)) {
       try { playCatneySound(); } catch (err) { /* Audio evtl. blockiert */ }
+      return;
+    }
+    if (hasGhettoblaster(visuals)) {
+      try { playHipHopBeat(); } catch (err) { /* Audio evtl. blockiert */ }
     }
     if (isSpaceCat(base, visuals)) {
       try { playSpaceSound(); } catch (err) { /* Audio evtl. blockiert */ }

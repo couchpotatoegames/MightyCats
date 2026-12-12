@@ -2940,6 +2940,12 @@
     stopCatsonSound();
     stopJackCatSound();
     stopSinatraSound();
+    const catson = isMichaelCatson(base);
+    if (svg) svg.classList.toggle("catson-dance", catson);
+    if (catson) {
+      try { playCatsonSound(); } catch (err) { /* Audio evtl. blockiert */ }
+      return; // Michael spielt nur seinen Sound
+    }
     if (hasGhettoblaster(visuals)) {
       try { playHipHopBeat(); } catch (err) { /* Audio evtl. blockiert */ }
     }
@@ -2949,10 +2955,6 @@
     if (isCatStevens(base)) {
       try { playCatStevensSound(); } catch (err) { /* Audio evtl. blockiert */ }
     }
-    if (isMichaelCatson(base)) {
-      try { playCatsonSound(); } catch (err) { /* Audio evtl. blockiert */ }
-    }
-    if (svg) svg.classList.toggle("catson-dance", isMichaelCatson(base));
     if (isJackCat(base)) {
       try { playJackCatSound(); } catch (err) { /* Audio evtl. blockiert */ }
     }

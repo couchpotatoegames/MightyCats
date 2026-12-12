@@ -2263,25 +2263,28 @@
       </g>`;
     }
     if (isMartyLook) {
-      // Marty (BTTF2): orange-rote Daunenweste ohne Ärmel, puffy
+      // Marty (BTTF2): orange-rote Daunenweste ohne Ärmel (sitzt auf dem Körper)
       bodyAcc += `<g>
-        <path d="M ${cx - bodyRX*0.90} ${bodyCY - bodyRY*0.42}
-                 Q ${cx} ${bodyCY - bodyRY*0.78} ${cx + bodyRX*0.90} ${bodyCY - bodyRY*0.42}
-                 L ${cx + bodyRX*0.76} ${bodyCY + bodyRY*0.58}
-                 Q ${cx} ${bodyCY + bodyRY*0.80} ${cx - bodyRX*0.76} ${bodyCY + bodyRY*0.58} Z"
-              fill="#e85a3a" stroke="#c84a2f" stroke-width="2"/>
+        <!-- Weste auf dem Körper -->
+        <path d="M ${cx - bodyRX*0.98} ${bodyCY - bodyRY*0.10}
+                 Q ${cx - bodyRX*0.95} ${bodyCY - bodyRY*0.75} ${cx} ${bodyCY - bodyRY*0.92}
+                 Q ${cx + bodyRX*0.95} ${bodyCY - bodyRY*0.75} ${cx + bodyRX*0.98} ${bodyCY - bodyRY*0.10}
+                 Q ${cx + bodyRX*0.92} ${bodyCY + bodyRY*0.70} ${cx} ${bodyCY + bodyRY*0.92}
+                 Q ${cx - bodyRX*0.92} ${bodyCY + bodyRY*0.70} ${cx - bodyRX*0.98} ${bodyCY - bodyRY*0.10} Z"
+              fill="#ea5a3a" stroke="#c84a2f" stroke-width="2.2"/>
+        <!-- offene Vorderkante -->
+        <path d="M ${cx - bodyRX*0.18} ${bodyCY - bodyRY*0.78} L ${cx - bodyRX*0.10} ${bodyCY + bodyRY*0.55}" stroke="#f6d8cf" stroke-width="2" />
+        <path d="M ${cx + bodyRX*0.18} ${bodyCY - bodyRY*0.78} L ${cx + bodyRX*0.10} ${bodyCY + bodyRY*0.55}" stroke="#f6d8cf" stroke-width="2" />
         <!-- Kragen -->
-        <path d="M ${cx - bodyRX*0.28} ${bodyCY - bodyRY*0.62} L ${cx - bodyRX*0.12} ${bodyCY - bodyRY*0.28} L ${cx} ${bodyCY - bodyRY*0.38} L ${cx + bodyRX*0.12} ${bodyCY - bodyRY*0.28} L ${cx + bodyRX*0.28} ${bodyCY - bodyRY*0.62}" fill="#ef6a4a" stroke="#c84a2f" stroke-width="1.4"/>
-        <!-- Ärmel-Ausschnitte (weste ohne Ärmel) -->
-        <path d="M ${cx - bodyRX*0.72} ${bodyCY - bodyRY*0.05} Q ${cx - bodyRX*0.56} ${bodyCY - bodyRY*0.30} ${cx - bodyRX*0.34} ${bodyCY - bodyRY*0.38}" fill="none" stroke="#c84a2f" stroke-width="2.2"/>
-        <path d="M ${cx + bodyRX*0.72} ${bodyCY - bodyRY*0.05} Q ${cx + bodyRX*0.56} ${bodyCY - bodyRY*0.30} ${cx + bodyRX*0.34} ${bodyCY - bodyRY*0.38}" fill="none" stroke="#c84a2f" stroke-width="2.2"/>
-        <!-- Puffy-Segmente -->
-        ${[-0.28,-0.06,0.16,0.38].map((dy, i) => `<path d="M ${cx - bodyRX*0.64} ${bodyCY + bodyRY*dy} Q ${cx - bodyRX*0.38} ${bodyCY + bodyRY*(dy+0.05)} ${cx - bodyRX*0.12} ${bodyCY + bodyRY*dy} M ${cx + bodyRX*0.12} ${bodyCY + bodyRY*dy} Q ${cx + bodyRX*0.38} ${bodyCY + bodyRY*(dy+0.05)} ${cx + bodyRX*0.64} ${bodyCY + bodyRY*dy}" fill="none" stroke="#cf4f36" stroke-width="1.5"/>`).join("")}
-        <path d="M ${cx} ${bodyCY - bodyRY*0.38} L ${cx} ${bodyCY + bodyRY*0.60}" stroke="#c84a2f" stroke-width="1.8"/>
-        <!-- Druckknöpfe -->
-        <circle cx="${cx - bodyRX*0.10}" cy="${bodyCY - bodyRY*0.02}" r="2.4" fill="#e7e7e7" stroke="#bdbdbd" stroke-width="0.7"/>
-        <circle cx="${cx - bodyRX*0.10}" cy="${bodyCY + bodyRY*0.20}" r="2.4" fill="#e7e7e7" stroke="#bdbdbd" stroke-width="0.7"/>
-        <circle cx="${cx - bodyRX*0.10}" cy="${bodyCY + bodyRY*0.42}" r="2.4" fill="#e7e7e7" stroke="#bdbdbd" stroke-width="0.7"/>
+        <path d="M ${cx - bodyRX*0.30} ${bodyCY - bodyRY*0.82} L ${cx - bodyRX*0.12} ${bodyCY - bodyRY*0.40} L ${cx} ${bodyCY - bodyRY*0.55} L ${cx + bodyRX*0.12} ${bodyCY - bodyRY*0.40} L ${cx + bodyRX*0.30} ${bodyCY - bodyRY*0.82}" fill="#f06a4a" stroke="#c84a2f" stroke-width="1.5"/>
+        <!-- Armausschnitte -->
+        <path d="M ${cx - bodyRX*0.78} ${bodyCY - bodyRY*0.05} Q ${cx - bodyRX*0.58} ${bodyCY - bodyRY*0.45} ${cx - bodyRX*0.30} ${bodyCY - bodyRY*0.58}" fill="none" stroke="#c84a2f" stroke-width="2.4"/>
+        <path d="M ${cx + bodyRX*0.78} ${bodyCY - bodyRY*0.05} Q ${cx + bodyRX*0.58} ${bodyCY - bodyRY*0.45} ${cx + bodyRX*0.30} ${bodyCY - bodyRY*0.58}" fill="none" stroke="#c84a2f" stroke-width="2.4"/>
+        <!-- Puffy Nähte -->
+        ${[-0.25,-0.02,0.21,0.44].map((dy) => `<path d="M ${cx - bodyRX*0.78} ${bodyCY + bodyRY*dy} Q ${cx - bodyRX*0.45} ${bodyCY + bodyRY*(dy+0.06)} ${cx - bodyRX*0.16} ${bodyCY + bodyRY*dy}" fill="none" stroke="#d0553a" stroke-width="1.6"/>
+        <path d="M ${cx + bodyRX*0.16} ${bodyCY + bodyRY*dy} Q ${cx + bodyRX*0.45} ${bodyCY + bodyRY*(dy+0.06)} ${cx + bodyRX*0.78} ${bodyCY + bodyRY*dy}" fill="none" stroke="#d0553a" stroke-width="1.6"/>`).join("")}
+        <!-- Knöpfe -->
+        ${[-0.08,0.16,0.40].map((dy) => `<circle cx="${cx - bodyRX*0.12}" cy="${bodyCY + bodyRY*dy}" r="2.6" fill="#ececec" stroke="#bcbcbc" stroke-width="0.7"/>`).join("")}
       </g>`;
     }
     if (isCatsonLook) {

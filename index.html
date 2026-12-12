@@ -3623,10 +3623,12 @@
       stomp(startAt + beat * 0);
       stomp(startAt + beat * 1);
       clap(startAt + beat * 2);
-      // "Buddy you're a boy..." rhythmisch als Miauen darüber
+      // automatisch miauend über dem Beat
+      meow(startAt + beat * 0.55, 0.16, 520, 760, 460);
+      meow(startAt + beat * 2.55, 0.18, 480, 700, 420);
       meow(startAt + beat * 3.0, 0.18, 480, 680, 420);
       meow(startAt + beat * 3.35, 0.14, 420, 560, 380);
-      meow(startAt + beat * 3.6, 0.28, 500, 760, 360);
+      meow(startAt + beat * 3.6, 0.30, 500, 760, 360);
     }
     scheduleBar(ctx.currentTime + 0.02);
     queenLoop = setInterval(() => {

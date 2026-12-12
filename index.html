@@ -2525,7 +2525,7 @@
     };
   }
 
-  function computeAudioProfile({ stage, build, wesen, stats, name }) {
+  function computeAudioProfile({ stage, build, wesen, stats, name, gender }) {
     const sizeFactor = clamp((build.size * (build.w + build.h) / 2), 0.75, 1.35);
     let purrDur = 1.9 - (sizeFactor - 1) * 0.35;
     let purrLfo = 24 - (sizeFactor - 1) * 7;
@@ -2539,11 +2539,14 @@
     let meowVib = 0;
     let meowGain = 0.11;
 
-    if (stage === "kitten") { meowBase += 170; meowMid += 120; meowEnd += 110; meowDur -= 0.08; purrLfo += 6; purrHigh += 90; purrLow += 20; purrDur -= 0.25; purrGain -= 0.025; meowGain -= 0.01; }
-    if (stage === "young") { meowBase += 50; meowMid += 40; meowEnd += 30; purrLfo += 2.5; purrHigh += 30; purrDur -= 0.1; }
+    if (stage === "kitten") { meowBase += 240; meowMid += 170; meowEnd += 150; meowDur -= 0.08; purrLfo += 6; purrHigh += 90; purrLow += 20; purrDur -= 0.25; purrGain -= 0.025; meowGain -= 0.01; }
+    if (stage === "young") { meowBase += 90; meowMid += 70; meowEnd += 55; purrLfo += 2.5; purrHigh += 30; purrDur -= 0.1; }
     if (stage === "adult") { purrLfo += 0; }
     if (stage === "mature") { meowBase -= 30; meowMid -= 20; meowEnd -= 25; purrLfo -= 2; purrLow -= 8; purrHigh -= 35; purrDur += 0.15; }
     if (stage === "senior") { meowBase -= 70; meowMid -= 50; meowEnd -= 60; meowDur += 0.08; purrLfo -= 4.5; purrLow -= 15; purrHigh -= 70; purrDur += 0.45; purrGain -= 0.015; }
+
+    if (gender === "w") { meowBase += 55; meowMid += 45; meowEnd += 35; meowDur -= 0.02; }
+    else if (gender === "m") { meowBase -= 35; meowMid -= 25; meowEnd -= 25; meowDur += 0.02; }
 
     if (wesen === "faul") { purrLfo -= 3; purrDur += 0.3; meowDur += 0.08; meowBase -= 20; meowMid -= 15; }
     if (wesen === "unruhig") { purrLfo += 2.5; meowDur -= 0.05; meowBase += 20; meowMid += 30; }
@@ -2749,7 +2752,7 @@
     const stats = computeStats({ age, stage, build, wesen, clean, gender, status, goldCollar });
     const isSpaceCat = !!(stats && stats.ability && stats.ability.id === "weltraumkatze");
     name = applySpaceTitle(name, isSpaceCat);
-    const audioProfile = computeAudioProfile({ stage, build, wesen, stats, name });
+    const audioProfile = computeAudioProfile({ stage, build, wesen, stats, name, gender: base.gender });
 
     const base = { name, age, gender, wesen, ageInfo, stage, build, clean, status, isGold: status === "gold", goldCollar, stats, audioProfile };
     const visuals = rollVisuals(base);
@@ -3059,7 +3062,10 @@
     const cfg = pickMeowSound({ age: b.age, gewicht: stats.gewicht, stage: b.stage });
     const sample = getMeowSample(cfg.sound);
     const profileRate = clamp((m.base || 520) / 520, 0.75, 1.45);
-    const rate = clamp(profileRate * (cfg.rate || 1), 0.6, 1.7);
+    const genderRate = b.gender === "w" ? 1.10 : b.gender === "m" ? 0.93 : 1.0;
+    const age = Number(b.age) || 0;
+    const ageRate = age < 1 ? 1.10 : age < 3 ? 1.05 : 1.0;
+    const rate = clamp(profileRate * (cfg.rate || 1) * genderRate * ageRate, 0.6, 1.9);
     const vol = clamp((((m.gain || 0.11) / 0.11) * 0.85) * (cfg.vol || 0.85), 0.18, 1);
     const durMs = clamp((cfg.dur || 1500) / Math.max(rate, 0.7), 900, 1800);
     const svg = scene.querySelector("svg");

@@ -160,14 +160,32 @@
     padding:8px 10px 10px;
     box-shadow:0 6px 16px -12px rgba(60,110,70,.35);
     transition:border-color .25s, box-shadow .25s, background .25s;
+    overflow:hidden;
   }
   .stage.silver .cat-card{
-    border-color:#bfc7d3;
-    box-shadow:0 0 0 3px rgba(210,220,235,.35), 0 0 20px rgba(180,195,215,.22), 0 8px 20px -12px rgba(90,105,130,.35);
+    border-color:#c6d1de;
+    box-shadow:0 0 0 3px rgba(220,230,245,.45), 0 0 28px rgba(190,210,235,.35), 0 10px 24px -10px rgba(90,105,130,.4);
+    background:linear-gradient(180deg, rgba(255,255,255,.55), rgba(236,242,250,.55));
   }
   .stage.gold .cat-card{
-    border-color:#efc75e;
-    box-shadow:0 0 0 3px rgba(255,214,120,.28), 0 0 22px rgba(255,200,80,.22), 0 8px 20px -12px rgba(140,100,30,.35);
+    border-color:#f0c85a;
+    box-shadow:0 0 0 3px rgba(255,220,120,.38), 0 0 34px rgba(255,210,90,.35), 0 10px 24px -10px rgba(140,100,30,.4);
+    background:linear-gradient(180deg, rgba(255,252,238,.6), rgba(255,242,205,.55));
+  }
+  .stage.silver .cat-card::after,
+  .stage.gold .cat-card::after{
+    content:"";position:absolute;top:-30%;bottom:-30%;left:-40%;width:55%;pointer-events:none;z-index:5;
+    background:linear-gradient(115deg, transparent 20%, rgba(255,255,255,.06) 35%, rgba(255,255,255,.45) 50%, rgba(255,255,255,.06) 65%, transparent 80%);
+    transform:translateX(-160%) rotate(0.001deg);
+    animation:cardShine 3.6s ease-in-out infinite;
+  }
+  .stage.gold .cat-card::after{
+    background:linear-gradient(115deg, transparent 18%, rgba(255,248,200,.08) 35%, rgba(255,252,235,.55) 50%, rgba(255,235,150,.10) 65%, transparent 82%);
+  }
+  @keyframes cardShine{
+    0%{transform:translateX(-160%) rotate(0.001deg)}
+    55%{transform:translateX(320%) rotate(0.001deg)}
+    100%{transform:translateX(320%) rotate(0.001deg)}
   }
   .card-info{width:100%}
   #scene{position:relative;z-index:1;width:100%;max-width:320px;margin:0 auto 4px;aspect-ratio:320/340;display:grid;place-items:center;overflow:hidden;border-radius:14px;touch-action:auto}
@@ -230,9 +248,10 @@
   .steckbrief{position:relative;z-index:1;width:100%;max-width:420px;margin:6px auto 0;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9)}
   .steckbrief[hidden]{display:none}
   .steckbrief h3{margin:0 0 6px;font-size:.86rem;letter-spacing:.2px;color:#6d5d78;display:flex;align-items:center;justify-content:space-between;gap:8px}
-  .rarity-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:800}
-  .gold-badge,.rarity-badge.gold{background:linear-gradient(120deg,#ffe08a,#ffcf5c);color:#6b4a00;border:1px solid #e6b84c;box-shadow:0 2px 8px rgba(230,170,40,.25)}
-  .silver-badge,.rarity-badge.silver{background:linear-gradient(120deg,#eef3fa,#cfd8e6);color:#415063;border:1px solid #aeb9c9;box-shadow:0 2px 8px rgba(120,140,170,.2)}
+  .rarity-badge{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:4px 10px;border-radius:7px;font-size:.7rem;font-weight:900;letter-spacing:.3px;position:relative;box-shadow:0 4px 10px -6px rgba(0,0,0,.35), inset 0 2px 3px rgba(255,255,255,.75), inset 0 -4px 8px rgba(0,0,0,.12)}
+  .rarity-badge::before{content:"";position:absolute;inset:3px;border-radius:4px;border:1px solid rgba(255,255,255,.45);pointer-events:none}
+  .gold-badge,.rarity-badge.gold{background:linear-gradient(160deg,#fff6bf 0%,#f2cf63 35%,#d8a93a 60%,#f6df8a 100%);color:#6b4a00;border:1px solid #c99a2e}
+  .silver-badge,.rarity-badge.silver{background:linear-gradient(160deg,#f7f9fc 0%,#d8dfe9 35%,#b6c2d1 60%,#e8edf4 100%);color:#44576b;border:1px solid #aab6c6}
   .stats{display:grid;grid-template-columns:1fr;gap:5px}
   .stat{font-size:.8rem}
   .stat .label{display:flex;justify-content:space-between;gap:8px;color:#6f607a;font-weight:700}
@@ -467,7 +486,7 @@
           <span class="fc-sep">·</span>
           <span class="fc-label">Spiel</span> <span id="fcGame">1/5</span>
           <span class="fc-sep">·</span>
-          <span class="fc-label">Kampf</span> <span id="fcFight">0/5</span>
+          <span class="fc-label">Kampf</span> <span id="fcFight">1/5</span>
         </button>
         <div id="scene">
           <div class="placeholder" id="placeholder">
@@ -2826,7 +2845,7 @@
   });
 
   // Kampfzähler (Spielmodus): 3 Sätze x 5 Spiele x 5 Kämpfe
-  const fightState = { set: 1, game: 1, fight: 0 };
+  const fightState = { set: 1, game: 1, fight: 1 };
   function updateFightCounterUI() {
     const s = document.getElementById("fcSet");
     const g = document.getElementById("fcGame");
@@ -2836,7 +2855,7 @@
     if (f) f.textContent = fightState.fight + "/5";
   }
   function resetFightCounter() {
-    fightState.set = 1; fightState.game = 1; fightState.fight = 0;
+    fightState.set = 1; fightState.game = 1; fightState.fight = 1;
     updateFightCounterUI();
   }
   function advanceFightCounter() {
@@ -2858,7 +2877,7 @@
   updateFightCounterUI();
   const fightCounterBtn = document.getElementById("fightCounter");
   if (fightCounterBtn) fightCounterBtn.addEventListener("click", () => {
-    if (confirm("Kampfzähler zurücksetzen (Satz 1 · Spiel 1 · Kampf 0)?")) resetFightCounter();
+    if (confirm("Kampfzähler zurücksetzen (Satz 1 · Spiel 1 · Kampf 1)?")) resetFightCounter();
   });
 
   const surpriseGameBtn = $("#surpriseGame");

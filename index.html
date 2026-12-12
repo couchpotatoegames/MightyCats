@@ -2105,11 +2105,28 @@
       </g>`;
     }
     if (isQueenLook) {
-      // Freddy-Mercury-inspiriert: Schnurrbart + Mikro
+      // Freddy-Mercury-inspiriert: Schnurrbart + Mikro + gelbe Jacke + weiße Hose
       faceAcc += `<g>
         <path d="M ${cx - 26} ${headCY + 18} Q ${cx - 14} ${headCY + 12} ${cx} ${headCY + 17} Q ${cx + 14} ${headCY + 12} ${cx + 26} ${headCY + 18} Q ${cx + 16} ${headCY + 26} ${cx} ${headCY + 22} Q ${cx - 16} ${headCY + 26} ${cx - 26} ${headCY + 18} Z" fill="#2f2522" stroke="#1f1816" stroke-width="1.1"/>
         <path d="M ${cx - 20} ${headCY - 16} Q ${cx - 12} ${headCY - 20} ${cx - 5} ${headCY - 17}" fill="none" stroke="#2f2522" stroke-width="2.4" stroke-linecap="round"/>
         <path d="M ${cx + 5} ${headCY - 17} Q ${cx + 12} ${headCY - 20} ${cx + 20} ${headCY - 16}" fill="none" stroke="#2f2522" stroke-width="2.4" stroke-linecap="round"/>
+      </g>`;
+      bodyAcc += `<g>
+        <path d="M ${cx - bodyRX*0.95} ${bodyCY - bodyRY*0.55}
+                 Q ${cx} ${bodyCY - bodyRY*0.80} ${cx + bodyRX*0.95} ${bodyCY - bodyRY*0.55}
+                 L ${cx + bodyRX*0.85} ${bodyCY + bodyRY*0.35}
+                 Q ${cx} ${bodyCY + bodyRY*0.65} ${cx - bodyRX*0.85} ${bodyCY + bodyRY*0.35} Z"
+              fill="#f2c84b" stroke="#d4a92e" stroke-width="2"/>
+        <path d="M ${cx} ${bodyCY - bodyRY*0.62} L ${cx} ${bodyCY + bodyRY*0.25}" stroke="#d4a92e" stroke-width="1.5"/>
+        <path d="M ${cx - bodyRX*0.72} ${bodyCY + bodyRY*0.15}
+                 L ${cx - bodyRX*0.58} ${bodyCY + bodyRY*1.05}
+                 L ${cx - bodyRX*0.10} ${bodyCY + bodyRY*1.05}
+                 L ${cx} ${bodyCY + bodyRY*0.45}
+                 L ${cx + bodyRX*0.10} ${bodyCY + bodyRY*1.05}
+                 L ${cx + bodyRX*0.58} ${bodyCY + bodyRY*1.05}
+                 L ${cx + bodyRX*0.72} ${bodyCY + bodyRY*0.15}
+                 Q ${cx} ${bodyCY + bodyRY*0.65} ${cx - bodyRX*0.72} ${bodyCY + bodyRY*0.15} Z"
+              fill="#f5f5f2" stroke="#d8d8d2" stroke-width="1.8"/>
       </g>`;
       handAcc += `<g transform="translate(${cx + 70}, ${bodyCY - 10})">
         <line x1="0" y1="-20" x2="0" y2="85" stroke="#9aa1aa" stroke-width="3" stroke-linecap="round"/>

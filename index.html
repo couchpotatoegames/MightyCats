@@ -2170,13 +2170,15 @@
       </g>`;
     }
     if (isNietzscheLook) {
-      // Nietzsche: buschiger Schnurrbart + Augenbrauen
+      // Nietzsche: sehr buschiger Schnurrbart + Augenbrauen
       faceAcc += `<g>
-        <path d="M ${cx - 34} ${headCY + 18} Q ${cx - 18} ${headCY + 10} ${cx} ${headCY + 16} Q ${cx + 18} ${headCY + 10} ${cx + 34} ${headCY + 18} Q ${cx + 22} ${headCY + 30} ${cx} ${headCY + 24} Q ${cx - 22} ${headCY + 30} ${cx - 34} ${headCY + 18} Z" fill="#4a3a2a" stroke="#2f241a" stroke-width="1.2"/>
-        <path d="M ${cx - 24} ${headCY - 18} Q ${cx - 14} ${headCY - 24} ${cx - 6} ${headCY - 20}" fill="none" stroke="#3b2f24" stroke-width="3.2" stroke-linecap="round"/>
-        <path d="M ${cx + 6} ${headCY - 20} Q ${cx + 14} ${headCY - 24} ${cx + 24} ${headCY - 18}" fill="none" stroke="#3b2f24" stroke-width="3.2" stroke-linecap="round"/>
-        <path d="M ${cx - 44} ${headCY - 8} Q ${cx - 56} ${headCY - 2} ${cx - 48} ${headCY + 10}" fill="none" stroke="#5a4636" stroke-width="2.2" stroke-linecap="round"/>
-        <path d="M ${cx + 44} ${headCY - 8} Q ${cx + 56} ${headCY - 2} ${cx + 48} ${headCY + 10}" fill="none" stroke="#5a4636" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M ${cx - 52} ${headCY + 20} Q ${cx - 28} ${headCY + 6} ${cx} ${headCY + 15} Q ${cx + 28} ${headCY + 6} ${cx + 52} ${headCY + 20} Q ${cx + 36} ${headCY + 40} ${cx} ${headCY + 32} Q ${cx - 36} ${headCY + 40} ${cx - 52} ${headCY + 20} Z" fill="#4a3a2a" stroke="#2f241a" stroke-width="1.4"/>
+        <path d="M ${cx - 44} ${headCY + 20} Q ${cx - 58} ${headCY + 16} ${cx - 60} ${headCY + 24}" fill="none" stroke="#3b2f24" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M ${cx + 44} ${headCY + 20} Q ${cx + 58} ${headCY + 16} ${cx + 60} ${headCY + 24}" fill="none" stroke="#3b2f24" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M ${cx - 26} ${headCY - 20} Q ${cx - 14} ${headCY - 28} ${cx - 4} ${headCY - 22}" fill="none" stroke="#3b2f24" stroke-width="3.8" stroke-linecap="round"/>
+        <path d="M ${cx + 4} ${headCY - 22} Q ${cx + 14} ${headCY - 28} ${cx + 26} ${headCY - 20}" fill="none" stroke="#3b2f24" stroke-width="3.8" stroke-linecap="round"/>
+        <path d="M ${cx - 48} ${headCY - 8} Q ${cx - 60} ${headCY - 2} ${cx - 52} ${headCY + 12}" fill="none" stroke="#5a4636" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M ${cx + 48} ${headCY - 8} Q ${cx + 60} ${headCY - 2} ${cx + 52} ${headCY + 12}" fill="none" stroke="#5a4636" stroke-width="2.4" stroke-linecap="round"/>
       </g>`;
     }
     if (isQueenLook) {
@@ -3200,7 +3202,10 @@
     const ageInfo = ageLook(age);
     const stage = ageInfo.stage;
 
-    const build = (overrides && overrides.build) ? overrides.build : pickBuild(age, wesen);
+    let build = (overrides && overrides.build) ? overrides.build : pickBuild(age, wesen);
+    if ((name || "").toLowerCase().includes("catleone") || (name || "").toLowerCase().includes("don cat")) {
+      build = { key:"dick", label:"dick", size:1.06, w:1.30, h:1.14 };
+    }
     const clean = (overrides && overrides.clean) ? overrides.clean : pickCleanliness(wesen);
     const status = (overrides && overrides.status) ? overrides.status : rollStatus();
     const goldCollar = (overrides && typeof overrides.goldCollar === "boolean")
@@ -3268,6 +3273,26 @@
         const cap = g > 10.0 ? 1.5 : g >= 9.5 ? 2.0 : g >= 8.0 ? 3.0 : g >= 7.5 ? 4.0 : g >= 7.0 ? 4.5 : g >= 6.5 ? 5.0 : g >= 6.0 ? 5.5 : Infinity;
         if (stats.speed > cap) stats.speed = cap;
       }
+    }
+    const isDonCatleone = (name || "").toLowerCase().includes("catleone") || (name || "").toLowerCase().includes("don cat");
+    if (isDonCatleone) {
+      stats.ability = {
+        id: "don-catleone",
+        name: "Don Catleone",
+        type: "special",
+        mod: null,
+        effect: "Don Catleone: dick und zäh – viel Gewicht und hohe Ausdauer."
+      };
+      stats.bonus = { speed: 0, endurance: 0, strength: 0 };
+      stats.gewicht = Math.max(stats.gewicht, 8.5 + Math.random() * 1.5); // dick
+      stats.gewicht = Math.round(stats.gewicht * 10) / 10;
+      stats.endurance = Math.max(stats.endurance, 8 + Math.floor(Math.random() * 3)); // hohe Ausdauer
+      // Gewicht beeinflusst Speed-Regel konsistent
+      const g = stats.gewicht;
+      const cap = g > 10.0 ? 1.5 : g >= 9.5 ? 2.0 : g >= 8.0 ? 3.0 : g >= 7.5 ? 4.0 : g >= 7.0 ? 4.5 : g >= 6.5 ? 5.0 : g >= 6.0 ? 5.5 : Infinity;
+      stats.weightOnlyDefense = true;
+      if (stats.speed > cap) stats.speed = cap;
+      if (g > 10.0) { stats.zeroSpeed = true; stats.speed = 0; }
     }
     const isSpaceCat = !!(stats && stats.ability && stats.ability.id === "weltraumkatze");
     name = applySpaceTitle(name, isSpaceCat);
@@ -3369,7 +3394,7 @@
   });
 
   const SIMPLE_CAT_NAMES = ["Mimi", "Momo", "Krümel", "Nala", "Simba", "Pünktchen", "Flocke", "Kalle", "Zimt", "Oreo", "Luna", "Balu", "Winter", "Rose", "Schnee", "Ruby", "Shadow", "Goldie", "Pfeffer", "Lavendel", "Minty", "Sunny", "Loki", "Mila", "Findus", "Susi", "Leo", "Cleo", "Tiger", "Wolke", "Nougat", "Cookie", "Mokka", "Pixel", "Gizmo", "Lilo", "Nino", "Mausi", "Fritzi", "Bella", "Tapsi", "Otto", "Bismark", "Freddy", "Paulchen"];
-  const RARE_CAT_NAMES = ["Depp", "Joni Depp", "Blechschädel", "Doofes Vieh", "Drecksvieh", "Dödel", "Muschi", "Dicker", "Stinker", "Cat Stevens", "Catharina die Große", "The Queen", "Marty", "The Ernold"];
+  const RARE_CAT_NAMES = ["Depp", "Joni Depp", "Blechschädel", "Doofes Vieh", "Drecksvieh", "Dödel", "Muschi", "Dicker", "Stinker", "Cat Stevens", "Catharina die Große", "The Queen", "Marty", "The Ernold", "Don Catleone"];
   const COMPOUND_TITLES = ["Herr", "Frau", "Tante", "Onkel", "Prinz", "Prinzessin", "Käpt’n", "Professor", "Doktor", "Baron", "Gräfin"];
   const COMPOUND_CORES = ["Schnurri", "Tatze", "Pfötchen", "Flauschi", "Kratz", "Mauzi", "Schnurrbert", "Fellchen", "Brummi", "Naseweis", "Schmuse", "Wuschel", "Funkel", "Stupsi", "Murrli", "Otto", "Bismark"];
   function randomCatName() {
@@ -4274,7 +4299,8 @@
       { status:"gold", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:5, name:"Nietzsche-Katze", label:"Nietzsche-Katze (gold)" },
       { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:5, name:"The Queen", label:"The Queen (Freddy)" },
       { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:3, name:"Marty", label:"Marty (Zeitreise)" },
-      { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:6, name:"The Ernold", label:"The Ernold (Terminator)" }
+      { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:6, name:"The Ernold", label:"The Ernold (Terminator)" },
+      { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:8, name:"Don Catleone", label:"Don Catleone (dick/Ausdauer)" }
     ];
   }
 

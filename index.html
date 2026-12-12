@@ -3481,33 +3481,39 @@
   function playCatStevensSound() {
     stopCatStevensSound();
     const ctx = ensureAudio();
-    const bpm = 96;
+    const bpm = 92;
     const beat = 60 / bpm;
     const barDur = beat * 4;
-    const notes = [196.00, 246.94, 293.66, 392.00, 293.66, 246.94]; // G3 B3 D4 G4 D4 B3
-    function pluck(t, freq, gainVal = 0.08) {
+    function pluck(t, freq, gainVal = 0.06) {
       const o = ctx.createOscillator();
       const o2 = ctx.createOscillator();
       const g = ctx.createGain();
       const f = ctx.createBiquadFilter();
       f.type = "lowpass";
-      f.frequency.setValueAtTime(2600, t);
-      f.frequency.exponentialRampToValueAtTime(500, t + 0.6);
+      f.frequency.setValueAtTime(3200, t);
+      f.frequency.exponentialRampToValueAtTime(600, t + 0.8);
       o.type = "triangle";
       o.frequency.setValueAtTime(freq, t);
       o2.type = "sine";
       o2.frequency.setValueAtTime(freq * 2, t);
       g.gain.setValueAtTime(0.0001, t);
       g.gain.exponentialRampToValueAtTime(gainVal, t + 0.01);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.7);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
       o.connect(f); o2.connect(f); f.connect(g).connect(ctx.destination);
       o.start(t); o2.start(t);
-      o.stop(t + 0.75); o2.stop(t + 0.75);
+      o.stop(t + 0.95); o2.stop(t + 0.95);
+    }
+    function strum(t, freqs, gainVal = 0.06, dir = 1) {
+      const list = dir >= 0 ? freqs : [...freqs].reverse();
+      list.forEach((freq, i) => pluck(t + i * 0.018, freq, gainVal));
     }
     function scheduleBar(startAt) {
-      notes.forEach((freq, i) => {
-        pluck(startAt + i * (beat / 2), freq, i === 0 || i === 3 ? 0.09 : 0.07);
-      });
+      const G = [98.00, 123.47, 146.83, 196.00, 246.94, 392.00];   // G
+      const Cadd9 = [130.81, 164.81, 196.00, 293.66, 392.00];       // Cadd9
+      strum(startAt + beat * 0, G, 0.065, 1);
+      strum(startAt + beat * 1, G, 0.05, -1);
+      strum(startAt + beat * 2, Cadd9, 0.065, 1);
+      strum(startAt + beat * 3, G, 0.05, -1);
     }
     scheduleBar(ctx.currentTime + 0.02);
     catStevensLoop = setInterval(() => {

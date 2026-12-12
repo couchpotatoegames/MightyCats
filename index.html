@@ -753,9 +753,9 @@
   function pickAccessories(wesen, look) {
     if (wesen === "Straßenstreuner") {
       const acc = { head: "none", neck: "none", body: "none", hand: "none", face: "none", leg: "none", extras: [] };
-      const headPool = ["baseballcap", "kopftuch", "bandana", "none", "none", "baseballcap", "kopftuch"];
+      const headPool = ["baseballcap", "bandana", "bandana", "none", "none", "baseballcap", "bandana"];
       acc.head = pick(headPool);
-      if (acc.head === "bandana") acc.neck = "none";
+      if (acc.head === "bandana" || acc.head === "kopftuch") acc.neck = "none";
       else acc.neck = Math.random() < 0.22 ? "bandana" : "none";
       acc.body = Math.random() < 0.35 ? "lederjacke" : "none";
       const handPool = ["spraydose", "ghettoblaster", "springmesser", "baseballschlaeger", "spraydose", "ghettoblaster", "none", "none"];

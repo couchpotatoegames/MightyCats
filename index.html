@@ -312,7 +312,7 @@
   .fight-counter .fc-row{display:flex;align-items:center;gap:4px}
   .fight-counter .fc-label{color:#8a7a96;font-weight:800;min-width:1em}
   .stage.game-mode .fight-counter{display:inline-flex}
-  .card-plaque{display:none;position:absolute;right:8px;bottom:8px;z-index:6;padding:5px 10px;border-radius:7px;font-size:.72rem;font-weight:900;letter-spacing:.3px;box-shadow:0 4px 10px -6px rgba(0,0,0,.35), inset 0 2px 3px rgba(255,255,255,.75), inset 0 -4px 8px rgba(0,0,0,.12);pointer-events:none}
+  .card-plaque{display:none;position:absolute;left:8px;bottom:8px;z-index:6;padding:5px 10px;border-radius:7px;font-size:.72rem;font-weight:900;letter-spacing:.3px;box-shadow:0 4px 10px -6px rgba(0,0,0,.35), inset 0 2px 3px rgba(255,255,255,.75), inset 0 -4px 8px rgba(0,0,0,.12);pointer-events:none}
   .card-plaque::before{content:"";position:absolute;inset:3px;border-radius:4px;border:1px solid rgba(255,255,255,.45);pointer-events:none}
   .card-plaque.gold{background:linear-gradient(160deg,#fff6bf 0%,#f2cf63 35%,#d8a93a 60%,#f6df8a 100%);color:#6b4a00;border:1px solid #c99a2e}
   .card-plaque.silver{background:linear-gradient(160deg,#f7f9fc 0%,#d8dfe9 35%,#b6c2d1 60%,#e8edf4 100%);color:#44576b;border:1px solid #aab6c6}
@@ -2355,7 +2355,9 @@
     currentCat = { base, visuals };
 
     if (placeholder) placeholder.remove();
+    const plaqueEl = document.getElementById("cardPlaque");
     scene.innerHTML = svg;
+    if (plaqueEl) scene.appendChild(plaqueEl);
     toolbar.hidden = false;
     if (stageCard) {
       stageCard.classList.toggle("gold", base.status === "gold");

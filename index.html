@@ -1958,7 +1958,7 @@
       if (key === "ghettoblaster") {
         const gw = 1.95 * bodyRX * scale;
         const gh = 0.86 * bodyRY * scale;
-        const gx = cx + 0.02 * bodyRX + offX;
+        const gx = cx + 0.20 * bodyRX + offX;
         const gy = pawY - gh * 0.25 + offY;
         const d = gw * 0.18;
         const x = gx - gw / 2, y = gy - gh / 2;
@@ -2604,6 +2604,7 @@
     base.goldCollar = !!visuals.goldCollar;
     renderSteckbrief(base.stats, base.goldCollar, base.clean);
     spawnHearts();
+    stopHipHopBeat();
     if (hasGhettoblaster(visuals)) {
       try { playHipHopBeat(); } catch (err) { /* Audio evtl. blockiert */ }
     }
@@ -3296,12 +3297,17 @@
     return acc.hand === "ghettoblaster" || (Array.isArray(acc.extras) && acc.extras.includes("ghettoblaster"));
   }
 
+  let hipHopLoop = null;
+  function stopHipHopBeat() {
+    if (hipHopLoop) { clearInterval(hipHopLoop); hipHopLoop = null; }
+  }
   function playHipHopBeat() {
+    stopHipHopBeat();
     const ctx = ensureAudio();
-    const now = ctx.currentTime + 0.02;
     const bpm = 92;
     const step = 60 / bpm / 4; // 16th
     const steps = 16; // 1 Takt
+    const barDur = step * steps;
     function kick(t) {
       const o = ctx.createOscillator();
       const g = ctx.createGain();
@@ -3347,12 +3353,18 @@
     const snareSteps = [4, 12];
     const hatSteps = [0,2,4,6,8,10,12,14];
     const openHatSteps = [14];
-    for (let i = 0; i < steps; i++) {
-      const t = now + i * step;
-      if (kickSteps.includes(i)) kick(t);
-      if (snareSteps.includes(i)) snare(t);
-      if (hatSteps.includes(i)) hat(t, openHatSteps.includes(i));
+    function scheduleBar(startAt) {
+      for (let i = 0; i < steps; i++) {
+        const t = startAt + i * step;
+        if (kickSteps.includes(i)) kick(t);
+        if (snareSteps.includes(i)) snare(t);
+        if (hatSteps.includes(i)) hat(t, openHatSteps.includes(i));
+      }
     }
+    scheduleBar(ctx.currentTime + 0.02);
+    hipHopLoop = setInterval(() => {
+      try { scheduleBar(ctx.currentTime + 0.02); } catch (err) { stopHipHopBeat(); }
+    }, barDur * 1000);
   }
 
   function playPurr(profile, intensity = 1) {

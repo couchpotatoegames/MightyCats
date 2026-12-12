@@ -474,6 +474,15 @@
       color: #6b5678;
       box-shadow: 0 8px 18px -10px rgba(60,40,80,0.28);
     }
+    body.test-mode-active #form { display: none !important; }
+    body.test-mode-active .top-menu { display: none !important; }
+    body.test-mode-active .toolbar { display: none !important; }
+    body.test-mode-active .game-card-btn { display: none !important; }
+    body.test-mode-active #gameModeBtn { display: none !important; }
+    body.test-mode-active .layout > .card:first-child { display: none !important; }
+    body.test-mode-active .hint-wrap { display: none !important; }
+    body.test-mode-active .fight-counter { display: none !important; }
+    body.test-mode-active .cat-fact { display: none !important; }
 </style>
 </head>
 <body>
@@ -494,6 +503,21 @@
       <button type="button" class="qr-link menu-btn" id="updateLink" aria-expanded="false" aria-controls="updateCard" hidden>Info &amp; Update</button>
     </nav>
   </header>
+
+  <section class="card" id="testModePanel" style="display:none; margin-bottom:12px;">
+    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:space-between;">
+      <div>
+        <div style="font-weight:800; color:#7a4a8a;">Testmodus: alle Kombinationen</div>
+        <div id="testModeInfo" style="font-size:.85rem; color:#6f607a;">–</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <label style="display:inline-flex; align-items:center; gap:6px; font-size:.9rem; color:#5a4a63;">
+          <input type="checkbox" id="testSeasonToggle"> Saison-Edition
+        </label>
+        <button type="button" id="testNextBtn">Weiter</button>
+      </div>
+    </div>
+  </section>
 
   <div class="layout">
     <section class="card">
@@ -554,9 +578,9 @@
         <button class="game-card-btn" type="button" id="surpriseGame" title="Nächste Katze">nächste Katze
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2Q13.1 9.4 20.8 12 13.1 14.6 12 21.8 10.9 14.6 3.2 12 10.9 9.4 12 2.2Z"/></svg>
         </button>
-        <button type="button" class="fight-counter" id="fightCounter" title="Zähler (Tippen zum Zurücksetzen)" aria-label="Zähler: Fight, Game, Set">
+        <button type="button" class="fight-counter" id="fightCounter" title="Zähler (Tippen zum Zurücksetzen)" aria-label="Zähler: Fight, Runde, Set">
           <span class="fc-row"><span class="fc-label">F</span> <span id="fcFight">1/4</span></span>
-          <span class="fc-row"><span class="fc-label">G</span> <span id="fcGame">1/4</span></span>
+          <span class="fc-row"><span class="fc-label">R</span> <span id="fcRound">1/4</span></span>
           <span class="fc-row"><span class="fc-label">S</span> <span id="fcSet">1/3</span></span>
         </button>
         <div id="scene">
@@ -613,6 +637,8 @@
 
   // --- Public-Gate (nur auf öffentlichem Hosting aktiv) ---
   const PUBLIC_ACCESS_TOKEN = "rBs3Z6CVX3uK6svJAuup77rm";
+  const TEST_MODE_TOKEN = "MC-TEST-7Q9vK2mX4pL8";
+  const TEST_MODE = { enabled: false, seasonEnabled: false };
   (function publicGate() {
     const host = location.hostname || "";
     const isLocal =
@@ -620,38 +646,45 @@
       host === "localhost" || host === "127.0.0.1" || host === "::1" ||
       /^10\./.test(host) || /^192\.168\./.test(host) || /^172\.(1[6-9]|2\d|3[0-1])\./.test(host) ||
       host.endsWith(".local");
+    const params = new URLSearchParams(location.search);
+    const hash = new URLSearchParams((location.hash || "").replace(/^#/, ""));
+    const token = params.get("t") || hash.get("t") || sessionStorage.getItem("mc_access_token") || "";
+    const testParam = params.get("test") || hash.get("test") || "";
+    const isTestToken = token === TEST_MODE_TOKEN || testParam === "1" || sessionStorage.getItem("mc_test_mode") === "1";
     if (!isLocal) {
-      const params = new URLSearchParams(location.search);
-      const hash = new URLSearchParams((location.hash || "").replace(/^#/, ""));
-      const token = params.get("t") || hash.get("t") || sessionStorage.getItem("mc_access_token") || "";
       const gate = document.getElementById("gate");
       const wrap = document.getElementById("appWrap");
       const msg = document.getElementById("gateMsg");
       const isMobile = (navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) <= 900)
         || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
 
-      if (token !== PUBLIC_ACCESS_TOKEN) {
+      if (token !== PUBLIC_ACCESS_TOKEN && !isTestToken) {
         if (wrap) wrap.style.display = "none";
         if (msg) msg.textContent = "Zugriff nur per QR-Code. Bitte scanne den QR-Code, um die App zu öffnen.";
         if (gate) gate.style.display = "block";
         throw new Error("MightyCats: access token required");
       }
-      if (!isMobile) {
+      if (!isMobile && !isTestToken) {
         if (wrap) wrap.style.display = "none";
         if (msg) msg.textContent = "Mighty Cats ist hier nur auf dem Smartphone verfügbar. Bitte öffne den QR-Code mit deinem Handy.";
         if (gate) gate.style.display = "block";
         throw new Error("MightyCats: mobile only");
       }
-      sessionStorage.setItem("mc_access_token", token);
+      if (token) sessionStorage.setItem("mc_access_token", token);
       const qrLink = document.querySelector('a[href="qr.html"]');
       if (qrLink) qrLink.style.display = "none";
-      // Token aus der Adresszeile entfernen (bleibt in Session)
-      if (params.has("t") || hash.has("t")) {
-        const clean = new URL(location.href);
-        clean.searchParams.delete("t");
-        clean.hash = "";
-        history.replaceState(null, "", clean.pathname + clean.search + clean.hash);
-      }
+    }
+    if (isTestToken) {
+      TEST_MODE.enabled = true;
+      sessionStorage.setItem("mc_test_mode", "1");
+    }
+    // Token/Test-Param aus der Adresszeile entfernen (bleibt in Session)
+    if (params.has("t") || hash.has("t") || params.has("test") || hash.has("test")) {
+      const clean = new URL(location.href);
+      clean.searchParams.delete("t");
+      clean.searchParams.delete("test");
+      clean.hash = "";
+      history.replaceState(null, "", clean.pathname + clean.search + clean.hash);
     }
   })();
 
@@ -711,7 +744,8 @@
   const CLEAN = [
     { key:"sauber",         label:"sauber",         dirt:0 },
     { key:"weniger sauber", label:"weniger sauber", dirt:1 },
-    { key:"dreckig",        label:"dreckig",        dirt:2 }
+    { key:"dreckig",        label:"dreckig",        dirt:2 },
+    { key:"verwahrlost",    label:"verwahrlost",    dirt:3 }
   ];
 
   const EYES = ["#79c46a", "#f0c24a", "#6fb0dd", "#c98a4b", "#9d7bd6", "#e08a6a"];
@@ -2364,6 +2398,7 @@
   }
 
   function getActiveEvents(date = new Date()) {
+    if (typeof TEST_MODE !== "undefined" && TEST_MODE.enabled && !TEST_MODE.seasonEnabled) return [];
     const y = date.getFullYear();
     const m = date.getMonth() + 1;
     const d = date.getDate();
@@ -2542,7 +2577,7 @@
     renderCat(currentCat.base, visuals);
   }
 
-  function computeStats({ age, stage, build, wesen, clean, gender, status, goldCollar = false }) {
+  function computeStats({ age, stage, build, wesen, clean, gender, status, goldCollar = false, overrides = null }) {
     const mult = statusMultiplier(status);
     const vol = build.size * build.w * build.h;
 
@@ -2559,6 +2594,12 @@
     if (gewicht > 10 && Math.random() > 0.18) gewicht = 8 + Math.random() * 2;
     if (gewicht > 8 && Math.random() > 0.35) gewicht = 6.2 + Math.random() * 1.8;
     gewicht = round1(clamp(gewicht, stage === "kitten" ? 0.6 : 1.2, stageMaxWeight));
+    if (overrides && overrides.forceWeightLimited) {
+      gewicht = round1(clamp(Math.max(gewicht, 8.5), stage === "kitten" ? 0.6 : 1.2, stageMaxWeight));
+    }
+    if (overrides && overrides.forceVeryHeavy) {
+      gewicht = round1(clamp(Math.max(gewicht, 10.6), stage === "kitten" ? 0.6 : 1.2, stageMaxWeight));
+    }
 
     // Basiswerte (Summe exakt 17), Tendenzen: jung schnell+ausdauernd, wenig Stärke
     const pref = { speed: 5, endurance: 5, strength: 5 };
@@ -2618,6 +2659,30 @@
 
     // Sonderfähigkeit (danach, eingerechnet & markiert); Goldhalsband ersetzt Spezialfähigkeit
     let ability = goldCollar ? null : rollAbility(wesen, status, clean);
+    if (overrides && Object.prototype.hasOwnProperty.call(overrides, "forcedAbility")) {
+      const fa = overrides.forcedAbility;
+      if (fa === null) {
+        ability = null;
+      } else if (typeof fa === "string") {
+        if (fa === "stinkt") {
+          ability = null; // wird unten als Stinkt gesetzt
+        } else if (fa === "kacke-attacke") {
+          ability = { id: "kacke-attacke", name: "Kacke-Attacke", type: "special", mod: null, effect: "Gegner flieht! Nur Flucht/Tempo-Vergleich zählt (Geschwindigkeit)." };
+        } else {
+          const baseA = ALL_ABILITIES.find((a) => a.id === fa);
+          if (baseA) {
+            const extra = baseA.make ? baseA.make() : {};
+            const mod = extra.mod || baseA.mod || null;
+            const effect = extra.effect || baseA.baseEffect || baseA.effect || "";
+            ability = { id: baseA.id, name: baseA.name, type: baseA.type, mod, effect };
+          } else {
+            ability = null;
+          }
+        }
+      } else if (typeof fa === "object") {
+        ability = fa;
+      }
+    }
     const makeBonusVals = (ab) => ({
       speed: ab && ab.mod ? (ab.mod.speed || 0) : 0,
       endurance: ab && ab.mod ? (ab.mod.endurance || 0) : 0,
@@ -2648,10 +2713,13 @@
     let zeroSpeed = false;
     if (gewicht > 10.0) {
       const p0 = Math.min(0.12, (gewicht - 10) * 0.03);
-      if (Math.random() < p0) {
+      const forceZS = !!(overrides && overrides.forceZeroSpeed);
+      const forcedAbilitySet = !!(overrides && Object.prototype.hasOwnProperty.call(overrides, "forcedAbility"));
+      if (forceZS || (!forcedAbilitySet && Math.random() < p0)) {
         speed = 0;
         zeroSpeed = true;
-        if (Math.random() < 0.90) {
+        const forceStandhaft = !!(overrides && overrides.forceZeroSpeedStandhaft);
+        if (forceStandhaft || Math.random() < 0.90) {
           ability = { id: "standhaft", name: "Standhaft", type: "defense", mod: null, effect: "Ein Angriff mit Stärke geht ins Leere" };
           bonusVals = makeBonusVals(ability);
           endurance = base.endurance * mult + bonusVals.endurance;
@@ -2667,7 +2735,14 @@
     const isReallyDirty = !!(clean && ((clean.dirt || 0) >= 2 || clean.key === "dreckig" || clean.key === "verwahrlost"));
     const stinkChance = clean && clean.key === "verwahrlost" ? 0.20 : (isReallyDirty ? 0.10 : 0);
     const isSpaceCatAbility = !!(ability && ability.id === "weltraumkatze");
-    const stinks = !goldCollar && !isSpaceCatAbility && isReallyDirty && Math.random() < stinkChance;
+    const forcedAbilitySet = !!(overrides && Object.prototype.hasOwnProperty.call(overrides, "forcedAbility"));
+    const forceStink = forcedAbilitySet && overrides.forcedAbility === "stinkt";
+    let stinks = false;
+    if (forceStink) {
+      stinks = !goldCollar && isReallyDirty;
+    } else if (!forcedAbilitySet && !overrides?.forceNoStink) {
+      stinks = !goldCollar && !isSpaceCatAbility && isReallyDirty && Math.random() < stinkChance;
+    }
     if (stinks) {
       ability = { id:"stinkt", name:"Stinkt", type:"special", mod:null, effect:"Alle Katzen mit Ausdauer < 5 scheiden aus (optional)." };
       bonusVals = { speed:0, endurance:0, strength:0 };
@@ -2899,19 +2974,21 @@
     return `${title} ${shortBase}`.trim().slice(0, 24);
   }
 
-  function generate(input) {
+  function generate(input, overrides = null) {
     let name = (input.name || "").trim().slice(0, 24) || "Mimi";
-    const age = Math.min(25, Math.max(0, Number(input.age) || 0));
+    const age = Math.min(25, Math.max(0, Number((overrides && overrides.age != null) ? overrides.age : input.age) || 0));
     const gender = input.gender || "w";
     const wesen = WESEN.includes(input.wesen) ? input.wesen : pick(WESEN);
     const ageInfo = ageLook(age);
     const stage = ageInfo.stage;
 
-    const build = pickBuild(age, wesen);
-    const clean = pickCleanliness(wesen);
-    const status = rollStatus();
-    const goldCollar = (wesen !== "Haudegen" && wesen !== "Straßenstreuner") && Math.random() < 0.06;
-    const stats = computeStats({ age, stage, build, wesen, clean, gender, status, goldCollar });
+    const build = (overrides && overrides.build) ? overrides.build : pickBuild(age, wesen);
+    const clean = (overrides && overrides.clean) ? overrides.clean : pickCleanliness(wesen);
+    const status = (overrides && overrides.status) ? overrides.status : rollStatus();
+    const goldCollar = (overrides && typeof overrides.goldCollar === "boolean")
+      ? overrides.goldCollar
+      : ((wesen !== "Haudegen" && wesen !== "Straßenstreuner") && Math.random() < 0.06);
+    const stats = computeStats({ age, stage, build, wesen, clean, gender, status, goldCollar, overrides });
     const isSpaceCat = !!(stats && stats.ability && stats.ability.id === "weltraumkatze");
     name = applySpaceTitle(name, isSpaceCat);
     const audioProfile = computeAudioProfile({ stage, build, wesen, stats, name, gender });
@@ -3031,18 +3108,18 @@
     generate({ name, age, gender, wesen });
   });
 
-  // Zähler (Spielmodus): 3 Sets x 4 Games x 4 Fights
-  const fightState = { set: 1, game: 1, fight: 1, started: false, begun: false };
+  // Zähler (Spielmodus): 3 Sets x 4 Runden x 4 Fights
+  const fightState = { set: 1, round: 1, fight: 1, started: false, begun: false };
   function updateFightCounterUI() {
     const s = document.getElementById("fcSet");
-    const g = document.getElementById("fcGame");
+    const r = document.getElementById("fcRound");
     const f = document.getElementById("fcFight");
     if (s) s.textContent = fightState.set + "/3";
-    if (g) g.textContent = fightState.game + "/4";
+    if (r) r.textContent = fightState.round + "/4";
     if (f) f.textContent = fightState.fight + "/4";
   }
   function resetFightCounter() {
-    fightState.set = 1; fightState.game = 1; fightState.fight = 1; fightState.started = false; fightState.begun = false;
+    fightState.set = 1; fightState.round = 1; fightState.fight = 1; fightState.started = false; fightState.begun = false;
     updateFightCounterUI();
   }
 
@@ -3099,7 +3176,7 @@
     render();
   }
 
-  function showGameEndOverlay(message, title = "Game beendet", buttonLabel = "Spielen", onAction = null) {
+  function showGameEndOverlay(message, title = "Ende der Runde", buttonLabel = "Nächste Runde", onAction = null) {
     showOverlay({
       title,
       text: message,
@@ -3114,14 +3191,14 @@
     fightState.fight += 1;
     if (fightState.fight > 4) {
       fightState.fight = 1;
-      fightState.game += 1;
+      fightState.round += 1;
       let runCompleted = false;
-      if (fightState.game > 4) {
-        fightState.game = 1;
+      if (fightState.round > 4) {
+        fightState.round = 1;
         fightState.set += 1;
         if (fightState.set > 3) {
           // kompletter Durchlauf fertig -> von vorn
-          fightState.set = 1; fightState.game = 1; fightState.fight = 1;
+          fightState.set = 1; fightState.round = 1; fightState.fight = 1;
           runCompleted = true;
         }
       }
@@ -3132,7 +3209,7 @@
           if (isGameMode()) showStartPlayerOverlay();
         });
       } else {
-        showGameEndOverlay(`Spieler mit den wenigsten Punkten beginnt das nächste Spiel. (Als Nächstes: Set ${fightState.set} · Game ${fightState.game} · Fight ${fightState.fight})`);
+        showGameEndOverlay(`Spieler mit den wenigsten Punkten beginnt die nächste Runde. (Als Nächstes: Set ${fightState.set} · Runde ${fightState.round} · Fight ${fightState.fight})`);
       }
       return;
     }
@@ -3141,7 +3218,7 @@
   updateFightCounterUI();
   const fightCounterBtn = document.getElementById("fightCounter");
   if (fightCounterBtn) fightCounterBtn.addEventListener("click", () => {
-    if (confirm("Zähler zurücksetzen (Set 1 · Game 1 · Fight 1)?")) {
+    if (confirm("Zähler zurücksetzen (Set 1 · Runde 1 · Fight 1)?")) {
       resetFightCounter();
       if (isGameMode()) showStartPlayerOverlay();
     }
@@ -3603,8 +3680,83 @@
   renderEditionBanner();
   loadUpdateStatus();
 
-  // ---------- Demo beim Laden (?demo) ----------
-  if (new URLSearchParams(location.search).has("demo")) {
+  // ---------- Testmodus ----------
+  function buildTestCases() {
+    const statuses = ["normal", "silver", "gold"];
+    const specials = [
+      { label: "keine", forcedAbility: null },
+      ...ALL_ABILITIES.map(a => ({ label: a.name, forcedAbility: a.id })),
+      { label: "Stinkt", forcedAbility: "stinkt" },
+      { label: "Kacke-Attacke", forcedAbility: "kacke-attacke" },
+      { label: "Goldhalsband", forcedAbility: null, goldCollar: true }
+    ];
+    const cases = [];
+    for (const status of statuses) {
+      for (const sp of specials) {
+        const c = {
+          status,
+          forcedAbility: Object.prototype.hasOwnProperty.call(sp, "forcedAbility") ? sp.forcedAbility : null,
+          goldCollar: !!sp.goldCollar,
+          label: `${status.toUpperCase()} + ${sp.label}`
+        };
+        if (sp.forcedAbility === "stinkt") c.clean = CLEAN[3]; // verwahrlost
+        if (sp.forcedAbility === "kacke-attacke") c.clean = CLEAN[2]; // dreckig
+        cases.push(c);
+      }
+    }
+    // Zusatzfälle: Gewicht begrenzt / 0-Tempo
+    cases.push({ status:"normal", forcedAbility: null, goldCollar:false, forceWeightLimited:true, clean: CLEAN[0], age: 9, label:"NORMAL + Gewicht begrenzt Tempo" });
+    cases.push({ status:"gold", forcedAbility: "standhaft", goldCollar:false, forceVeryHeavy:true, forceZeroSpeed:true, forceZeroSpeedStandhaft:true, clean: CLEAN[0], age: 9, label:"GOLD + 0 Tempo / Standhaft" });
+    return cases;
+  }
+
+  function startTestMode() {
+    const panel = document.getElementById("testModePanel");
+    const info = document.getElementById("testModeInfo");
+    const nextBtn = document.getElementById("testNextBtn");
+    const seasonToggle = document.getElementById("testSeasonToggle");
+    if (!panel) return;
+    document.body.classList.add("test-mode-active");
+    if (stageCard) stageCard.classList.add("game-mode");
+    panel.style.display = "block";
+    const cases = buildTestCases();
+    let idx = 0;
+
+    function renderCase() {
+      const c = cases[idx % cases.length];
+      const total = cases.length;
+      const n = (idx % cases.length) + 1;
+      TEST_MODE.seasonEnabled = !!(seasonToggle && seasonToggle.checked);
+      if (typeof renderEditionBanner === "function") renderEditionBanner();
+      const input = {
+        name: "Test-" + n,
+        age: pick([0, 0.5, 2, 4, 9, 14]),
+        gender: pick(["w","m","d"]),
+        wesen: pick(WESEN)
+      };
+      generate(input, {
+        status: c.status,
+        forcedAbility: Object.prototype.hasOwnProperty.call(c, "forcedAbility") ? c.forcedAbility : undefined,
+        goldCollar: !!c.goldCollar,
+        clean: c.clean || undefined,
+        age: c.age,
+        forceWeightLimited: !!c.forceWeightLimited,
+        forceVeryHeavy: !!c.forceVeryHeavy,
+        forceZeroSpeed: !!c.forceZeroSpeed,
+        forceZeroSpeedStandhaft: !!c.forceZeroSpeedStandhaft
+      });
+      if (info) info.textContent = `${n}/${total}: ${c.label}`;
+    }
+
+    if (nextBtn) nextBtn.addEventListener("click", () => { idx = (idx + 1) % cases.length; renderCase(); });
+    if (seasonToggle) seasonToggle.addEventListener("change", () => { renderCase(); });
+
+    renderCase();
+  }
+
+  if (typeof TEST_MODE !== "undefined" && TEST_MODE.enabled) {
+    startTestMode();
+  } else if (new URLSearchParams(location.search).has("demo")) {
     $("#surprise").click();
   }
 })();

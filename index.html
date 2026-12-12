@@ -2368,7 +2368,8 @@
     { id: "verfressen", name: "Verfressen", baseEffect: "Alle anderen Katzen verlieren", type: "special", mod: null, weight: 0.03 },
     { id: "stoffwechsel", name: "Guter Stoffwechsel", baseEffect: "Geschwindigkeit +1 bis +3", type: "self", make: () => { const bonus = 1 + Math.floor(Math.random() * 3); return { mod: { speed: bonus }, effect: `Geschwindigkeit +${bonus}` }; } },
     { id: "chaos-sprung", name: "Chaos-Sprung", baseEffect: "Stärke +2 oder Geschwindigkeit +3 oder Ausdauer +1", type: "self", make: () => { const opts = [{ mod: { strength: 2 }, effect: "Stärke +2" }, { mod: { speed: 3 }, effect: "Geschwindigkeit +3" }, { mod: { endurance: 1 }, effect: "Ausdauer +1" }]; return opts[Math.floor(Math.random() * opts.length)]; } },
-    { id: "weltraumkatze", name: "Weltraumkatze", baseEffect: "Entführung durch Weltraumkatze. Alle würfeln eine neue Katze.", type: "special", mod: null, weight: 2 }
+    { id: "weltraumkatze", name: "Weltraumkatze", baseEffect: "Entführung durch Weltraumkatze. Alle würfeln eine neue Katze.", type: "special", mod: null, weight: 2 },
+    { id: "nietzsche-katze", name: "Nietzsche-Katze", baseEffect: "Hinterfragt alles: Alle legen ihre Werte offen. Diskutiert, wer anhand aller Werte gewinnt (alle Möglichkeiten durchgehen).", type: "special", mod: null, weight: 0.7 }
   ];
 
   function rollAbility(wesen, status, clean = null) {

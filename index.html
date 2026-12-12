@@ -467,7 +467,7 @@
           <span class="fc-sep">·</span>
           <span class="fc-label">Spiel</span> <span id="fcGame">1/5</span>
           <span class="fc-sep">·</span>
-          <span class="fc-label">Kampf</span> <span id="fcFight">1/5</span>
+          <span class="fc-label">Kampf</span> <span id="fcFight">0/5</span>
         </button>
         <div id="scene">
           <div class="placeholder" id="placeholder">
@@ -2760,6 +2760,10 @@
       const ul = document.getElementById("updateLink");
       if (uc) uc.classList.remove("open");
       if (ul) ul.setAttribute("aria-expanded", "false");
+      if (typeof fightState !== "undefined" && fightState.fight === 0 && currentCat) {
+        fightState.fight = 1;
+        if (typeof updateFightCounterUI === "function") updateFightCounterUI();
+      }
     }
     if (form) {
       form.querySelectorAll("input, select, button").forEach((el) => {
@@ -2822,7 +2826,7 @@
   });
 
   // Kampfzähler (Spielmodus): 3 Sätze x 5 Spiele x 5 Kämpfe
-  const fightState = { set: 1, game: 1, fight: 1 };
+  const fightState = { set: 1, game: 1, fight: 0 };
   function updateFightCounterUI() {
     const s = document.getElementById("fcSet");
     const g = document.getElementById("fcGame");
@@ -2832,7 +2836,7 @@
     if (f) f.textContent = fightState.fight + "/5";
   }
   function resetFightCounter() {
-    fightState.set = 1; fightState.game = 1; fightState.fight = 1;
+    fightState.set = 1; fightState.game = 1; fightState.fight = 0;
     updateFightCounterUI();
   }
   function advanceFightCounter() {
@@ -2854,7 +2858,7 @@
   updateFightCounterUI();
   const fightCounterBtn = document.getElementById("fightCounter");
   if (fightCounterBtn) fightCounterBtn.addEventListener("click", () => {
-    if (confirm("Kampfzähler zurücksetzen (Satz 1/3 · Spiel 1/5 · Kampf 1/5)?")) resetFightCounter();
+    if (confirm("Kampfzähler zurücksetzen (Satz 1 · Spiel 1 · Kampf 0)?")) resetFightCounter();
   });
 
   const surpriseGameBtn = $("#surpriseGame");

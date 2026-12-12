@@ -2694,11 +2694,15 @@
     spawnHearts();
     stopHipHopBeat();
     stopQueenBeat();
+    stopCatStevensSound();
     if (hasGhettoblaster(visuals)) {
       try { playHipHopBeat(); } catch (err) { /* Audio evtl. blockiert */ }
     }
     if (isQueenCat(base)) {
       try { playQueenBeat(); } catch (err) { /* Audio evtl. blockiert */ }
+    }
+    if (isCatStevens(base)) {
+      try { playCatStevensSound(); } catch (err) { /* Audio evtl. blockiert */ }
     }
     if (isSpaceCat(base, visuals)) {
       try { playSpaceSound(); } catch (err) { /* Audio evtl. blockiert */ }
@@ -3465,6 +3469,50 @@
   function isQueenCat(base) {
     const n = ((base && base.name) || "").toLowerCase();
     return n.includes("the queen") || n === "queen";
+  }
+
+  function isCatStevens(base) {
+    const n = ((base && base.name) || "").toLowerCase();
+    return n.includes("cat stevens");
+  }
+
+  let catStevensLoop = null;
+  function stopCatStevensSound() { if (catStevensLoop) { clearInterval(catStevensLoop); catStevensLoop = null; } }
+  function playCatStevensSound() {
+    stopCatStevensSound();
+    const ctx = ensureAudio();
+    const bpm = 96;
+    const beat = 60 / bpm;
+    const barDur = beat * 4;
+    const notes = [196.00, 246.94, 293.66, 392.00, 293.66, 246.94]; // G3 B3 D4 G4 D4 B3
+    function pluck(t, freq, gainVal = 0.08) {
+      const o = ctx.createOscillator();
+      const o2 = ctx.createOscillator();
+      const g = ctx.createGain();
+      const f = ctx.createBiquadFilter();
+      f.type = "lowpass";
+      f.frequency.setValueAtTime(2600, t);
+      f.frequency.exponentialRampToValueAtTime(500, t + 0.6);
+      o.type = "triangle";
+      o.frequency.setValueAtTime(freq, t);
+      o2.type = "sine";
+      o2.frequency.setValueAtTime(freq * 2, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(gainVal, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.7);
+      o.connect(f); o2.connect(f); f.connect(g).connect(ctx.destination);
+      o.start(t); o2.start(t);
+      o.stop(t + 0.75); o2.stop(t + 0.75);
+    }
+    function scheduleBar(startAt) {
+      notes.forEach((freq, i) => {
+        pluck(startAt + i * (beat / 2), freq, i === 0 || i === 3 ? 0.09 : 0.07);
+      });
+    }
+    scheduleBar(ctx.currentTime + 0.02);
+    catStevensLoop = setInterval(() => {
+      try { scheduleBar(ctx.currentTime + 0.02); } catch (err) { stopCatStevensSound(); }
+    }, barDur * 1000);
   }
 
   let queenLoop = null;

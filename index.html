@@ -3038,7 +3038,7 @@
     lp.Q.value = 0.7;
 
     const gain = ctx.createGain();
-    const base = (p.gain || 0.18) * gainBoost;
+    const base = (p.gain || 0.18) * gainBoost * 1.6;
     const depth = base * (p.lfoDepth != null ? p.lfoDepth : 0.6);
 
     const lfo = ctx.createOscillator();
@@ -3195,6 +3195,12 @@
       lastPurrAt = now;
       purrIntensity = Math.min(2.8, purrIntensity + 0.25);
       try { playPurr(currentCat && currentCat.base && currentCat.base.audioProfile, purrIntensity); } catch (err) {}
+      try {
+        if (navigator.vibrate) {
+          const vib = Math.min(1000, Math.round(220 * purrIntensity));
+          navigator.vibrate([vib * 0.4, 40, vib * 0.35, 40, vib * 0.25]);
+        }
+      } catch (err) {}
       const dur = (currentCat && currentCat.base && currentCat.base.audioProfile && currentCat.base.audioProfile.purr && currentCat.base.audioProfile.purr.dur) || 1.8;
       svg.classList.add("purring");
       if (purrTimer) clearTimeout(purrTimer);

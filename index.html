@@ -2219,7 +2219,7 @@
   const ALL_ABILITIES = [
     { id: "power", name: "Power-Pfote", baseEffect: "Stärke +3", type: "self", mod: { strength: 3 } },
     { id: "superpurr", name: "Super-Schnurren", baseEffect: "Ausdauer +2 · besonders starkes Schnurren", type: "self", mod: { endurance: 2 } },
-    { id: "weisheit", name: "Straßenweisheit", baseEffect: "Gegner verliert im nächsten Stärke-Vergleich 2 Stärke", type: "opponent", mod: null },
+    { id: "weisheit", name: "Straßenweisheit", baseEffect: "Alle Gegner: Stärke sofort -2 bis -4", type: "opponent", make: () => { const malus = 2 + Math.floor(Math.random() * 3); return { mod: null, effect: `Alle Gegner: Stärke sofort -${malus}` , malusStrength: malus }; } },
     { id: "ninja", name: "Ninja-Sprung", baseEffect: "Ausweichen, neuer Angriff mit Stärke +3", type: "action", mod: null },
     { id: "turbo", name: "Turbo-Zoomies", baseEffect: "Bei Stich: selbst neu angreifen", type: "action", mod: null },
     { id: "ausweichen", name: "Ausweichen", baseEffect: "Weicht aus und greift dann selbst an", type: "defense", mod: null },

@@ -368,7 +368,7 @@
   #scene svg.purring .eyes{animation:none !important;transform:scaleY(0.08)}
   #scene svg .paw-r{transition:transform .35s ease;transform-box:fill-box;transform-origin:50% 20%}
   #scene svg.purring .paw-r{transform:translateY(-7px) rotate(-10deg)}
-  #scene svg.catson-dance{animation:catsonDance .55s ease-in-out infinite;transform-origin:50% 75%}
+  #scene svg.catson-dance .cat{animation:catsonDance .55s ease-in-out infinite;transform-origin:50% 78%;transform-box:fill-box}
   @keyframes catsonDance{
     0%,100%{transform:rotate(-3deg) translateY(0)}
     25%{transform:rotate(3deg) translateY(-4px)}
@@ -2148,6 +2148,8 @@
     const isJohnCatLainLook = nameLower.includes("catlain") || (nameLower.includes("john") && nameLower.includes("cat"));
     const isCatGruberLook = nameLower.includes("gruber");
     const isCatSinatraLook = nameLower.includes("sinatra");
+    const isCatdonnaLook = nameLower.includes("catdonna");
+    const isCatneyLook = nameLower.includes("catney") || nameLower.includes("spears");
     if (nameLower.includes("cat stevens")) {
       // Mikrofon (Ständer links)
       handAcc += `<g transform="translate(${cx - 78}, ${bodyCY - 30})">
@@ -2235,39 +2237,49 @@
       </g>`;
     }
     if (isErnoldLook) {
-      // Terminator-inspiriert: Roboter/Endoskelett-Look
+      // Terminator-inspiriert: Endoskelett/Schäden
       faceAcc += `<g>
-        <!-- Metall-Gesichtsplatte rechts -->
-        <path d="M ${cx + 6} ${headCY - 34} L ${cx + 46} ${headCY - 28} L ${cx + 48} ${headCY + 10} L ${cx + 28} ${headCY + 36} L ${cx + 8} ${headCY + 24} Z" fill="#9aa3ad" opacity="0.55" stroke="#7d868f" stroke-width="1.2"/>
-        <path d="M ${cx + 14} ${headCY - 20} L ${cx + 40} ${headCY - 16} M ${cx + 14} ${headCY - 6} L ${cx + 42} ${headCY - 2} M ${cx + 14} ${headCY + 8} L ${cx + 38} ${headCY + 14}" stroke="#6f7882" stroke-width="1"/>
-        <!-- Sonnenbrille / Metall-Auge -->
-        <rect x="${cx - 44}" y="${headCY - 24}" width="36" height="16" rx="4" fill="#1f1f24" stroke="#666" stroke-width="1.2"/>
-        <rect x="${cx + 8}" y="${headCY - 24}" width="36" height="16" rx="4" fill="#2a2d33" stroke="#8a939d" stroke-width="1.2"/>
-        <rect x="${cx - 8}" y="${headCY - 19}" width="16" height="4" rx="2" fill="#555"/>
-        <circle cx="${cx + 26}" cy="${headCY - 16}" r="5.2" fill="#7a0f14" stroke="#ff5a5a" stroke-width="1"/>
-        <circle cx="${cx + 26}" cy="${headCY - 16}" r="2.8" fill="#ff3b3b"/>
-        <circle cx="${cx + 26}" cy="${headCY - 16}" r="1.1" fill="#ffe0e0"/>
-        <!-- Kiefer/Metallzähne -->
-        <path d="M ${cx - 24} ${headCY + 18} L ${cx + 24} ${headCY + 18} L ${cx + 20} ${headCY + 34} L ${cx - 20} ${headCY + 34} Z" fill="#b3bcc6" stroke="#7e8791" stroke-width="1.1"/>
-        <path d="M ${cx - 16} ${headCY + 18} L ${cx - 16} ${headCY + 34} M ${cx - 8} ${headCY + 18} L ${cx - 8} ${headCY + 34} M ${cx} ${headCY + 18} L ${cx} ${headCY + 34} M ${cx + 8} ${headCY + 18} L ${cx + 8} ${headCY + 34} M ${cx + 16} ${headCY + 18} L ${cx + 16} ${headCY + 34}" stroke="#7e8791" stroke-width="0.9"/>
-        <path d="M ${cx - 24} ${headCY + 24} L ${cx + 24} ${headCY + 24}" stroke="#7e8791" stroke-width="0.9"/>
+        <!-- freiliegende Metall-Schädelhälfte rechts -->
+        <path d="M ${cx + 2} ${headCY - 42} L ${cx + 48} ${headCY - 34} L ${cx + 54} ${headCY - 4} L ${cx + 42} ${headCY + 20} L ${cx + 14} ${headCY + 34} L ${cx + 4} ${headCY + 10} Z"
+              fill="#a7b1bb" opacity="0.78" stroke="#7e8892" stroke-width="1.4"/>
+        <path d="M ${cx + 10} ${headCY - 26} L ${cx + 42} ${headCY - 20} M ${cx + 10} ${headCY - 12} L ${cx + 46} ${headCY - 8} M ${cx + 10} ${headCY + 2} L ${cx + 44} ${headCY + 8} M ${cx + 12} ${headCY + 16} L ${cx + 36} ${headCY + 24}" stroke="#6f7882" stroke-width="1.1"/>
+        <circle cx="${cx + 30}" cy="${headCY - 2}" r="2.2" fill="#7f8892"/><circle cx="${cx + 38}" cy="${headCY + 10}" r="1.8" fill="#7f8892"/>
+        <!-- rotes Terminator-Auge -->
+        <rect x="${cx - 44}" y="${headCY - 24}" width="36" height="15" rx="4" fill="#14161a" stroke="#555" stroke-width="1.1"/>
+        <path d="M ${cx + 8} ${headCY - 26} L ${cx + 46} ${headCY - 22} L ${cx + 48} ${headCY - 8} L ${cx + 10} ${headCY - 8} Z" fill="#2a2f35" stroke="#8a939d" stroke-width="1.2"/>
+        <ellipse cx="${cx + 28}" cy="${headCY - 16}" rx="8" ry="5.5" fill="#5a0b10" stroke="#8a1a1f" stroke-width="1"/>
+        <circle cx="${cx + 28}" cy="${headCY - 16}" r="3.6" fill="#ff2f2f"/>
+        <circle cx="${cx + 28}" cy="${headCY - 16}" r="1.5" fill="#ffd6d6"/>
+        <circle cx="${cx + 28}" cy="${headCY - 16}" r="10" fill="#ff3b3b" opacity="0.08"/>
+        <path d="M ${cx - 8} ${headCY - 19} L ${cx + 8} ${headCY - 19}" stroke="#666" stroke-width="3" stroke-linecap="round"/>
+        <!-- Metallkiefer/Zähne -->
+        <path d="M ${cx - 26} ${headCY + 16} L ${cx + 28} ${headCY + 16} L ${cx + 24} ${headCY + 36} L ${cx - 22} ${headCY + 36} Z" fill="#bcc5cf" stroke="#7e8791" stroke-width="1.2"/>
+        <path d="M ${cx - 18} ${headCY + 16} L ${cx - 18} ${headCY + 36} M ${cx - 10} ${headCY + 16} L ${cx - 10} ${headCY + 36} M ${cx - 2} ${headCY + 16} L ${cx - 2} ${headCY + 36} M ${cx + 6} ${headCY + 16} L ${cx + 6} ${headCY + 36} M ${cx + 14} ${headCY + 16} L ${cx + 14} ${headCY + 36} M ${cx + 22} ${headCY + 16} L ${cx + 22} ${headCY + 36}" stroke="#7e8791" stroke-width="0.9"/>
+        <path d="M ${cx - 26} ${headCY + 24} L ${cx + 28} ${headCY + 24}" stroke="#7e8791" stroke-width="1"/>
+        <!-- Hautriss -->
+        <path d="M ${cx + 2} ${headCY - 10} L ${cx + 10} ${headCY - 2} L ${cx + 4} ${headCY + 8}" fill="none" stroke="#8a6a63" stroke-width="1.2"/>
       </g>`;
       bodyAcc += `<g>
-        <path d="M ${cx - bodyRX*0.95} ${bodyCY - bodyRY*0.55}
-                 Q ${cx} ${bodyCY - bodyRY*0.82} ${cx + bodyRX*0.95} ${bodyCY - bodyRY*0.55}
-                 L ${cx + bodyRX*0.82} ${bodyCY + bodyRY*0.45}
-                 Q ${cx} ${bodyCY + bodyRY*0.72} ${cx - bodyRX*0.82} ${bodyCY + bodyRY*0.45} Z"
-              fill="#4a5159" stroke="#2a2f35" stroke-width="2"/>
+        <!-- Lederjacke / Endoskelett-Korpus -->
+        <path d="M ${cx - bodyRX*0.98} ${bodyCY - bodyRY*0.55}
+                 Q ${cx} ${bodyCY - bodyRY*0.84} ${cx + bodyRX*0.98} ${bodyCY - bodyRY*0.55}
+                 L ${cx + bodyRX*0.84} ${bodyCY + bodyRY*0.50}
+                 Q ${cx} ${bodyCY + bodyRY*0.76} ${cx - bodyRX*0.84} ${bodyCY + bodyRY*0.50} Z"
+              fill="#2e3338" stroke="#1a1e22" stroke-width="2.2"/>
+        <path d="M ${cx - bodyRX*0.22} ${bodyCY - bodyRY*0.72} L ${cx} ${bodyCY - bodyRY*0.05} L ${cx + bodyRX*0.22} ${bodyCY - bodyRY*0.72}" fill="none" stroke="#555" stroke-width="1.6"/>
         <!-- Metall-Rippen -->
-        ${[-0.25,-0.05,0.15].map(dy => `<path d="M ${cx - bodyRX*0.55} ${bodyCY + bodyRY*dy} Q ${cx} ${bodyCY + bodyRY*(dy+0.08)} ${cx + bodyRX*0.55} ${bodyCY + bodyRY*dy}" fill="none" stroke="#8f98a3" stroke-width="2.2"/>`).join("")}
-        <circle cx="${cx}" cy="${bodyCY - bodyRY*0.1}" r="${bodyRX*0.18}" fill="#2f353c" stroke="#a0aab4" stroke-width="1.5"/>
-        <circle cx="${cx}" cy="${bodyCY - bodyRY*0.1}" r="${bodyRX*0.08}" fill="#ff5a5a" opacity="0.75"/>
-        <path d="M ${cx - bodyRX*0.35} ${bodyCY - bodyRY*0.15} L ${cx - bodyRX*0.60} ${bodyCY + bodyRY*0.30}" stroke="#8f98a3" stroke-width="2.2"/>
-        <path d="M ${cx + bodyRX*0.35} ${bodyCY - bodyRY*0.15} L ${cx + bodyRX*0.60} ${bodyCY + bodyRY*0.30}" stroke="#8f98a3" stroke-width="2.2"/>
+        ${[-0.28,-0.06,0.16].map(dy => `<path d="M ${cx - bodyRX*0.58} ${bodyCY + bodyRY*dy} Q ${cx} ${bodyCY + bodyRY*(dy+0.10)} ${cx + bodyRX*0.58} ${bodyCY + bodyRY*dy}" fill="none" stroke="#a2acb6" stroke-width="2.6" stroke-linecap="round"/>`).join("")}
+        <path d="M ${cx} ${bodyCY - bodyRY*0.42} L ${cx} ${bodyCY + bodyRY*0.34}" stroke="#9aa3ad" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="${cx}" cy="${bodyCY - bodyRY*0.05}" r="${bodyRX*0.16}" fill="#2a2f35" stroke="#a0aab4" stroke-width="1.6"/>
+        <circle cx="${cx}" cy="${bodyCY - bodyRY*0.05}" r="${bodyRX*0.07}" fill="#ff4b4b" opacity="0.85"/>
+        <!-- Hydraulik-Hals/Schulter -->
+        <path d="M ${cx - bodyRX*0.25} ${bodyCY - bodyRY*0.85} L ${cx - bodyRX*0.25} ${bodyCY - bodyRY*0.55}" stroke="#a0aab4" stroke-width="3"/>
+        <path d="M ${cx + bodyRX*0.25} ${bodyCY - bodyRY*0.85} L ${cx + bodyRX*0.25} ${bodyCY - bodyRY*0.55}" stroke="#a0aab4" stroke-width="3"/>
       </g>`;
-      handAcc += `<g transform="translate(${cx - 76}, ${bodyCY + 18})">
-        <rect x="-8" y="-8" width="16" height="34" rx="4" fill="#8f98a3" stroke="#5f6872" stroke-width="1.2"/>
-        <path d="M -6 2 H 6 M -6 10 H 6 M -6 18 H 6" stroke="#5f6872" stroke-width="1"/>
+      handAcc += `<g transform="translate(${cx - 78}, ${bodyCY + 18})">
+        <rect x="-9" y="-10" width="18" height="40" rx="4" fill="#949ea8" stroke="#66707a" stroke-width="1.3"/>
+        <path d="M -6 0 H 6 M -6 8 H 6 M -6 16 H 6 M -6 24 H 6" stroke="#66707a" stroke-width="1"/>
+        <circle cx="0" cy="-2" r="2.5" fill="#7f8892"/>
       </g>`;
     }
     if (isMartyLook) {
@@ -2343,43 +2355,59 @@
       </g>`;
     }
     if (isJackCatLook) {
-      // Jack Cat (Jack-Black-Vibe): wildes Haar, Bart, Stirnband, Rock-Hand
+      // Jack Cat (Jack-Black-Vibe): wildes Haar, buschiger Bart, Rock-Pose
       headAcc += `<g>
-        <path d="M ${cx - headR - 8} ${headCY - 10} Q ${cx - headR - 18} ${headCY - 30} ${cx - headR + 6} ${headCY - 34}" fill="none" stroke="#3a2a1e" stroke-width="4" stroke-linecap="round"/>
-        <path d="M ${cx + headR + 8} ${headCY - 10} Q ${cx + headR + 18} ${headCY - 30} ${cx + headR - 6} ${headCY - 34}" fill="none" stroke="#3a2a1e" stroke-width="4" stroke-linecap="round"/>
-        <path d="M ${cx - 28} ${headCY - headR + 10} Q ${cx - 10} ${headCY - headR - 8} ${cx} ${headCY - headR + 6} Q ${cx + 10} ${headCY - headR - 8} ${cx + 28} ${headCY - headR + 10}" fill="none" stroke="#3a2a1e" stroke-width="4" stroke-linecap="round"/>
-        <path d="M ${cx - 40} ${headCY - 18} Q ${cx} ${headCY - 28} ${cx + 40} ${headCY - 18}" fill="none" stroke="#8b1e1e" stroke-width="5" stroke-linecap="round"/>
+        <!-- wildes Haar -->
+        <path d="M ${cx - headR - 10} ${headCY - 6} Q ${cx - headR - 22} ${headCY - 34} ${cx - headR + 8} ${headCY - 40}" fill="none" stroke="#2f2218" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M ${cx + headR + 10} ${headCY - 6} Q ${cx + headR + 22} ${headCY - 34} ${cx + headR - 8} ${headCY - 40}" fill="none" stroke="#2f2218" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M ${cx - 34} ${headCY - headR + 8} Q ${cx - 12} ${headCY - headR - 14} ${cx} ${headCY - headR + 2} Q ${cx + 12} ${headCY - headR - 14} ${cx + 34} ${headCY - headR + 8}" fill="none" stroke="#2f2218" stroke-width="4.8" stroke-linecap="round"/>
+        <path d="M ${cx - 20} ${headCY - headR + 12} Q ${cx} ${headCY - headR - 2} ${cx + 20} ${headCY - headR + 12}" fill="none" stroke="#3a2a1e" stroke-width="3.5" stroke-linecap="round"/>
       </g>`;
       faceAcc += `<g>
-        <path d="M ${cx - 30} ${headCY + 16} Q ${cx - 18} ${headCY + 8} ${cx} ${headCY + 14} Q ${cx + 18} ${headCY + 8} ${cx + 30} ${headCY + 16} Q ${cx + 22} ${headCY + 36} ${cx} ${headCY + 42} Q ${cx - 22} ${headCY + 36} ${cx - 30} ${headCY + 16} Z" fill="#4a3528" stroke="#2f2118" stroke-width="1.2"/>
-        <path d="M ${cx - 18} ${headCY - 18} Q ${cx - 10} ${headCY - 24} ${cx - 2} ${headCY - 19}" fill="none" stroke="#3b2f24" stroke-width="3.2" stroke-linecap="round"/>
-        <path d="M ${cx + 2} ${headCY - 19} Q ${cx + 10} ${headCY - 24} ${cx + 18} ${headCY - 18}" fill="none" stroke="#3b2f24" stroke-width="3.2" stroke-linecap="round"/>
+        <!-- dichte Augenbrauen -->
+        <path d="M ${cx - 28} ${headCY - 20} Q ${cx - 16} ${headCY - 30} ${cx - 4} ${headCY - 22}" fill="none" stroke="#2f2218" stroke-width="4.2" stroke-linecap="round"/>
+        <path d="M ${cx + 4} ${headCY - 22} Q ${cx + 16} ${headCY - 30} ${cx + 28} ${headCY - 20}" fill="none" stroke="#2f2218" stroke-width="4.2" stroke-linecap="round"/>
+        <!-- buschiger Bart -->
+        <path d="M ${cx - 36} ${headCY + 10} Q ${cx - 30} ${headCY + 2} ${cx - 16} ${headCY + 10} Q ${cx} ${headCY + 6} ${cx + 16} ${headCY + 10} Q ${cx + 30} ${headCY + 2} ${cx + 36} ${headCY + 10}
+                 Q ${cx + 30} ${headCY + 42} ${cx} ${headCY + 50} Q ${cx - 30} ${headCY + 42} ${cx - 36} ${headCY + 10} Z" fill="#3a2a1e" stroke="#241a14" stroke-width="1.4"/>
+        <!-- offener Rock-Mund -->
+        <ellipse cx="${cx}" cy="${headCY + 26}" rx="10" ry="7" fill="#5a3040"/>
+        <ellipse cx="${cx}" cy="${headCY + 29}" rx="6" ry="3" fill="#f08fa1" opacity=".9"/>
+        <path d="M ${cx - 8} ${headCY + 22} L ${cx + 8} ${headCY + 22}" stroke="#f5efe8" stroke-width="1.6" stroke-linecap="round"/>
       </g>`;
-      handAcc += `<g transform="translate(${cx + 72}, ${bodyCY + 10}) rotate(-10)">
-        <path d="M0 18 L0 -10 M8 18 L10 -6 M-8 18 L-10 -6 M16 22 L22 2" stroke="#f2d6c2" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="2" cy="24" r="10" fill="#f2d6c2" stroke="#d8b9a5" stroke-width="1.2"/>
+      bodyAcc += `<g>
+        <!-- schwarzes Rock-Shirt -->
+        <path d="M ${cx - bodyRX*0.95} ${bodyCY - bodyRY*0.50}
+                 Q ${cx} ${bodyCY - bodyRY*0.80} ${cx + bodyRX*0.95} ${bodyCY - bodyRY*0.50}
+                 L ${cx + bodyRX*0.82} ${bodyCY + bodyRY*0.55}
+                 Q ${cx} ${bodyCY + bodyRY*0.78} ${cx - bodyRX*0.82} ${bodyCY + bodyRY*0.55} Z"
+              fill="#2a2a2f" stroke="#1a1a1e" stroke-width="2"/>
+        <path d="M ${cx - 10} ${bodyCY - bodyRY*0.10} L ${cx + 2} ${bodyCY + bodyRY*0.05} L ${cx - 8} ${bodyCY + bodyRY*0.20} L ${cx + 10} ${bodyCY + bodyRY*0.35}" fill="none" stroke="#e04a3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>`;
+      handAcc += `<g transform="translate(${cx + 74}, ${bodyCY + 6}) rotate(-12)">
+        <!-- Rock-Horn-Geste -->
+        <path d="M0 18 L-2 -14 M12 20 L18 -4 M-10 20 L-14 2" stroke="#f2d6c2" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M4 16 L6 4 M-4 18 L-4 6" stroke="#f2d6c2" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="2" cy="24" r="11" fill="#f2d6c2" stroke="#d8b9a5" stroke-width="1.2"/>
       </g>`;
     }
     if (isJohnCatLainLook) {
-      // John CatLain: dreckiges weißes Unterhemd (Tank Top)
-      bodyAcc += `<g>
-        <path d="M ${cx - bodyRX*0.95} ${bodyCY - bodyRY*0.10}
-                 L ${cx - bodyRX*0.55} ${bodyCY - bodyRY*0.75}
-                 Q ${cx} ${bodyCY - bodyRY*0.55} ${cx + bodyRX*0.55} ${bodyCY - bodyRY*0.75}
-                 L ${cx + bodyRX*0.95} ${bodyCY - bodyRY*0.10}
-                 L ${cx + bodyRX*0.78} ${bodyCY + bodyRY*0.70}
-                 Q ${cx} ${bodyCY + bodyRY*0.92} ${cx - bodyRX*0.78} ${bodyCY + bodyRY*0.70} Z"
-              fill="#efe8d8" stroke="#cfc4ab" stroke-width="2"/>
-        <!-- runder Ausschnitt -->
-        <path d="M ${cx - bodyRX*0.30} ${bodyCY - bodyRY*0.55} Q ${cx} ${bodyCY - bodyRY*0.10} ${cx + bodyRX*0.30} ${bodyCY - bodyRY*0.55}" fill="none" stroke="#cfc4ab" stroke-width="2"/>
-        <!-- Träger -->
-        <path d="M ${cx - bodyRX*0.72} ${bodyCY - bodyRY*0.10} L ${cx - bodyRX*0.48} ${bodyCY - bodyRY*0.62}" stroke="#cfc4ab" stroke-width="3" stroke-linecap="round"/>
-        <path d="M ${cx + bodyRX*0.72} ${bodyCY - bodyRY*0.10} L ${cx + bodyRX*0.48} ${bodyCY - bodyRY*0.62}" stroke="#cfc4ab" stroke-width="3" stroke-linecap="round"/>
+      // John CatLain: dreckiges weißes Unterhemd (sitzt am Körper)
+      bodyAcc += `<g clip-path="url(#bodyClip)">
+        <ellipse cx="${cx}" cy="${bodyCY}" rx="${bodyRX}" ry="${bodyRY}" fill="#efe8d8" opacity="0.96"/>
+        <!-- Ausschnitt -->
+        <path d="M ${cx - bodyRX*0.32} ${bodyCY - bodyRY*0.72} Q ${cx} ${bodyCY - bodyRY*0.18} ${cx + bodyRX*0.32} ${bodyCY - bodyRY*0.72}" fill="none" stroke="#d1c5ad" stroke-width="2.2"/>
+        <!-- Armausschnitte -->
+        <path d="M ${cx - bodyRX*0.86} ${bodyCY - bodyRY*0.05} Q ${cx - bodyRX*0.58} ${bodyCY - bodyRY*0.52} ${cx - bodyRX*0.30} ${bodyCY - bodyRY*0.72}" fill="none" stroke="#d1c5ad" stroke-width="2.2"/>
+        <path d="M ${cx + bodyRX*0.86} ${bodyCY - bodyRY*0.05} Q ${cx + bodyRX*0.58} ${bodyCY - bodyRY*0.52} ${cx + bodyRX*0.30} ${bodyCY - bodyRY*0.72}" fill="none" stroke="#d1c5ad" stroke-width="2.2"/>
+        <!-- Saum/Schatten -->
+        <path d="M ${cx - bodyRX*0.70} ${bodyCY + bodyRY*0.55} Q ${cx} ${bodyCY + bodyRY*0.72} ${cx + bodyRX*0.70} ${bodyCY + bodyRY*0.55}" fill="none" stroke="#d8ccb5" stroke-width="1.5"/>
         <!-- Dreck/Flecken -->
-        <ellipse cx="${cx - bodyRX*0.20}" cy="${bodyCY + bodyRY*0.00}" rx="${bodyRX*0.22}" ry="${bodyRY*0.12}" fill="#b8a88a" opacity="0.35"/>
-        <ellipse cx="${cx + bodyRX*0.28}" cy="${bodyCY + bodyRY*0.30}" rx="${bodyRX*0.20}" ry="${bodyRY*0.12}" fill="#a89a80" opacity="0.32"/>
-        <ellipse cx="${cx} ${bodyCY + bodyRY*0.45}" rx="${bodyRX*0.18}" ry="${bodyRY*0.10}" fill="#c2b08f" opacity="0.25"/>
-        <path d="M ${cx - bodyRX*0.35} ${bodyCY + bodyRY*0.55} l ${bodyRX*0.18} ${bodyRY*0.08}" stroke="#b7a98c" stroke-width="1.6" stroke-linecap="round"/>
+        <ellipse cx="${cx - bodyRX*0.18}" cy="${bodyCY + bodyRY*0.00}" rx="${bodyRX*0.22}" ry="${bodyRY*0.12}" fill="#b8a88a" opacity="0.35"/>
+        <ellipse cx="${cx + bodyRX*0.28}" cy="${bodyCY + bodyRY*0.28}" rx="${bodyRX*0.18}" ry="${bodyRY*0.11}" fill="#a89a80" opacity="0.32"/>
+        <ellipse cx="${cx - bodyRX*0.05}" cy="${bodyCY + bodyRY*0.45}" rx="${bodyRX*0.20}" ry="${bodyRY*0.10}" fill="#c2b08f" opacity="0.25"/>
+        <path d="M ${cx - bodyRX*0.35} ${bodyCY + bodyRY*0.56} l ${bodyRX*0.18} ${bodyRY*0.08}" stroke="#b7a98c" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M ${cx + bodyRX*0.10} ${bodyCY - bodyRY*0.05} l ${bodyRX*0.10} ${bodyRY*0.04}" stroke="#c7b998" stroke-width="1.2" stroke-linecap="round"/>
       </g>`;
       handAcc += `<g transform="translate(${cx + 68}, ${bodyCY + 28})">
         <rect x="-10" y="-18" width="20" height="28" rx="3" fill="#4a4f55" stroke="#2f3338" stroke-width="1.2"/>
@@ -2421,6 +2449,44 @@
         <line x1="0" y1="-20" x2="0" y2="85" stroke="#9aa1aa" stroke-width="3" stroke-linecap="round"/>
         <line x1="-12" y1="85" x2="12" y2="85" stroke="#9aa1aa" stroke-width="3" stroke-linecap="round"/>
         <rect x="-6" y="-34" width="12" height="16" rx="5" fill="#8a8f99" stroke="#5f6670" stroke-width="1.2"/>
+      </g>`;
+    }
+    if (isCatdonnaLook) {
+      // Catdonna: Pop-Ikone, blonde Wellen, Beauty Mark, Bühnenoutfit
+      headAcc += `<g>
+        <path d="M ${cx - 46} ${headCY - 5} Q ${cx - 52} ${headCY - 35} ${cx - 20} ${headCY - 42} Q ${cx} ${headCY - 50} ${cx + 20} ${headCY - 42} Q ${cx + 52} ${headCY - 35} ${cx + 46} ${headCY - 5}" fill="none" stroke="#e6c36a" stroke-width="5" stroke-linecap="round"/>
+        <path d="M ${cx - 40} ${headCY + 10} Q ${cx - 52} ${headCY - 10} ${cx - 42} ${headCY - 28}" fill="none" stroke="#e6c36a" stroke-width="4" stroke-linecap="round"/>
+        <path d="M ${cx + 40} ${headCY + 10} Q ${cx + 52} ${headCY - 10} ${cx + 42} ${headCY - 28}" fill="none" stroke="#e6c36a" stroke-width="4" stroke-linecap="round"/>
+      </g>`;
+      faceAcc += `<g>
+        <circle cx="${cx + 18}" cy="${headCY + 18}" r="1.8" fill="#5a3a3a"/>
+        <path d="M ${cx - 20} ${headCY - 20} q 8 -5 16 0" fill="none" stroke="#cc4f8a" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M ${cx + 4} ${headCY - 20} q 8 -5 16 0" fill="none" stroke="#cc4f8a" stroke-width="1.8" stroke-linecap="round"/>
+      </g>`;
+      bodyAcc += `<g>
+        <path d="M ${cx - bodyRX*0.85} ${bodyCY - bodyRY*0.45} Q ${cx} ${bodyCY - bodyRY*0.85} ${cx + bodyRX*0.85} ${bodyCY - bodyRY*0.45} L ${cx + bodyRX*0.65} ${bodyCY + bodyRY*0.45} Q ${cx} ${bodyCY + bodyRY*0.70} ${cx - bodyRX*0.65} ${bodyCY + bodyRY*0.45} Z" fill="#1f1f24" stroke="#555" stroke-width="1.8"/>
+        <path d="M ${cx - bodyRX*0.35} ${bodyCY - bodyRY*0.60} L ${cx} ${bodyCY - bodyRY*0.10} L ${cx + bodyRX*0.35} ${bodyCY - bodyRY*0.60}" fill="none" stroke="#d4af37" stroke-width="2"/>
+        <circle cx="${cx - bodyRX*0.55}" cy="${bodyCY - bodyRY*0.05}" r="4" fill="#d4af37"/><circle cx="${cx + bodyRX*0.55}" cy="${bodyCY - bodyRY*0.05}" r="4" fill="#d4af37"/>
+      </g>`;
+      handAcc += `<g transform="translate(${cx + 70}, ${bodyCY - 10})">
+        <line x1="0" y1="-20" x2="0" y2="85" stroke="#9aa1aa" stroke-width="3" stroke-linecap="round"/>
+        <rect x="-7" y="-34" width="14" height="18" rx="6" fill="#7f8691" stroke="#5f6670" stroke-width="1.2"/>
+      </g>`;
+    }
+    if (isCatneyLook) {
+      // Catney Spears: Pop-Star, Zöpfe, Headset-Mikro
+      headAcc += `<g>
+        <path d="M ${cx - 44} ${headCY - 10} Q ${cx - 62} ${headCY + 20} ${cx - 52} ${headCY + 45}" fill="none" stroke="#d8b06a" stroke-width="5" stroke-linecap="round"/>
+        <path d="M ${cx + 44} ${headCY - 10} Q ${cx + 62} ${headCY + 20} ${cx + 52} ${headCY + 45}" fill="none" stroke="#d8b06a" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="${cx - 44}" cy="${headCY - 10}" r="4" fill="#ff8fb1"/><circle cx="${cx + 44}" cy="${headCY - 10}" r="4" fill="#ff8fb1"/>
+      </g>`;
+      faceAcc += `<g>
+        <path d="M ${cx + 34} ${headCY - 8} Q ${cx + 50} ${headCY - 2} ${cx + 38} ${headCY + 14}" fill="none" stroke="#777" stroke-width="2"/>
+        <rect x="${cx + 30}" y="${headCY + 10}" width="10" height="10" rx="4" fill="#777" stroke="#555" stroke-width="1"/>
+      </g>`;
+      bodyAcc += `<g>
+        <path d="M ${cx - bodyRX*0.80} ${bodyCY - bodyRY*0.45} Q ${cx} ${bodyCY - bodyRY*0.80} ${cx + bodyRX*0.80} ${bodyCY - bodyRY*0.45} L ${cx + bodyRX*0.62} ${bodyCY + bodyRY*0.35} Q ${cx} ${bodyCY + bodyRY*0.60} ${cx - bodyRX*0.62} ${bodyCY + bodyRY*0.35} Z" fill="#ff8fb1" stroke="#e06f95" stroke-width="1.8"/>
+        <path d="M ${cx - bodyRX*0.25} ${bodyCY - bodyRY*0.60} Q ${cx} ${bodyCY - bodyRY*0.25} ${cx + bodyRX*0.25} ${bodyCY - bodyRY*0.60}" fill="none" stroke="#ffd0df" stroke-width="1.6"/>
       </g>`;
     }
 
@@ -2949,6 +3015,8 @@
     stopCatsonSound();
     stopJackCatSound();
     stopSinatraSound();
+    stopCatdonnaSound();
+    stopCatneySound();
     const catson = isMichaelCatson(base);
     const svgEl = scene.querySelector("svg");
     if (svgEl) svgEl.classList.toggle("catson-dance", catson);
@@ -2970,6 +3038,12 @@
     }
     if (isCatSinatra(base)) {
       try { playSinatraSound(); } catch (err) { /* Audio evtl. blockiert */ }
+    }
+    if (isCatdonna(base)) {
+      try { playCatdonnaSound(); } catch (err) { /* Audio evtl. blockiert */ }
+    }
+    if (isCatneySpears(base)) {
+      try { playCatneySound(); } catch (err) { /* Audio evtl. blockiert */ }
     }
     if (isSpaceCat(base, visuals)) {
       try { playSpaceSound(); } catch (err) { /* Audio evtl. blockiert */ }
@@ -3617,7 +3691,7 @@
   });
 
   const SIMPLE_CAT_NAMES = ["Mimi", "Momo", "Krümel", "Nala", "Simba", "Pünktchen", "Flocke", "Kalle", "Zimt", "Oreo", "Luna", "Balu", "Winter", "Rose", "Schnee", "Ruby", "Shadow", "Goldie", "Pfeffer", "Lavendel", "Minty", "Sunny", "Loki", "Mila", "Findus", "Susi", "Leo", "Cleo", "Tiger", "Wolke", "Nougat", "Cookie", "Mokka", "Pixel", "Gizmo", "Lilo", "Nino", "Mausi", "Fritzi", "Bella", "Tapsi", "Otto", "Bismark", "Freddy", "Paulchen"];
-  const RARE_CAT_NAMES = ["Depp", "Joni Depp", "Blechschädel", "Doofes Vieh", "Drecksvieh", "Dödel", "Muschi", "Dicker", "Stinker", "Cat Stevens", "Catharina die Große", "The Queen", "Marty", "The Ernold", "Don Catleone", "Michael Catson", "Jack Cat", "John CatLain", "Cat Gruber", "Cat Sinatra"];
+  const RARE_CAT_NAMES = ["Depp", "Joni Depp", "Blechschädel", "Doofes Vieh", "Drecksvieh", "Dödel", "Muschi", "Dicker", "Stinker", "Cat Stevens", "Catharina die Große", "The Queen", "Marty", "The Ernold", "Don Catleone", "Michael Catson", "Jack Cat", "John CatLain", "Cat Gruber", "Cat Sinatra", "Catdonna", "Catney Spears"];
   const COMPOUND_TITLES = ["Herr", "Frau", "Tante", "Onkel", "Prinz", "Prinzessin", "Käpt’n", "Professor", "Doktor", "Baron", "Gräfin"];
   const COMPOUND_CORES = ["Schnurri", "Tatze", "Pfötchen", "Flauschi", "Kratz", "Mauzi", "Schnurrbert", "Fellchen", "Brummi", "Naseweis", "Schmuse", "Wuschel", "Funkel", "Stupsi", "Murrli", "Otto", "Bismark"];
   function randomCatName() {
@@ -3896,6 +3970,40 @@
     }, barDur * 1000);
   }
 
+  function isCatdonna(base) {
+    const n = ((base && base.name) || "").toLowerCase();
+    return n.includes("catdonna");
+  }
+  let catdonnaLoop = null;
+  function stopCatdonnaSound() { if (catdonnaLoop) { clearInterval(catdonnaLoop); catdonnaLoop = null; } }
+  function playCatdonnaSound() {
+    stopCatdonnaSound();
+    const ctx = ensureAudio();
+    const bpm = 124; const beat = 60/bpm; const barDur = beat*4;
+    function kick(t){ const o=ctx.createOscillator(); const g=ctx.createGain(); o.type="sine"; o.frequency.setValueAtTime(120,t); o.frequency.exponentialRampToValueAtTime(42,t+0.08); g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.28,t+0.005); g.gain.exponentialRampToValueAtTime(0.0001,t+0.18); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t+0.2);} 
+    function sn(t){ const b=ctx.createBuffer(1,Math.floor(ctx.sampleRate*0.07),ctx.sampleRate); const d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; const n=ctx.createBufferSource(); n.buffer=b; const hp=ctx.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=1400; const g=ctx.createGain(); g.gain.setValueAtTime(0.14,t); g.gain.exponentialRampToValueAtTime(0.0001,t+0.07); n.connect(hp).connect(g).connect(ctx.destination); n.start(t); n.stop(t+0.08);} 
+    function synth(t,freq,dur){ const o=ctx.createOscillator(); const g=ctx.createGain(); const f=ctx.createBiquadFilter(); f.type="lowpass"; f.frequency.value=2600; o.type="sawtooth"; o.frequency.setValueAtTime(freq,t); g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.06,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+dur); o.connect(f).connect(g).connect(ctx.destination); o.start(t); o.stop(t+dur+0.02);} 
+    function scheduleBar(startAt){ [0,1,2,3].forEach(i=>kick(startAt+i*beat)); sn(startAt+beat*1); sn(startAt+beat*3); [0,0.5,1.5,2,3].forEach((s,i)=>synth(startAt+s*beat,[440,523.25,659.25,587.33,523.25][i],beat*0.35)); }
+    scheduleBar(ctx.currentTime+0.02); catdonnaLoop=setInterval(()=>{try{scheduleBar(ctx.currentTime+0.02);}catch(e){stopCatdonnaSound();}}, barDur*1000);
+  }
+
+  function isCatneySpears(base) {
+    const n = ((base && base.name) || "").toLowerCase();
+    return n.includes("catney") || n.includes("spears");
+  }
+  let catneyLoop = null;
+  function stopCatneySound() { if (catneyLoop) { clearInterval(catneyLoop); catneyLoop = null; } }
+  function playCatneySound() {
+    stopCatneySound();
+    const ctx = ensureAudio();
+    const bpm = 128; const beat = 60/bpm; const barDur = beat*4;
+    function kick(t){ const o=ctx.createOscillator(); const g=ctx.createGain(); o.type="sine"; o.frequency.setValueAtTime(130,t); o.frequency.exponentialRampToValueAtTime(45,t+0.07); g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.26,t+0.005); g.gain.exponentialRampToValueAtTime(0.0001,t+0.16); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t+0.18);} 
+    function hat(t){ const b=ctx.createBuffer(1,Math.floor(ctx.sampleRate*0.03),ctx.sampleRate); const d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; const n=ctx.createBufferSource(); n.buffer=b; const hp=ctx.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=7000; const g=ctx.createGain(); g.gain.setValueAtTime(0.04,t); g.gain.exponentialRampToValueAtTime(0.0001,t+0.03); n.connect(hp).connect(g).connect(ctx.destination); n.start(t); n.stop(t+0.04);} 
+    function pop(t,freq,dur){ const o=ctx.createOscillator(); const g=ctx.createGain(); o.type="square"; o.frequency.setValueAtTime(freq,t); const f=ctx.createBiquadFilter(); f.type="lowpass"; f.frequency.value=3000; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.045,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+dur); o.connect(f).connect(g).connect(ctx.destination); o.start(t); o.stop(t+dur+0.02);} 
+    function scheduleBar(startAt){ [0,1,2,3].forEach(i=>kick(startAt+i*beat)); for(let i=0;i<8;i++) hat(startAt+i*beat*0.5); [0,1,2,2.5,3].forEach((s,i)=>pop(startAt+s*beat,[659.25,783.99,880,783.99,659.25][i],beat*0.25)); }
+    scheduleBar(ctx.currentTime+0.02); catneyLoop=setInterval(()=>{try{scheduleBar(ctx.currentTime+0.02);}catch(e){stopCatneySound();}}, barDur*1000);
+  }
+
   let catsonLoop = null;
   function stopCatsonSound() { if (catsonLoop) { clearInterval(catsonLoop); catsonLoop = null; } }
   function playCatsonSound() {
@@ -4055,46 +4163,46 @@
   function playQueenBeat() {
     stopQueenBeat();
     const ctx = ensureAudio();
-    const bpm = 132;
+    const bpm = 138;
     const beat = 60 / bpm;
     const barDur = beat * 4;
     function stomp(t, strong=false) {
-      const voices = 8; // viele Füße / BUMM
+      const voices = 12; // viele Füße / BUMM (Menge)
       for (let i = 0; i < voices; i++) {
-        const tt = t + Math.random() * 0.02;
+        const tt = t + Math.random() * 0.03;
         const o = ctx.createOscillator();
         const g = ctx.createGain();
         o.type = "sine";
-        o.frequency.setValueAtTime((strong ? 120 : 95) + Math.random() * 30, tt);
-        o.frequency.exponentialRampToValueAtTime(38 + Math.random() * 10, tt + 0.07);
+        o.frequency.setValueAtTime((strong ? 125 : 100) + Math.random() * 40, tt);
+        o.frequency.exponentialRampToValueAtTime(40 + Math.random() * 10, tt + 0.07);
         g.gain.setValueAtTime(0.0001, tt);
-        g.gain.exponentialRampToValueAtTime((strong ? 0.75 : 0.60) / Math.sqrt(voices/2), tt + 0.004);
+        g.gain.exponentialRampToValueAtTime((strong ? 0.72 : 0.58) / Math.sqrt(voices/2), tt + 0.004);
         g.gain.exponentialRampToValueAtTime(0.0001, tt + 0.2);
         o.connect(g).connect(ctx.destination);
         o.start(tt); o.stop(tt + 0.22);
 
-        const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.07), ctx.sampleRate);
+        const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.08), ctx.sampleRate);
         const d = buf.getChannelData(0); for (let j = 0; j < d.length; j++) d[j] = Math.random() * 2 - 1;
         const n = ctx.createBufferSource(); n.buffer = buf;
-        const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 220 + Math.random() * 100;
-        const ng = ctx.createGain(); ng.gain.setValueAtTime(0.38 / Math.sqrt(voices/2), tt); ng.gain.exponentialRampToValueAtTime(0.0001, tt + 0.08);
-        n.connect(lp).connect(ng).connect(ctx.destination); n.start(tt); n.stop(tt + 0.09);
+        const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 240 + Math.random() * 140;
+        const ng = ctx.createGain(); ng.gain.setValueAtTime(0.34 / Math.sqrt(voices/2), tt); ng.gain.exponentialRampToValueAtTime(0.0001, tt + 0.09);
+        n.connect(lp).connect(ng).connect(ctx.destination); n.start(tt); n.stop(tt + 0.1);
       }
     }
     function clap(t) {
-      const voices = 12; // viele Klatscher / TSCHACK
+      const voices = 16; // viele Klatscher / TSCHACK (Menge)
       for (let i = 0; i < voices; i++) {
-        const tt = t + Math.random() * 0.025;
-        const len = 0.07 + Math.random() * 0.04;
+        const tt = t + Math.random() * 0.04;
+        const len = 0.06 + Math.random() * 0.05;
         const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * len), ctx.sampleRate);
         const d = buf.getChannelData(0);
         for (let j = 0; j < d.length; j++) d[j] = Math.random() * 2 - 1;
         const n = ctx.createBufferSource(); n.buffer = buf;
-        const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1800 + Math.random() * 1600; bp.Q.value = 0.7 + Math.random() * 0.6;
+        const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1700 + Math.random() * 1800; bp.Q.value = 0.7 + Math.random() * 0.7;
         const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 900;
         const g = ctx.createGain();
         g.gain.setValueAtTime(0.0001, tt);
-        g.gain.exponentialRampToValueAtTime(0.62 / Math.sqrt(voices/2), tt + 0.003);
+        g.gain.exponentialRampToValueAtTime(0.58 / Math.sqrt(voices/2), tt + 0.003);
         g.gain.exponentialRampToValueAtTime(0.0001, tt + len);
         n.connect(hp).connect(bp).connect(g).connect(ctx.destination);
         n.start(tt); n.stop(tt + len + 0.01);
@@ -4688,7 +4796,9 @@
       { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:5, name:"Jack Cat", label:"Jack Cat (Rock-Vibe)" },
       { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:7, name:"John CatLain", label:"John CatLain (Stirb langsam)" },
       { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:7, name:"Cat Gruber", label:"Cat Gruber (Gegenspieler)" },
-      { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:8, name:"Cat Sinatra", label:"Cat Sinatra (singt)" }
+      { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:8, name:"Cat Sinatra", label:"Cat Sinatra (singt)" },
+      { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:6, name:"Catdonna", label:"Catdonna (Pop)" },
+      { status:"normal", forcedAbility:null, goldCollar:false, clean:CLEAN[0], age:5, name:"Catney Spears", label:"Catney Spears (Pop)" }
     ];
   }
 

@@ -2144,6 +2144,12 @@
 
     const nameLower = (name || "").toLowerCase();
     const hasBoombox = acc.hand === "ghettoblaster" || (acc.extras || []).includes("ghettoblaster");
+    // Event-Overlays (nur Optik) – früh initialisieren, damit Spezialkatzen-Props ergänzen können
+    let eventBack = "";
+    let eventBodyFront = "";
+    let eventHeadBack = "";
+    let eventHeadFront = "";
+    let eventFront = "";
     const isNietzscheLook = nameLower.includes("nietzsche");
     const isQueenLook = nameLower.includes("the queen") || nameLower === "queen";
     const isErnoldLook = nameLower.includes("ernold") || nameLower.includes("arnold");
@@ -2634,12 +2640,7 @@
     const eyeClip = (ex) => `<ellipse cx="${ex}" cy="${eyeY}" rx="${eyeClipRX}" ry="${eyeClipRY}"/>`;
     const headPivotY = headCY + 0.82 * headR;
 
-    // --- Event-Overlays (nur Optik) ---
-    let eventBack = "";
-    let eventBodyFront = "";
-    let eventHeadBack = "";
-    let eventHeadFront = "";
-    let eventFront = "";
+    // --- Event-Overlays (nur Optik) --- (bereits oben initialisiert)
 
     if (event === "weihnachten") {
       const variant = eventVariant || "santa";

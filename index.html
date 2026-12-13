@@ -1140,11 +1140,14 @@
           </g>
         `;
       }
+      const pawFill = pattern === "socks" || pattern === "tuxedo" ? "#fffdfb" : light;
       return `
         <g class="paw paw-${side}">
-          <ellipse cx="${px}" cy="${pawY}" rx="${0.26 * bodyRX}" ry="${0.16 * bodyRY}" fill="${pattern === "socks" || pattern === "tuxedo" ? "#fffdfb" : light}"/>
-          <path d="M ${px - 0.08 * bodyRX} ${pawY + 0.04 * bodyRY} q 0.03 ${bodyRX * 0.05} 0.06 ${bodyRX * 0.01}" fill="none" stroke="rgba(90,70,90,.25)" stroke-width="1.6" stroke-linecap="round"/>
-          <path d="M ${px + 0.07 * bodyRX} ${pawY + 0.04 * bodyRY} q 0.03 ${bodyRX * 0.05} 0.06 -${bodyRX * 0.01}" fill="none" stroke="rgba(90,70,90,.25)" stroke-width="1.6" stroke-linecap="round"/>
+          <ellipse cx="${px}" cy="${pawY}" rx="${0.28 * bodyRX}" ry="${0.18 * bodyRY}" fill="${pawFill}" stroke="rgba(90,70,90,.18)" stroke-width="1.2"/>
+          <ellipse cx="${px - 0.12 * bodyRX}" cy="${pawY - 0.07 * bodyRY}" rx="${0.07 * bodyRX}" ry="${0.06 * bodyRY}" fill="${pawFill}" stroke="rgba(90,70,90,.15)" stroke-width="1"/>
+          <ellipse cx="${px}" cy="${pawY - 0.10 * bodyRY}" rx="${0.07 * bodyRX}" ry="${0.06 * bodyRY}" fill="${pawFill}" stroke="rgba(90,70,90,.15)" stroke-width="1"/>
+          <ellipse cx="${px + 0.12 * bodyRX}" cy="${pawY - 0.07 * bodyRY}" rx="${0.07 * bodyRX}" ry="${0.06 * bodyRY}" fill="${pawFill}" stroke="rgba(90,70,90,.15)" stroke-width="1"/>
+          <ellipse cx="${px}" cy="${pawY + 0.03 * bodyRY}" rx="${0.10 * bodyRX}" ry="${0.07 * bodyRY}" fill="rgba(255,190,200,.35)"/>
         </g>
       `;
     };
@@ -3681,7 +3684,7 @@
     if (isErnoldCat) {
       stats.ability = {
         id: "ernold",
-        name: "The Ernold",
+        name: "Cyborg-Modus",
         type: "special",
         mod: null,
         effect: "Terminator-Modus: +1 stärker bei allem (Tempo, Ausdauer, Stärke, Gewicht)."
@@ -3707,10 +3710,10 @@
     if (isDonCatleone) {
       stats.ability = {
         id: "don-catleone",
-        name: "Don Catleone",
+        name: "Dick und zäh",
         type: "special",
         mod: null,
-        effect: "Don Catleone: dick und zäh – viel Gewicht und hohe Ausdauer."
+        effect: "Viel Gewicht und hohe Ausdauer."
       };
       stats.bonus = { speed: 0, endurance: 0, strength: 0 };
       stats.gewicht = Math.max(stats.gewicht, 8.5 + Math.random() * 1.5); // dick

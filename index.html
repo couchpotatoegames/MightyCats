@@ -533,9 +533,9 @@
       <div style="min-width:0; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
         <span style="font-weight:800; color:#7a4a8a; font-size:.9rem;">Testmodus</span>
         <select id="testModeTab" style="padding:4px 6px; font-size:.75rem; border:1px solid #e6d7ea; border-radius:8px; background:#fff;">
+          <option value="namen">Spezialnamen</option>
           <option value="alle">Alle</option>
           <option value="kombis">Kombinationen</option>
-          <option value="namen">Spezialnamen</option>
         </select>
         <span id="testModeInfo" style="font-size:.75rem; color:#6f607a;">–</span>
       </div>
@@ -5060,10 +5060,10 @@
     let idx = 0;
 
     function activeCases() {
-      const v = tab ? tab.value : "kombis";
-      if (v === "namen") return nameCases;
-      if (v === "alle") return [...comboCases, ...nameCases];
-      return comboCases;
+      const v = tab ? tab.value : "namen";
+      if (v === "kombis") return comboCases;
+      if (v === "alle") return [...nameCases, ...comboCases];
+      return nameCases;
     }
 
     function renderCase() {
@@ -5095,9 +5095,13 @@
       if (info) info.textContent = `${n}/${total}: ${c.label}`;
     }
 
-    if (nextBtn) nextBtn.addEventListener("click", () => { idx = (idx + 1) % activeCases().length; renderCase(); });
-    if (tab) tab.addEventListener("change", () => { idx = 0; renderCase(); });
-    if (seasonToggle) seasonToggle.addEventListener("change", () => { renderCase(); });
+    if (nextBtn) nextBtn.onclick = () => {
+      const cases = activeCases();
+      idx = (idx + 1) % cases.length;
+      renderCase();
+    };
+    if (tab) tab.onchange = () => { idx = 0; renderCase(); };
+    if (seasonToggle) seasonToggle.onchange = () => { renderCase(); };
 
     renderCase();
   }

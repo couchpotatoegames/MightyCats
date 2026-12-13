@@ -2794,7 +2794,7 @@
     { id: "verfressen", name: "Verfressen", baseEffect: "Alle anderen Katzen verlieren", type: "special", mod: null, weight: 0.03 },
     { id: "stoffwechsel", name: "Guter Stoffwechsel", baseEffect: "Tempo +1 bis +3", type: "self", make: () => { const bonus = 1 + Math.floor(Math.random() * 3); return { mod: { speed: bonus }, effect: `Tempo +${bonus}` }; } },
     { id: "chaos-sprung", name: "Chaos-Sprung", baseEffect: "Stärke +2 oder Tempo +3 oder Ausdauer +1", type: "self", make: () => { const opts = [{ mod: { strength: 2 }, effect: "Stärke +2" }, { mod: { speed: 3 }, effect: "Tempo +3" }, { mod: { endurance: 1 }, effect: "Ausdauer +1" }]; return opts[Math.floor(Math.random() * opts.length)]; } },
-    { id: "weltraumkatze", name: "Weltraumkatze", baseEffect: "Entführung durch Weltraumkatze. Alle würfeln eine neue Katze.", type: "special", mod: null, weight: 2 }
+    { id: "weltraumkatze", name: "Weltraumkatze", baseEffect: "Entführung optional: Du kannst alle Katzen (auch deine) neu würfeln lassen – oder mit dieser Weltraumkatze spielen.", type: "special", mod: null, weight: 2 }
   ];
 
   function rollAbility(wesen, status, clean = null) {
@@ -3407,7 +3407,6 @@
 
     const weightNote = [];
     if (stats.zeroSpeed) weightNote.push("Gewicht blockiert das Tempo komplett");
-    if (stats.weightOnlyDefense) weightNote.push("nur Verteidigung, kein Angriff mit Gewicht");
     const weightVal = `<strong>${fmtKg(stats.gewicht)}</strong>${weightNote.length ? ` <span class="stat-note">(${weightNote.join(", ")})</span>` : ""}`;
     const weightPct = clamp((stats.gewicht / 12) * 100, 3, 100);
     const cleanKey = clean ? (clean.key || "sauber") : "sauber";
@@ -3443,12 +3442,12 @@
 
     const capped = !!(stats.weightOnlyDefense || stats.zeroSpeed);
     const tempoLink = capped ? `
-        <div class="tempo-link" title="Gewicht begrenzt Tempo">
+        <div class="tempo-link" title="Gewicht begrenzt Tempo. Gewicht nur Verteidigung.">
           <svg viewBox="0 0 20 18" width="16" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3 16 L3 6 C3 2 7 2 11 2"/>
             <polyline points="8.5,0.4 12.5,2.2 8.5,4"/>
           </svg>
-          <span>Gewicht begrenzt Tempo</span>
+          <span>Gewicht begrenzt Tempo. Gewicht nur Verteidigung.</span>
         </div>` : "";
 
     steckbrief.innerHTML = `

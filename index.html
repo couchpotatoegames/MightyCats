@@ -3030,7 +3030,8 @@
     const cleanLabel = base.clean.key === "sauber" ? "sauber" : base.clean.key;
 
     caption.innerHTML = `
-      <div><strong>${esc(base.name)}</strong> · ${ageText} · ${genderLabel} · ${esc(base.wesen)} · ${cleanLabel}</div>
+      <div class="cat-name"><strong>${esc(base.name)}</strong></div>
+      <div>${ageText} · ${genderLabel} · ${esc(base.wesen)} · ${cleanLabel}</div>
       <div class="sub">${visuals.pal.adj} Katze, ${patternLabel}, ${base.build.label} · ${yearsText} · zum Schnurren streicheln · zum Miauen anstupsen</div>
     `;
     if (catFact) catFact.textContent = fact;

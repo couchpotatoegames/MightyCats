@@ -3394,7 +3394,7 @@
       const calc = [];
       if (base != null) calc.push(`Basis ${base}`);
       if (statusTxt) calc.push(statusTxt);
-      if (bonus) calc.push(`SF=+${bonus}`);
+      if (bonus) calc.push(`+${bonus} SF`);
 
       const valText = `<strong>${fmtStat(value)}</strong>${calc.length ? ` <span class="stat-note">(${calc.join(", ")})</span>` : ""}`;
       const pct = clamp((value / barMax) * 100, 3, 100);

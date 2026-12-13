@@ -2352,7 +2352,7 @@
           <rect x="${cx + bodyRX*0.06}" y="${bodyCY + bodyRY*1.10}" width="${bodyRX*0.54}" height="${bodyRY*0.05}" rx="2" fill="#e3e3e3"/>
         </g>
       </g>`;
-      eventBack += `<g transform="translate(${cx - 150}, ${H - 118}) scale(0.9)" opacity="0.95">
+      eventBack += `<g transform="translate(${cx - 150}, ${340 - 118}) scale(0.9)" opacity="0.95">
         <!-- Spielzeug-DeLorean -->
         <path d="M10 28 L30 12 L92 10 L128 24 L132 40 L8 42 Z" fill="#c9ced3" stroke="#8f969d" stroke-width="1.8" stroke-linejoin="round"/>
         <path d="M34 14 L58 14 L54 28 L28 28 Z" fill="#dfe7ee" stroke="#9aa3ab" stroke-width="1"/>
@@ -2412,7 +2412,7 @@
         <circle cx="4" cy="-2" r="2.2" fill="#eef6ff" opacity="0.85"/>
         <circle cx="-4" cy="4" r="1.2" fill="#eef6ff" opacity="0.8"/>
       </g>`;
-      eventBack += `<g transform="translate(${cx - 185}, ${H - 132})" opacity="0.95">
+      eventBack += `<g transform="translate(${cx - 185}, ${340 - 132})" opacity="0.95">
         <!-- Billardtisch -->
         <rect x="0" y="28" width="150" height="54" rx="4" fill="#5a3a22" stroke="#3f2817" stroke-width="2"/>
         <rect x="10" y="36" width="130" height="38" rx="3" fill="#2f8a4e" stroke="#1f6a39" stroke-width="1.5"/>
@@ -3163,36 +3163,39 @@
       svgEl.classList.toggle("catson-dance", catson);
       svgEl.classList.toggle("queen-pose", queen);
     }
+    window.__mcLastBase = base;
+    window.__mcLastVisuals = visuals;
+    window.__mcAudioStartedFor = null;
     if (catson) {
-      try { playCatsonSound(); } catch (err) { /* Audio evtl. blockiert */ }
+      try { playCatsonSound(); if (ensureAudio().state === "running") window.__mcAudioStartedFor = base.name; } catch (err) { /* Audio evtl. blockiert */ }
       return; // Michael spielt nur seinen Sound
     }
     if (isQueenCat(base)) {
-      try { playQueenBeat(); } catch (err) { /* Audio evtl. blockiert */ }
+      try { playQueenBeat(); if (ensureAudio().state === "running") window.__mcAudioStartedFor = base.name; } catch (err) { /* Audio evtl. blockiert */ }
       return;
     }
     if (isCatStevens(base)) {
-      try { playCatStevensSound(); } catch (err) { /* Audio evtl. blockiert */ }
+      try { playCatStevensSound(); if (ensureAudio().state === "running") window.__mcAudioStartedFor = base.name; } catch (err) { /* Audio evtl. blockiert */ }
       return;
     }
     if (isJackCat(base)) {
-      try { playJackCatSound(); } catch (err) { /* Audio evtl. blockiert */ }
+      try { playJackCatSound(); if (ensureAudio().state === "running") window.__mcAudioStartedFor = base.name; } catch (err) { /* Audio evtl. blockiert */ }
       return;
     }
     if (isCatSinatra(base)) {
-      try { playSinatraSound(); } catch (err) { /* Audio evtl. blockiert */ }
+      try { playSinatraSound(); if (ensureAudio().state === "running") window.__mcAudioStartedFor = base.name; } catch (err) { /* Audio evtl. blockiert */ }
       return;
     }
     if (isCatdonna(base)) {
-      try { playCatdonnaSound(); } catch (err) { /* Audio evtl. blockiert */ }
+      try { playCatdonnaSound(); if (ensureAudio().state === "running") window.__mcAudioStartedFor = base.name; } catch (err) { /* Audio evtl. blockiert */ }
       return;
     }
     if (isCatneySpears(base)) {
-      try { playCatneySound(); } catch (err) { /* Audio evtl. blockiert */ }
+      try { playCatneySound(); if (ensureAudio().state === "running") window.__mcAudioStartedFor = base.name; } catch (err) { /* Audio evtl. blockiert */ }
       return;
     }
     if (isFalco(base)) {
-      try { playFalcoSound(); } catch (err) { /* Audio evtl. blockiert */ }
+      try { playFalcoSound(); if (ensureAudio().state === "running") window.__mcAudioStartedFor = base.name; } catch (err) { /* Audio evtl. blockiert */ }
       return;
     }
     if (hasGhettoblaster(visuals)) {
@@ -4977,6 +4980,25 @@
     }
   }
   syncDeviceTime();
+
+  document.addEventListener("pointerdown", () => {
+    try { ensureAudio(); } catch (e) {}
+    const base = window.__mcLastBase;
+    const visuals = window.__mcLastVisuals;
+    if (!base || window.__mcAudioStartedFor === base.name) return;
+    try {
+      if (isMichaelCatson(base)) { playCatsonSound(); window.__mcAudioStartedFor = base.name; return; }
+      if (isQueenCat(base)) { playQueenBeat(); window.__mcAudioStartedFor = base.name; return; }
+      if (isCatStevens(base)) { playCatStevensSound(); window.__mcAudioStartedFor = base.name; return; }
+      if (isJackCat(base)) { playJackCatSound(); window.__mcAudioStartedFor = base.name; return; }
+      if (isCatSinatra(base)) { playSinatraSound(); window.__mcAudioStartedFor = base.name; return; }
+      if (isCatdonna(base)) { playCatdonnaSound(); window.__mcAudioStartedFor = base.name; return; }
+      if (isCatneySpears(base)) { playCatneySound(); window.__mcAudioStartedFor = base.name; return; }
+      if (isFalco(base)) { playFalcoSound(); window.__mcAudioStartedFor = base.name; return; }
+      if (hasGhettoblaster(visuals)) { playHipHopBeat(); window.__mcAudioStartedFor = base.name; return; }
+      if (isSpaceCat(base, visuals)) { playSpaceSound(); window.__mcAudioStartedFor = base.name; return; }
+    } catch (e) {}
+  }, { passive: true });
 
   renderEditionBanner();
   loadUpdateStatus();

@@ -680,7 +680,7 @@
     const hash = new URLSearchParams((location.hash || "").replace(/^#/, ""));
     const token = params.get("t") || hash.get("t") || sessionStorage.getItem("mc_access_token") || "";
     const testParam = params.get("test") || hash.get("test") || "";
-    const isTestToken = isLoopback || token === TEST_MODE_TOKEN || testParam === "1" || sessionStorage.getItem("mc_test_mode") === "1";
+    const isTestToken = token === TEST_MODE_TOKEN || testParam === "1" || sessionStorage.getItem("mc_test_mode") === "1";
     if (!isLocal) {
       const gate = document.getElementById("gate");
       const wrap = document.getElementById("appWrap");

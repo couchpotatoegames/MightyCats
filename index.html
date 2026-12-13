@@ -2150,6 +2150,7 @@
     let eventHeadBack = "";
     let eventHeadFront = "";
     let eventFront = "";
+    let roomBack = "";
     const isNietzscheLook = nameLower.includes("nietzsche");
     const isQueenLook = nameLower.includes("the queen") || nameLower === "queen";
     const isErnoldLook = nameLower.includes("ernold") || nameLower.includes("arnold");
@@ -2359,7 +2360,7 @@
           <rect x="${cx + bodyRX*0.06}" y="${bodyCY + bodyRY*1.10}" width="${bodyRX*0.54}" height="${bodyRY*0.05}" rx="2" fill="#e3e3e3"/>
         </g>
       </g>`;
-      eventBack += `<g transform="translate(${cx - 150}, ${340 - 118}) scale(0.9)" opacity="0.95">
+      roomBack += `<g transform="translate(${cx - 150}, ${340 - 118}) scale(0.9)" opacity="0.95">
         <!-- Spielzeug-DeLorean -->
         <path d="M10 28 L30 12 L92 10 L128 24 L132 40 L8 42 Z" fill="#c9ced3" stroke="#8f969d" stroke-width="1.8" stroke-linejoin="round"/>
         <path d="M34 14 L58 14 L54 28 L28 28 Z" fill="#dfe7ee" stroke="#9aa3ab" stroke-width="1"/>
@@ -2419,7 +2420,7 @@
         <circle cx="4" cy="-2" r="2.2" fill="#eef6ff" opacity="0.85"/>
         <circle cx="-4" cy="4" r="1.2" fill="#eef6ff" opacity="0.8"/>
       </g>`;
-      eventBack += `<g transform="translate(${cx - 185}, ${340 - 132})" opacity="0.95">
+      roomBack += `<g transform="translate(${cx - 185}, ${340 - 132})" opacity="0.95">
         <!-- Billardtisch -->
         <rect x="0" y="28" width="150" height="54" rx="4" fill="#5a3a22" stroke="#3f2817" stroke-width="2"/>
         <rect x="10" y="36" width="130" height="38" rx="3" fill="#2f8a4e" stroke="#1f6a39" stroke-width="1.5"/>
@@ -2824,6 +2825,7 @@
   </defs>
 
   ${backgroundLayer}
+  ${roomBack}
   <ellipse cx="160" cy="${bodyCY + bodyRY + 4}" rx="${Math.max(28, 0.60 * bodyRX + 7)}" ry="7" fill="#a98cbb" opacity=".22"/>
 
   <g class="cat">

@@ -63,13 +63,13 @@
       <div class="grid">
         <div class="opt">
           <div class="tag">Variante A – direkt am Pi (empfohlen)</div>
-          <p><b>Eigenes MightyCats-WLAN</b> (funktioniert überall, auch ohne Heimnetz):</p>
+          <p><b>CouchPotato-Setup-WLAN</b> (funktioniert überall, auch ohne Heimnetz):</p>
           <ol>
             <li>Am Handy/Tablet WLAN öffnen und verbinden mit:<br>
-              <b>Name:</b> <code>MightyCats</code><br>
+              <b>Name:</b> <code>CouchPotato</code><br>
               <b>Passwort:</b> <code>miaumiau</code></li>
             <li>Browser öffnen und diese Adresse eingeben:<br>
-              <b><a href="http://mightycats/">http://mightycats/</a></b><br>
+              <b><a href="http://couchpotato/">http://couchpotato/</a></b><br>
               <span class="small">(falls das nicht klappt: <a href="http://10.10.0.1/">http://10.10.0.1/</a>)</span></li>
           </ol>
           <p class="small">Tipp: Du kannst auch den QR-Code auf der <a href="qr.html">QR-Seite</a> scannen.</p>
@@ -80,7 +80,7 @@
           <ol>
             <li>Pi mit dem Router verbinden (LAN-Kabel) und einschalten.</li>
             <li>Im Browser öffnen:<br>
-              <b><a href="http://mightycats.local/">http://mightycats.local/</a></b></li>
+              <b><a href="http://couchpotato.local/">http://couchpotato.local/</a></b></li>
           </ol>
           <p class="small">Funktioniert, wenn dein Gerät mDNS unterstützt (die meisten Handys/Computer).</p>
         </div>
@@ -199,19 +199,13 @@
     </div>
 
     <div class="card device-only" id="update">
-      <h2>Update einspielen (App)</h2>
-      <p>Updates bringen neue Funktionen für die App. Dafür gibt es in der App eine <b>feste Update-Adresse</b>.</p>
-      <div class="warn">
-        <b>Wichtig:</b> Im MightyCats-WLAN hat der Pi selbst kein Internet. Lade das Update-Paket deshalb zuerst auf dein Handy herunter (mit mobilem Internet oder im normalen WLAN) – und verbinde dich danach mit MightyCats zum Einspielen.
-      </div>
+      <h2>App aktualisieren</h2>
+      <p>Updates installierst du im <b>CouchPotato-Launcher</b> unter <code>http://couchpotato.local/</code>. Dort stehen die Apps mit ihren Versionen.</p>
       <ol>
-        <li>In der App nach unten zu <b>„Info &amp; Update“</b> gehen (oder <a href="./#update">hier öffnen</a>).</li>
-        <li>Die <b>Update-URL</b> am Handy öffnen und das Update-Paket (<code>.zip</code>) herunterladen.</li>
-        <li>Handy mit <b>MightyCats</b> verbinden (WLAN <code>MightyCats</code> oder Heimnetz) und die App öffnen.</li>
-        <li>Bei <b>„Info &amp; Update“</b> auf <b>„Paket auswählen“</b> tippen, die heruntergeladene <code>.zip</code>-Datei wählen und dann <b>„Update einspielen“</b>.</li>
-        <li>MightyCats startet kurz neu – fertig. Die Version wird angezeigt.</li>
+        <li>Im Launcher bei <b>MightyCats</b> auf <b>„Update“</b> tippen (die App hat eine feste Update-URL), oder ein neues <code>.zip</code> über <b>„App installieren (ZIP)“</b> hochladen.</li>
+        <li>Danach die App direkt aus dem Launcher starten.</li>
       </ol>
-      <p class="small">Falls etwas schiefgeht: <b>„Vorherige Version“</b> stellt das letzte Update wieder her. <b>„Werkversion“</b> startet die originale App-Version vom Gerät. Deine Katzendaten bleiben erhalten.</p>
+      <p class="small">Falls eine Version nicht funktioniert: Im Launcher auf <b>„Rollback“</b> tippen. Die vorherige Version wird wieder aktiviert.</p>
     </div>
 
     <div class="card device-only" id="strom">
@@ -221,17 +215,17 @@
       </div>
       <ul>
         <li>Standard-Zugang (nur für Bastler, im lokalen Netz): Benutzer <code>pi</code>, Passwort <code>raspberry</code>. Bitte im eigenen Netz bei Bedarf ändern.</li>
-        <li>Ein <b>System-Update</b> (großes Pi-Image) wird per neuer SD-Karte/Neuflash gemacht. Dabei vorher Daten sichern (Ordner <code>/var/lib/mightycats</code>).</li>
+        <li>Ein <b>System-Update</b> (großes Pi-Image) wird per neuer SD-Karte/Neuflash gemacht. App-Daten und WLAN liegen unter <code>/var/lib/couchpotato</code>.</li>
       </ul>
     </div>
 
     <div class="card device-only" id="hilfe">
       <h2>Wenn etwas nicht klappt</h2>
       <ul>
-        <li><b>MightyCats-WLAN nicht sichtbar?</b> Kurz warten (Pi braucht einen Moment zum Start). Steckt das Gerät richtig am Strom?</li>
-        <li><b>Seite lädt nicht?</b> Im MightyCats-WLAN direkt <a href="http://10.10.0.1/">http://10.10.0.1/</a> probieren. Im Heimnetz <a href="http://mightycats.local/">http://mightycats.local/</a>.</li>
-        <li><b>Update klappt nicht im MightyCats-WLAN?</b> Das Paket muss vorher aufs Handy geladen werden (der Pi hat dort kein Internet).</li>
-        <li><b>QR-Code passt nicht?</b> Auf der <a href="qr.html">QR-Seite</a> gibt es beide Varianten (MightyCats-WLAN und Heimnetz).</li>
+        <li><b>CouchPotato-WLAN nicht sichtbar?</b> Kurz warten (Pi braucht einen Moment zum Start). Steckt das Gerät richtig am Strom?</li>
+        <li><b>Seite lädt nicht?</b> Im Setup-WLAN direkt <a href="http://10.10.0.1/">http://10.10.0.1/</a> probieren. Im Heimnetz <a href="http://couchpotato.local/">http://couchpotato.local/</a>.</li>
+        <li><b>Update klappt nicht im Setup-WLAN?</b> Das Paket zuerst aufs Handy laden und im Launcher hochladen (der Pi hat im Setup-WLAN kein Internet).</li>
+        <li><b>QR-Code passt nicht?</b> Auf der <a href="qr.html">QR-Seite</a> stehen die Zugangsvarianten.</li>
       </ul>
       <p class="small">MightyCats läuft lokal auf deinem Gerät – es werden keine Konten benötigt.</p>
     </div>

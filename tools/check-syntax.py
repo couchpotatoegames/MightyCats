@@ -113,7 +113,7 @@ while i < n:
 
     if mode == "blockcomment":
         if c == "*" and i + 1 < n and code[i + 1] == "/":
-            modes.pop(); modes.pop(); i += 2; continue
+            modes.pop(); i += 2; continue
         i += 1; continue
 
     if mode == "regex":

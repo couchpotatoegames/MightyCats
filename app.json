@@ -1,0 +1,10 @@
+{
+  "id": "mightycats",
+  "name": "MightyCats",
+  "version": "0.2.3",
+  "type": "web-static",
+  "entry": "index.html",
+  "description": "Katzen-Generator und Karten-Spiel. Runden, Kämpfe und Sätze direkt im Spiel.",
+  "update_url": "https://github.com/couchpotatoegames/MightyCats/releases/latest/download/mightycats-app.zip",
+  "icon": ""
+}

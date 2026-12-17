@@ -507,6 +507,11 @@
     body.test-mode-active .stage.game-mode .card-info { padding: 6px 8px 6px; }
     body.test-mode-active .stage.game-mode .caption { font-size: .82rem; }
     body.test-mode-active .stage.game-mode .stat { font-size: .68rem; }
+  /* Größere Tap-Flächen auf dem Smartphone – nur Darstellung, keine Spiellogik. */
+  @media (max-width:520px){
+    .game-mode-btn{min-height:44px;padding:6px 12px}
+    .menu-btn,.hint-toggle{min-height:44px;display:inline-flex;align-items:center}
+  }
 </style>
 </head>
 <body>
@@ -524,6 +529,7 @@
     <nav class="top-menu" aria-label="Hauptmenü">
       <a class="qr-link" href="anleitung.html">Anleitung</a>
       <a class="qr-link" href="qr.html">QR-Codes zum Teilen</a>
+      <a class="qr-link" id="adminWifiLink" href="/admin/wifi.html">WLAN einrichten</a>
       <button type="button" class="qr-link menu-btn" id="updateLink" aria-expanded="false" aria-controls="updateCard" hidden>Info &amp; Update</button>
     </nav>
   </header>
@@ -629,7 +635,7 @@
       <div class="toolbar" id="toolbar" hidden></div>
       <div class="cat-fact" id="catFact" aria-live="polite"></div>
 
-      <div class="info-card" id="updateCard">
+      <div class="info-card" id="updateCard" hidden>
         <h3>Info &amp; Update</h3>
         <div class="info-row"><b>Version:</b> <span id="updVersion">–</span> <span id="updSource" style="color:#8a7c93"></span></div>
         <div class="info-row"><b>Update-Paket laden (auf dem Handy):</b><br><a id="updUrlLink" href="#" target="_blank" rel="noopener">–</a></div>
@@ -4879,9 +4885,10 @@
   }
 
   async function loadUpdateStatus() {
-    if (!updVersion) return;
+    if (!updVersion) return null;
     try {
       const r = await fetch("/api/update/status", { cache: "no-store" });
+      if (!r.ok) throw new Error("no update api");
       const s = await r.json();
       updVersion.textContent = s.version || "unbekannt";
       updSource.textContent = s.source === "update" ? "(Update aktiv" + (s.current_release ? ": " + s.current_release : "") + ")" : "(Werkversion)";
@@ -4889,19 +4896,21 @@
       updUrlLink.textContent = url;
       updUrlLink.href = url;
       if (!s.data_available) {
-        setUpdStatus("Hinweis: Datenbereich nicht beschreibbar (" + (s.data_error || "unbekannt") + "). Einspielen nur möglich, wenn die Datenpartition gemountet ist.", "err");
+        setUpdStatus("Hinweis: Datenbereich nicht beschreibbar (" + (s.data_error || "unbekannt") + ").", "err");
       } else {
         setUpdStatus(s.has_previous ? "Vorherige Version verfügbar: " + s.previous_release : "Bereit.", "ok");
       }
       const updateLinkBtn = document.getElementById("updateLink");
-      if (updateLinkBtn) updateLinkBtn.hidden = false; // nur auf dem echten Gerät anzeigen
+      if (updateLinkBtn) updateLinkBtn.hidden = false;
+      const card = document.getElementById("updateCard");
+      if (card) card.hidden = false;
       return s;
     } catch (e) {
-      // Kein Update-Backend (z. B. statisches Public-Hosting): Update-UI ausblenden.
+      // App-only mode (CouchPotato launcher / static hosting): hide device update UI.
       const updateLinkBtn = document.getElementById("updateLink");
       if (updateLinkBtn) updateLinkBtn.hidden = true;
       const updateCardEl = document.getElementById("updateCard");
-      if (updateCardEl) updateCardEl.classList.remove("open");
+      if (updateCardEl) { updateCardEl.hidden = true; updateCardEl.classList.remove("open"); }
       return null;
     }
   }
@@ -4975,6 +4984,21 @@
   }
   if (updateLink) updateLink.addEventListener("click", (e) => { e.preventDefault(); toggleUpdatePanel(); });
 
+  async function detectPlatformAdmin() {
+    const link = document.getElementById("adminWifiLink");
+    if (!link) return;
+    try {
+      const r = await fetch("/api/status", { cache: "no-store" });
+      if (!r.ok) throw new Error("no platform api");
+      const data = await r.json();
+      if (!data || !data.ok) throw new Error("no platform api");
+      link.hidden = false;
+    } catch (e) {
+      // Reines App/Static-Hosting: kein Plattform-Admin vorhanden.
+      link.hidden = true;
+    }
+  }
+
   async function syncDeviceTime() {
     try {
       await fetch("/api/time", {
@@ -4983,9 +5007,10 @@
         body: JSON.stringify({ epoch_ms: Date.now(), tz_offset_min: -new Date().getTimezoneOffset() })
       });
     } catch (e) {
-      // nur auf MightyCats-Pi relevant
+      // nur auf CouchPotato/Pi relevant; im App-only/Static-Modus ignorieren
     }
   }
+  // Optional: nur versuchen, wenn die Plattform-API vermutlich da ist (kein Fehler-Spam nötig)
   syncDeviceTime();
 
   document.addEventListener("pointerdown", () => {
@@ -5009,6 +5034,7 @@
 
   renderEditionBanner();
   loadUpdateStatus();
+  detectPlatformAdmin();
 
   // ---------- Testmodus ----------
   function buildTestCombos() {

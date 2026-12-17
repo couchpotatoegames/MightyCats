@@ -128,10 +128,22 @@ Für ein anderes Ziel (z. B. die LAN-IP) einfach `url` austauschen und
   - „[NoTrip.ogg](https://commons.wikimedia.org/wiki/File:NoTrip.ogg)“ von Heismark, Public Domain
   - „[Weibliche Britisch Kurzhaar will Futter C1277 MIAUEN.wav](https://commons.wikimedia.org/wiki/File:Weibliche_Britisch_Kurzhaar_will_Futter_C1277_MIAUEN.wav)“ von PantheraLeo1359531, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)
 
-## Deployment (Raspberry Pi, lokal)
+## CouchPotatoGameMachine-App
 
-- Host: `pi@192.168.178.24` (Standard-Login)
-- Pfad: `/home/pi/katzen-generator`
-- Server: läuft über `python3 /home/pi/katzen-generator/serve_dual.py` (Port `8000`, Arbeitsverzeichnis im Projektordner)
-- URL im LAN: `http://192.168.178.24:8000/`
-- Update: geänderte Dateien (mind. `index.html`, ggf. `tools/`) per `scp` in den Projektordner kopieren; bei laufendem Server sind Änderungen sofort verfügbar.
+Dieses Repository ist jetzt **nur noch die App**. Gerät, WLAN, Installer und Updates
+liefert die Plattform [`CouchPotatoGameMachine`](https://github.com/couchpotatoegames/CouchPotatoGameMachine).
+
+```bash
+make package
+# erzeugt dist/mightycats-app.zip
+```
+
+Installiere das ZIP im CouchPotato-Launcher (`http://couchpotato.local/`) unter
+„App installieren (ZIP)“ oder per URL. Danach startet die App unter
+`http://couchpotato.local/apps/mightycats/`.
+
+Die Spiel-Logik – insbesondere Spielmodus und Runden/Sätze/Fights – bleibt
+unverändert in `index.html`; es gibt keinen App-spezifischen Server und keinen
+eigenen Port. Alte Geräteinstallationen (`serve_dual.py`, `deploy/`, `wifi.html`)
+gehören zur alten MightyCats-Plattform und werden durch ein sauberes
+CouchPotato-Image ersetzt.

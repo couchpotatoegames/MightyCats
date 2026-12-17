@@ -4,7 +4,7 @@
   "version": "0.2.3",
   "type": "web-static",
   "entry": "index.html",
-  "description": "Katzen-Generator und Karten-Spiel. Runden, Kämpfe und Sätze direkt im Spiel.",
+  "description": "Kämpfe mit lustigen Katzen gegeneinander. 3-6 Spieler empfohlen.",
   "update_url": "https://github.com/couchpotatoegames/MightyCats/releases/latest/download/mightycats-app.zip",
-  "icon": ""
+  "icon": "🐱"
 }

@@ -665,10 +665,11 @@
       host.endsWith(".local");
     const params = new URLSearchParams(location.search);
     const hash = new URLSearchParams((location.hash || "").replace(/^#/, ""));
-    const token = params.get("t") || hash.get("t") || sessionStorage.getItem("mc_access_token") || "";
+    const token = params.get("t") || hash.get("t") || "";
     const testParam = params.get("test") || hash.get("test") || "";
     const isTestToken = token === TEST_MODE_TOKEN || testParam === "1" || sessionStorage.getItem("mc_test_mode") === "1";
     if (!isLocal) {
+      try { sessionStorage.removeItem("mc_access_token"); } catch (e) {}
       const gate = document.getElementById("gate");
       const wrap = document.getElementById("appWrap");
       const msg = document.getElementById("gateMsg");
@@ -687,7 +688,7 @@
         if (gate) gate.style.display = "block";
         throw new Error("MightyCats: mobile only");
       }
-      if (token) sessionStorage.setItem("mc_access_token", token);
+      // Kein Speichern des Tokens: Reload soll nicht ohne QR/Token funktionieren.
       const qrLink = document.querySelector('a[href="qr.html"]');
       if (qrLink) qrLink.style.display = "none";
     }
@@ -695,7 +696,7 @@
       TEST_MODE.enabled = true;
       sessionStorage.setItem("mc_test_mode", "1");
     }
-    // Token/Test-Param aus der Adresszeile entfernen (bleibt in Session)
+    // Token/Test-Param aus der Adresszeile entfernen (Reload ohne QR damit ungültig)
     if (params.has("t") || hash.has("t") || params.has("test") || hash.has("test")) {
       const clean = new URL(location.href);
       clean.searchParams.delete("t");

@@ -528,9 +528,6 @@
     <div id="editionBanner" class="edition-banner" aria-live="polite"></div>
     <nav class="top-menu" aria-label="Hauptmenü">
       <a class="qr-link" href="anleitung.html">Anleitung</a>
-      <a class="qr-link" href="qr.html">QR-Codes zum Teilen</a>
-      <a class="qr-link" id="adminWifiLink" href="/admin/wifi.html">WLAN einrichten</a>
-      <button type="button" class="qr-link menu-btn" id="updateLink" aria-expanded="false" aria-controls="updateCard" hidden>Info &amp; Update</button>
     </nav>
   </header>
 
@@ -635,24 +632,7 @@
       <div class="toolbar" id="toolbar" hidden></div>
       <div class="cat-fact" id="catFact" aria-live="polite"></div>
 
-      <div class="info-card" id="updateCard" hidden>
-        <h3>Info &amp; Update</h3>
-        <div class="info-row"><b>Version:</b> <span id="updVersion">–</span> <span id="updSource" style="color:#8a7c93"></span></div>
-        <div class="info-row"><b>Update-Paket laden (auf dem Handy):</b><br><a id="updUrlLink" href="#" target="_blank" rel="noopener">–</a></div>
-        <div class="info-row" style="color:#8a7c93;font-size:.76rem">So geht's: 1) Link am Handy öffnen &amp; Paket herunterladen. 2) Mit MightyCats verbinden. 3) Hier die Datei auswählen &amp; einspielen. (Im MightyCats-WLAN hat der Pi kein Internet – deshalb vorher laden.)</div>
-        <div class="update-actions">
-          <label class="file-label">Paket auswählen
-            <input type="file" id="updFile" accept=".zip,application/zip">
-          </label>
-          <button type="button" class="btn-small" id="updInstallBtn" disabled>Update einspielen</button>
-        </div>
-        <div class="update-actions">
-          <button type="button" class="btn-small ghost" id="updRollbackBtn">Vorherige Version</button>
-          <button type="button" class="btn-small ghost" id="updFactoryBtn">Werkversion</button>
-          <button type="button" class="btn-small ghost" id="updRefreshBtn">Status aktualisieren</button>
-        </div>
-        <div class="update-status" id="updStatus"></div>
-      </div>
+
     </section>
   </div>
 </div>
@@ -4866,152 +4846,6 @@
     });
     setGameModeUI(isGameMode(), false);
   }
-
-  // --- Update / Info ---
-  const updVersion = $("#updVersion");
-  const updSource = $("#updSource");
-  const updUrlLink = $("#updUrlLink");
-  const updFile = $("#updFile");
-  const updInstallBtn = $("#updInstallBtn");
-  const updRollbackBtn = $("#updRollbackBtn");
-  const updFactoryBtn = $("#updFactoryBtn");
-  const updRefreshBtn = $("#updRefreshBtn");
-  const updStatus = $("#updStatus");
-
-  function setUpdStatus(msg, kind) {
-    if (!updStatus) return;
-    updStatus.textContent = msg || "";
-    updStatus.className = "update-status" + (kind ? " " + kind : "");
-  }
-
-  async function loadUpdateStatus() {
-    if (!updVersion) return null;
-    try {
-      const r = await fetch("/api/update/status", { cache: "no-store" });
-      if (!r.ok) throw new Error("no update api");
-      const s = await r.json();
-      updVersion.textContent = s.version || "unbekannt";
-      updSource.textContent = s.source === "update" ? "(Update aktiv" + (s.current_release ? ": " + s.current_release : "") + ")" : "(Werkversion)";
-      const url = s.update_url || "#";
-      updUrlLink.textContent = url;
-      updUrlLink.href = url;
-      if (!s.data_available) {
-        setUpdStatus("Hinweis: Datenbereich nicht beschreibbar (" + (s.data_error || "unbekannt") + ").", "err");
-      } else {
-        setUpdStatus(s.has_previous ? "Vorherige Version verfügbar: " + s.previous_release : "Bereit.", "ok");
-      }
-      const updateLinkBtn = document.getElementById("updateLink");
-      if (updateLinkBtn) updateLinkBtn.hidden = false;
-      const card = document.getElementById("updateCard");
-      if (card) card.hidden = false;
-      return s;
-    } catch (e) {
-      // App-only mode (CouchPotato launcher / static hosting): hide device update UI.
-      const updateLinkBtn = document.getElementById("updateLink");
-      if (updateLinkBtn) updateLinkBtn.hidden = true;
-      const updateCardEl = document.getElementById("updateCard");
-      if (updateCardEl) { updateCardEl.hidden = true; updateCardEl.classList.remove("open"); }
-      return null;
-    }
-  }
-
-  function refreshInstallEnabled() {
-    if (!updInstallBtn || !updFile) return;
-    updInstallBtn.disabled = !(updFile.files && updFile.files[0]);
-  }
-  if (updFile) updFile.addEventListener("change", refreshInstallEnabled);
-
-  async function postUpdate(url, body, btn) {
-    const buttons = [updInstallBtn, updRollbackBtn, updFactoryBtn, updRefreshBtn].filter(Boolean);
-    buttons.forEach(b => b.disabled = true);
-    const orig = btn ? btn.textContent : "";
-    if (btn) btn.textContent = "Bitte warten...";
-    try {
-      const opts = { method: "POST" };
-      if (body !== undefined) {
-        opts.headers = { "Content-Type": "application/octet-stream" };
-        opts.body = body;
-      }
-      const r = await fetch(url, opts);
-      const s = await r.json().catch(() => ({ ok: false, error: "Ungültige Antwort" }));
-      if (!r.ok || !s.ok) throw new Error(s.error || ("Fehler " + r.status));
-      setUpdStatus(s.message || "Fertig. Neustart...", "ok");
-      if (s.restart) {
-        setTimeout(() => { location.reload(); }, 4000);
-      } else {
-        await loadUpdateStatus();
-      }
-    } catch (e) {
-      setUpdStatus("Fehler: " + (e && e.message ? e.message : e), "err");
-    } finally {
-      buttons.forEach(b => { b.disabled = false; });
-      if (updInstallBtn) updInstallBtn.textContent = "Update einspielen";
-      if (updRollbackBtn) updRollbackBtn.textContent = "Vorherige Version";
-      if (updFactoryBtn) updFactoryBtn.textContent = "Werkversion";
-      if (updRefreshBtn) updRefreshBtn.textContent = "Status aktualisieren";
-      refreshInstallEnabled();
-    }
-  }
-
-  if (updInstallBtn) updInstallBtn.addEventListener("click", async () => {
-    const f = updFile && updFile.files && updFile.files[0];
-    if (!f) { setUpdStatus("Bitte zuerst eine Update-Datei (.zip) auswählen.", "err"); return; }
-    if (!confirm("Update '" + f.name + "' jetzt einspielen?")) return;
-    setUpdStatus("Lade Paket hoch und prüfe...", "");
-    await postUpdate("/api/update/apply", f, updInstallBtn);
-  });
-  if (updRollbackBtn) updRollbackBtn.addEventListener("click", async () => {
-    if (!confirm("Vorherige Version wiederherstellen?")) return;
-    await postUpdate("/api/update/rollback", undefined, updRollbackBtn);
-  });
-  if (updFactoryBtn) updFactoryBtn.addEventListener("click", async () => {
-    if (!confirm("Auf Werkversion zurücksetzen? (Eigene Katzendaten bleiben erhalten)")) return;
-    await postUpdate("/api/update/factory", undefined, updFactoryBtn);
-  });
-  if (updRefreshBtn) updRefreshBtn.addEventListener("click", loadUpdateStatus);
-  const updateLink = $("#updateLink");
-  const updateCard = $("#updateCard");
-  function closeUpdatePanel() {
-    if (updateCard) updateCard.classList.remove("open");
-    if (updateLink) updateLink.setAttribute("aria-expanded", "false");
-  }
-  function toggleUpdatePanel() {
-    if (!updateCard) return;
-    const willOpen = !updateCard.classList.contains("open");
-    updateCard.classList.toggle("open", willOpen);
-    if (updateLink) updateLink.setAttribute("aria-expanded", willOpen ? "true" : "false");
-    if (willOpen) { loadUpdateStatus(); updateCard.scrollIntoView({behavior:"smooth", block:"center"}); }
-  }
-  if (updateLink) updateLink.addEventListener("click", (e) => { e.preventDefault(); toggleUpdatePanel(); });
-
-  async function detectPlatformAdmin() {
-    const link = document.getElementById("adminWifiLink");
-    if (!link) return;
-    try {
-      const r = await fetch("/api/status", { cache: "no-store" });
-      if (!r.ok) throw new Error("no platform api");
-      const data = await r.json();
-      if (!data || !data.ok) throw new Error("no platform api");
-      link.hidden = false;
-    } catch (e) {
-      // Reines App/Static-Hosting: kein Plattform-Admin vorhanden.
-      link.hidden = true;
-    }
-  }
-
-  async function syncDeviceTime() {
-    try {
-      await fetch("/api/time", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ epoch_ms: Date.now(), tz_offset_min: -new Date().getTimezoneOffset() })
-      });
-    } catch (e) {
-      // nur auf CouchPotato/Pi relevant; im App-only/Static-Modus ignorieren
-    }
-  }
-  // Optional: nur versuchen, wenn die Plattform-API vermutlich da ist (kein Fehler-Spam nötig)
-  syncDeviceTime();
 
   document.addEventListener("pointerdown", () => {
     try { ensureAudio(); } catch (e) {}

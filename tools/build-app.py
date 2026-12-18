@@ -15,23 +15,7 @@ INCLUDE_FILES = (
     "app.json",
     "index.html",
     "anleitung.html",
-    "qr.html",
     "VERSION",
-    "qr-ap-url.png",
-    "qr-ap-url.svg",
-    "qr-lan-url.png",
-    "qr-lan-url.svg",
-    "qr-wifi.png",
-    "qr-wifi.svg",
-    "wifi-qr.png",
-    "qr-local-ip.png",
-    "qr-public-auth.png",
-    "qr-win-lan-ip.png",
-    "qr-wsl-ip.png",
-    "qr-code.png",
-    "qr-code.svg",
-    "qr-test.png",
-    "qr-test.svg",
 )
 INCLUDE_DIRS = ("sounds", "docs")
 SKIP_DIRS = {"__pycache__", "dist", "out", ".git", ".opencode"}

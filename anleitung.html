@@ -29,7 +29,6 @@
     .btn{display:inline-block;background:linear-gradient(120deg,#ff7fa8,#ffa470);color:#fff;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:12px}
     .btn.ghost{background:#fff;color:#6d5d78;border:2px solid #ffe3ee}
     .small{font-size:.88rem;color:#7a6d84}
-    /* Status-Barren */
     .bars{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin:10px 0}
     .bar-card{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:120px}
     .bar-plaque{width:120px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.78rem;letter-spacing:.4px;box-shadow:0 6px 14px -8px rgba(0,0,0,.35), inset 0 2px 3px rgba(255,255,255,.7), inset 0 -4px 8px rgba(0,0,0,.12);position:relative}
@@ -41,49 +40,15 @@
     @media(min-width:560px){.stat-list{grid-template-columns:1fr 1fr}}
     .stat-pill{background:#fffaf7;border:1px solid #f0e2da;border-radius:10px;padding:8px 10px}
     .stat-pill b{color:#5b4966}
-    body.mode-online .device-only{display:none !important}
-    body.mode-device .online-only{display:none !important}
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="card">
       <h1><span style="color:#ff6f95;">MightyCats</span> <svg style="width:1em;height:1em;vertical-align:-0.1em;display:inline-block" viewBox="0 0 24 24" aria-hidden="true"><g fill="#ff8fb1"><ellipse cx="7.2" cy="7.8" rx="2.5" ry="3"/><ellipse cx="12" cy="6.2" rx="2.6" ry="3.2"/><ellipse cx="16.8" cy="7.8" rx="2.5" ry="3"/><ellipse cx="4.4" cy="13" rx="2" ry="2.4" transform="rotate(-28 4.4 13)"/><ellipse cx="19.6" cy="13" rx="2" ry="2.4" transform="rotate(28 19.6 13)"/><path d="M12 11.2c3.3 0 5.9 2.4 5.9 5.1 0 2.2-1.6 3.4-3.6 3.4-.9 0-1.6-.3-2.3-.3-.7 0-1.4.3-2.3.3-2 0-3.6-1.2-3.6-3.4 0-2.7 2.6-5.1 5.9-5.1z"/></g></svg> <span style="font-size:.7em;color:#8a7a96;font-weight:700;">Anleitung</span></h1>
-      <p class="big device-only">MightyCats ist ein kleiner Katzen-Generator auf einem Raspberry Pi. Du verbindest dich mit dem Pi und kannst im Browser lustige Katzen erzeugen – ganz ohne Internet.</p>
-      <p class="big online-only">MightyCats ist ein Katzen-Generator im Browser. Erzeuge lustige Katzen, vergleiche Werte und spiele das Trumpf-Spiel – am besten auf dem Smartphone.</p>
+      <p class="big">MightyCats ist ein Katzen-Generator im Browser. Erzeuge lustige Katzen, vergleiche Werte und spiele das Trumpf-Spiel – am besten auf dem Smartphone.</p>
       <div class="toplinks">
         <a class="btn" href="./">Zum Spiel</a>
-        <a class="btn ghost device-only" href="qr.html">QR-Codes</a>
-      </div>
-    </div>
-
-    <div class="card device-only" id="verbinden">
-      <h2>Verbinden</h2>
-      <p>Es gibt zwei Wege. Wähle den, der für dich passt:</p>
-      <div class="grid">
-        <div class="opt">
-          <div class="tag">Variante A – direkt am Pi (empfohlen)</div>
-          <p><b>CouchPotato-Setup-WLAN</b> (funktioniert überall, auch ohne Heimnetz):</p>
-          <ol>
-            <li>Am Handy/Tablet WLAN öffnen und verbinden mit:<br>
-              <b>Name:</b> <code>CouchPotato</code><br>
-              <b>Passwort:</b> <code>miaumiau</code></li>
-            <li>Browser öffnen und diese Adresse eingeben:<br>
-              <b><a href="http://couchpotato/">http://couchpotato/</a></b><br>
-              <span class="small">(falls das nicht klappt: <a href="http://10.10.0.1/">http://10.10.0.1/</a>)</span></li>
-          </ol>
-          <p class="small">Tipp: Du kannst auch den QR-Code auf der <a href="qr.html">QR-Seite</a> scannen.</p>
-        </div>
-        <div class="opt">
-          <div class="tag">Variante B – im Heimnetz</div>
-          <p><b>Pi per LAN-Kabel am Router</b> (Handy ist im normalen WLAN):</p>
-          <ol>
-            <li>Pi mit dem Router verbinden (LAN-Kabel) und einschalten.</li>
-            <li>Im Browser öffnen:<br>
-              <b><a href="http://couchpotato.local/">http://couchpotato.local/</a></b></li>
-          </ol>
-          <p class="small">Funktioniert, wenn dein Gerät mDNS unterstützt (die meisten Handys/Computer).</p>
-        </div>
       </div>
     </div>
 
@@ -198,57 +163,6 @@
       </div>
     </div>
 
-    <div class="card device-only" id="update">
-      <h2>App aktualisieren</h2>
-      <p>Updates installierst du im <b>CouchPotato-Launcher</b> unter <code>http://couchpotato.local/</code>. Dort stehen die Apps mit ihren Versionen.</p>
-      <ol>
-        <li>Im Launcher bei <b>MightyCats</b> auf <b>„Update“</b> tippen (die App hat eine feste Update-URL), oder ein neues <code>.zip</code> über <b>„App installieren (ZIP)“</b> hochladen.</li>
-        <li>Danach die App direkt aus dem Launcher starten.</li>
-      </ol>
-      <p class="small">Falls eine Version nicht funktioniert: Im Launcher auf <b>„Rollback“</b> tippen. Die vorherige Version wird wieder aktiviert.</p>
-    </div>
-
-    <div class="card device-only" id="strom">
-      <h2>Strom &amp; Sicherheit</h2>
-      <div class="ok">
-        <b>Strom einfach abziehen ist okay.</b> Das System ist dafür abgesichert (schreibgeschütztes System). Updates und Katzendaten liegen auf einem eigenen Datenbereich.
-      </div>
-      <ul>
-        <li>Standard-Zugang (nur für Bastler, im lokalen Netz): Benutzer <code>pi</code>, Passwort <code>raspberry</code>. Bitte im eigenen Netz bei Bedarf ändern.</li>
-        <li>Ein <b>System-Update</b> (großes Pi-Image) wird per neuer SD-Karte/Neuflash gemacht. App-Daten und WLAN liegen unter <code>/var/lib/couchpotato</code>.</li>
-      </ul>
-    </div>
-
-    <div class="card device-only" id="hilfe">
-      <h2>Wenn etwas nicht klappt</h2>
-      <ul>
-        <li><b>CouchPotato-WLAN nicht sichtbar?</b> Kurz warten (Pi braucht einen Moment zum Start). Steckt das Gerät richtig am Strom?</li>
-        <li><b>Seite lädt nicht?</b> Im Setup-WLAN direkt <a href="http://10.10.0.1/">http://10.10.0.1/</a> probieren. Im Heimnetz <a href="http://couchpotato.local/">http://couchpotato.local/</a>.</li>
-        <li><b>Update klappt nicht im Setup-WLAN?</b> Das Paket zuerst aufs Handy laden und im Launcher hochladen (der Pi hat im Setup-WLAN kein Internet).</li>
-        <li><b>QR-Code passt nicht?</b> Auf der <a href="qr.html">QR-Seite</a> stehen die Zugangsvarianten.</li>
-      </ul>
-      <p class="small">MightyCats läuft lokal auf deinem Gerät – es werden keine Konten benötigt.</p>
-    </div>
-
-    <div class="card online-only">
-      <h2>Hinweis</h2>
-      <p class="small">MightyCats läuft im Browser. Für den besten Spielmodus öffne die Seite auf dem Smartphone. Wenn etwas nicht lädt: Seite neu laden.</p>
-    </div>
   </div>
-
-  <script>
-    (() => {
-      const params = new URLSearchParams(location.search);
-      const forced = params.get("mode");
-      const host = location.hostname || "";
-      const isLocal =
-        location.protocol === "file:" ||
-        host === "localhost" || host === "127.0.0.1" || host === "::1" ||
-        /^10\./.test(host) || /^192\.168\./.test(host) || /^172\.(1[6-9]|2\d|3[0-1])\./.test(host) ||
-        host.endsWith(".local");
-      const mode = forced === "online" ? "online" : forced === "device" ? "device" : (isLocal ? "device" : "online");
-      document.body.classList.add(mode === "online" ? "mode-online" : "mode-device");
-    })();
-  </script>
 </body>
 </html>

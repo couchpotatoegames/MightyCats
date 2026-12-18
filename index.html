@@ -529,7 +529,7 @@
     <nav class="top-menu" aria-label="Hauptmenü">
       <a class="qr-link" href="anleitung.html">Anleitung</a>
       <a class="qr-link" href="qr.html">QR-Codes zum Teilen</a>
-      <span class="qr-link" style="border-bottom:0;padding-bottom:0" title="Online-Zugriffe (seit Zähler-Einbau)"><img alt="Zugriffe" src="https://hits.sh/couchpotatoegames.github.io/MightyCats.svg?view=today-total&style=flat-square&label=Zugriffe&color=ff9fca&labelColor=fff0f7" style="height:18px;vertical-align:middle"></span>
+      <span id="statsBadge" class="qr-link" style="border-bottom:0;padding-bottom:0;display:none" title="Online-Zugriffe (seit Zähler-Einbau, nur für dich sichtbar)"><img alt="Zugriffe" src="https://hits.sh/couchpotatoegames.github.io/MightyCats.svg?view=today-total&style=flat-square&label=Zugriffe&color=ff9fca&labelColor=fff0f7" style="height:18px;vertical-align:middle"></span>
     </nav>
   </header>
 
@@ -5003,6 +5003,15 @@
     $("#surprise").click();
   }
 })();
+  // Stats-Badge nur für Admin/Owner sichtbar
+  try {
+    const sp = new URLSearchParams(location.search);
+    if (sp.get('stats') === '1' || localStorage.getItem('mc_stats') === '1') {
+      const sb = document.getElementById('statsBadge');
+      if (sb) sb.style.display = '';
+      if (sp.get('stats') === '1') localStorage.setItem('mc_stats','1');
+    }
+  } catch(e) {}
 </script>
 </body>
 </html>

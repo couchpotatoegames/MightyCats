@@ -2653,7 +2653,8 @@
       </g>`;
     }
 
-    const collarVisible = !((name || "").toLowerCase().includes("zorro")) && !(acc.neck === "scarf" || acc.neck === "rosaSeide" || acc.neck === "bandana" || acc.head === "bandana");
+    const isNoCollarCat = ((name || "").toLowerCase().includes("zorro") || (name || "").toLowerCase().includes("bella"));
+    const collarVisible = !isNoCollarCat && !(acc.neck === "scarf" || acc.neck === "rosaSeide" || acc.neck === "bandana" || acc.head === "bandana");
     const eyeClipRX = spaceCat ? eyeRX * 1.18 : eyeRX;
     const eyeClipRY = spaceCat ? eyeRY * 1.22 : eyeRY;
     const eyeClip = (ex) => `<ellipse cx="${ex}" cy="${eyeY}" rx="${eyeClipRX}" ry="${eyeClipRY}"/>`;
@@ -3052,8 +3053,9 @@
     let accentDark = shade(accent, -22);
     let look = wesenLook(base.wesen);
     const isZorroLook = (base.name || "").toLowerCase().includes("zorro");
+    const isBellaLook = (base.name || "").toLowerCase().includes("bella");
     let accessories = (overrides && overrides.accessories) ? overrides.accessories : pickAccessories(base.wesen, look);
-    if (isZorroLook) {
+    if (isZorroLook || isBellaLook) {
       accessories = { head: "none", neck: "none", body: "none", hand: "none", face: "none", leg: "none", extras: [] };
     }
     const tattoo = (base.wesen === "Straßenstreuner" || base.wesen === "Haudegen") && Math.random() < 0.45
@@ -3114,6 +3116,19 @@
       eventVariant = null;
       christmasTree = false;
       // kein Saison-Kostüm/keine Verkleidung
+      if (event === "halloween") {
+        look = wesenLook(base.wesen);
+      }
+      background = spaceCat ? "weltraum" : pickBackground(base.wesen);
+      event = null;
+    }
+    if (isBellaLook) {
+      pal = { key:"orange", label:"Orange", adj:"Orange", fur:"#f7b26a", dark:"#dd8a35", light:"#ffe8c9", patch:"#a8683a" };
+      pattern = "tabby";
+      eyeColor = "#8eea7a";
+      accessories = { head: "none", neck: "none", body: "none", hand: "none", face: "none", leg: "none", extras: [] };
+      eventVariant = null;
+      christmasTree = false;
       if (event === "halloween") {
         look = wesenLook(base.wesen);
       }
@@ -3662,9 +3677,11 @@
   function generate(input, overrides = null) {
     let name = (input.name || "").trim().slice(0, 24) || "Mimi";
     const isZorroCat = (name || "").toLowerCase().includes("zorro");
-    const age = isZorroCat ? 13 : Math.min(25, Math.max(0, Number((overrides && overrides.age != null) ? overrides.age : input.age) || 0));
-    const gender = isZorroCat ? "m" : (input.gender || "w");
-    const wesen = isZorroCat ? "gechillt" : (WESEN.includes(input.wesen) ? input.wesen : pick(WESEN));
+    const isBellaCat = (name || "").toLowerCase().includes("bella");
+    const isFixedCat = isZorroCat || isBellaCat;
+    const age = isFixedCat ? 13 : Math.min(25, Math.max(0, Number((overrides && overrides.age != null) ? overrides.age : input.age) || 0));
+    const gender = isBellaCat ? "w" : (isZorroCat ? "m" : (input.gender || "w"));
+    const wesen = isFixedCat ? "gechillt" : (WESEN.includes(input.wesen) ? input.wesen : pick(WESEN));
     const ageInfo = ageLook(age);
     const stage = ageInfo.stage;
 
@@ -3672,12 +3689,12 @@
     if ((name || "").toLowerCase().includes("catleone") || (name || "").toLowerCase().includes("don cat")) {
       build = { key:"dick", label:"dick", size:1.06, w:1.30, h:1.14 };
     }
-    if (isZorroCat) {
+    if (isFixedCat) {
       build = { key:"drahtig", label:"drahtig", size:1.02, w:0.78, h:1.12 };
     }
-    const clean = isZorroCat ? CLEAN[0] : ((overrides && overrides.clean) ? overrides.clean : pickCleanliness(wesen));
+    const clean = isFixedCat ? CLEAN[0] : ((overrides && overrides.clean) ? overrides.clean : pickCleanliness(wesen));
     const status = (overrides && overrides.status) ? overrides.status : rollStatus();
-    const goldCollar = isZorroCat ? false : ((overrides && typeof overrides.goldCollar === "boolean")
+    const goldCollar = isFixedCat ? false : ((overrides && typeof overrides.goldCollar === "boolean")
       ? overrides.goldCollar
       : ((wesen !== "Haudegen" && wesen !== "Straßenstreuner") && Math.random() < 0.06));
     const stats = computeStats({ age, stage, build, wesen, clean, gender, status, goldCollar, overrides });
@@ -3727,6 +3744,25 @@
       stats.strength = Math.round((stats.base.strength * mult + (bonus.strength || 0)) * 10) / 10;
       stats.zeroSpeed = false;
       stats.weightOnlyDefense = true; // 5 kg -> kein Geschwindigkeits-Cap
+    }
+    if (isBellaCat) {
+      const mult = statusMultiplier(stats.status);
+      stats.base = { speed: 8.5, endurance: 8.5, strength: 8.5 };
+      stats.gewicht = 5.0;
+      stats.bonus = { speed: 0, endurance: 0, strength: 0 };
+      stats.speed = Math.round((stats.base.speed * mult) * 10) / 10;
+      stats.endurance = Math.round((stats.base.endurance * mult) * 10) / 10;
+      stats.strength = Math.round((stats.base.strength * mult) * 10) / 10;
+      stats.zeroSpeed = false;
+      stats.weightOnlyDefense = true; // 5 kg -> kein Geschwindigkeits-Cap
+      stats.ability = {
+        id: "buh",
+        name: "Buh",
+        type: "ghost",
+        mod: null,
+        effect: "Alle Katzen mit Geschwindigkeit > 6 abhauen."
+      };
+      stats.ghostCat = true;
     }
     const isErnoldCat = (name || "").toLowerCase().includes("ernold") || (name || "").toLowerCase().includes("arnold");
     if (isErnoldCat) {
@@ -3997,7 +4033,7 @@
   });
 
   const SIMPLE_CAT_NAMES = ["Mimi", "Momo", "Krümel", "Nala", "Simba", "Pünktchen", "Flocke", "Kalle", "Zimt", "Oreo", "Luna", "Balu", "Winter", "Rose", "Schnee", "Ruby", "Shadow", "Goldie", "Pfeffer", "Lavendel", "Minty", "Sunny", "Loki", "Mila", "Findus", "Susi", "Leo", "Cleo", "Tiger", "Wolke", "Nougat", "Cookie", "Mokka", "Pixel", "Gizmo", "Lilo", "Nino", "Mausi", "Fritzi", "Bella", "Tapsi", "Otto", "Bismark", "Freddy", "Paulchen"];
-  const RARE_CAT_NAMES = ["Depp", "Joni Depp", "Blechschädel", "Doofes Vieh", "Drecksvieh", "Dödel", "Muschi", "Dicker", "Stinker", "Cat Stevens", "Catharina die Große", "The Queen", "Marty", "The Ernold", "Don Catleone", "Michael Catson", "John CatLain", "Cat Gruber", "Cat Sinatra", "Catdonna", "Catney Spears", "Falco", "Zorro"];
+  const RARE_CAT_NAMES = ["Depp", "Joni Depp", "Blechschädel", "Doofes Vieh", "Drecksvieh", "Dödel", "Muschi", "Dicker", "Stinker", "Cat Stevens", "Catharina die Große", "The Queen", "Marty", "The Ernold", "Don Catleone", "Michael Catson", "John CatLain", "Cat Gruber", "Cat Sinatra", "Catdonna", "Catney Spears", "Falco", "Zorro", "Bella"];
   const COMPOUND_TITLES = ["Herr", "Frau", "Tante", "Onkel", "Prinz", "Prinzessin", "Käpt’n", "Professor", "Doktor", "Baron", "Gräfin"];
   const COMPOUND_CORES = ["Schnurri", "Tatze", "Pfötchen", "Flauschi", "Kratz", "Mauzi", "Schnurrbert", "Fellchen", "Brummi", "Naseweis", "Schmuse", "Wuschel", "Funkel", "Stupsi", "Murrli", "Otto", "Bismark"];
   function randomCatName() {

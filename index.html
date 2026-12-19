@@ -3193,8 +3193,9 @@
     const ageText = base.age === 0 ? "Baby" : `${base.age} J`;
     const cleanLabel = base.clean.key === "sauber" ? "sauber" : base.clean.key;
 
+    const displayName = (base.name || "") + ((base.stats && base.stats.ghostCat) ? " (Geist)" : "");
     caption.innerHTML = `
-      <div class="cat-name"><strong>${esc(base.name)}</strong></div>
+      <div class="cat-name"><strong>${esc(displayName)}</strong></div>
       <div>${ageText} · ${genderLabel} · ${esc(base.wesen)} · ${cleanLabel}</div>
       <div class="sub">${visuals.pal.adj} Katze, ${patternLabel}, ${base.build.label} · ${yearsText} · zum Schnurren streicheln · zum Miauen anstupsen</div>
     `;

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Miau-Auswahl</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #fff7fb; color: #3d2a40; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 20px; }
+    h1 { margin: 0 0 8px; font-size: 1.6rem; }
+    p { color: #6b5a72; }
+    .card { background: #fff; border: 1px solid #ecdceb; border-radius: 16px; padding: 16px; margin: 14px 0; box-shadow: 0 8px 24px -16px rgba(60,30,70,.25); }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
+    button { border: 0; border-radius: 999px; padding: 10px 16px; font: inherit; font-weight: 700; cursor: pointer; background: #f0d9ea; color: #4a2f52; }
+    button.danger { background: #ffe3ea; color: #8a3d52; }
+    button:disabled { opacity: .5; cursor: default; }
+    input[type=file] { font: inherit; }
+    .status { font-size: .95rem; color: #6b5a72; min-height: 1.4em; margin-top: 8px; }
+    .list { display: grid; gap: 10px; }
+    .item { border: 1px solid #efe3ee; border-radius: 12px; padding: 10px; background: #fffafc; }
+    .meta { font-size: .85rem; color: #7a6a80; margin-bottom: 6px; word-break: break-word; }
+    audio { width: 100%; margin-top: 6px; }
+    .small { font-size: .85rem; color: #7a6a80; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Miau-Auswahl</h1>
+    <p>Audiodateien laden, anhören und ggf. löschen/entfernen.</p>
+
+    <div class="card">
+      <div class="row">
+        <button id="pickDir">Ordner wählen (mit Löschen)</button>
+        <label class="small">oder Dateien laden: <input id="pickFiles" type="file" accept="audio/*,.webm,.wav,.ogg,.mp3,.m4a" multiple></label>
+      </div>
+      <div class="status" id="status">Noch keine Dateien geladen.</div>
+    </div>
+
+    <div class="card">
+      <strong>Sounds</strong>
+      <div class="list" id="list"></div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  const pickDirBtn = document.getElementById('pickDir');
+  const pickFiles = document.getElementById('pickFiles');
+  const statusEl = document.getElementById('status');
+  const listEl = document.getElementById('list');
+
+  let dirHandle = null;
+  const items = []; // {name, file, url, handle, item}
+
+  function setStatus(msg) { statusEl.textContent = msg; }
+  function clearList() {
+    for (const it of items) { try { URL.revokeObjectURL(it.url); } catch(e){} }
+    items.length = 0;
+    listEl.innerHTML = '';
+  }
+  function isAudio(name) { return /\.(webm|wav|ogg|mp3|m4a|aac|flac)$/i.test(name); }
+
+  function addItem({name, file, handle}) {
+    const url = URL.createObjectURL(file);
+    const it = {name, file, url, handle};
+    items.push(it);
+    const item = document.createElement('div');
+    item.className = 'item';
+    it.item = item;
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    meta.textContent = name + ' · ' + Math.round(file.size/1024) + ' KB';
+    const audio = document.createElement('audio');
+    audio.controls = true; audio.preload = 'metadata'; audio.playsInline = true; audio.src = url;
+    const row = document.createElement('div');
+    row.className = 'row';
+    const removeBtn = document.createElement('button');
+    removeBtn.textContent = 'Aus Liste entfernen';
+    removeBtn.addEventListener('click', () => {
+      try { URL.revokeObjectURL(url); } catch(e){}
+      const idx = items.indexOf(it);
+      if (idx >= 0) items.splice(idx,1);
+      item.remove();
+      setStatus(items.length + ' Datei(en) in der Liste.');
+    });
+    row.appendChild(removeBtn);
+
+    if (handle && dirHandle) {
+      const delBtn = document.createElement('button');
+      delBtn.className = 'danger';
+      delBtn.textContent = 'Datei löschen';
+      delBtn.addEventListener('click', async () => {
+        if (!confirm('Datei wirklich löschen?\n' + name)) return;
+        try {
+          await dirHandle.removeEntry(name);
+          try { URL.revokeObjectURL(url); } catch(e){}
+          const idx = items.indexOf(it);
+          if (idx >= 0) items.splice(idx,1);
+          item.remove();
+          setStatus('Gelöscht: ' + name + ' · ' + items.length + ' Datei(en) übrig.');
+        } catch (e) {
+          console.error(e);
+          alert('Löschen fehlgeschlagen: ' + (e && e.message ? e.message : e));
+        }
+      });
+      row.appendChild(delBtn);
+    }
+
+    item.append(meta, audio, row);
+    listEl.appendChild(item);
+  }
+
+  async function loadDirectory(handle) {
+    clearList();
+    dirHandle = handle;
+    const files = [];
+    for await (const [name, h] of handle.entries()) {
+      if (h.kind === 'file' && isAudio(name)) {
+        const file = await h.getFile();
+        files.push({name, file, handle: h});
+      }
+    }
+    files.sort((a,b) => a.name.localeCompare(b.name, 'de'));
+    for (const f of files) addItem(f);
+    setStatus(files.length + ' Audiodatei(en) geladen aus Ordner. Löschen ist verfügbar.');
+  }
+
+  pickDirBtn.addEventListener('click', async () => {
+    if (!window.showDirectoryPicker) {
+      setStatus('Ordner-Zugriff wird von diesem Browser nicht unterstützt. Bitte Dateien über "Dateien laden" wählen (dort nur Entfernen aus Liste möglich).');
+      pickFiles.click();
+      return;
+    }
+    try {
+      const handle = await window.showDirectoryPicker();
+      await loadDirectory(handle);
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+      console.error(e);
+      setStatus('Ordner konnte nicht geladen werden: ' + (e && e.message ? e.message : e));
+    }
+  });
+
+  pickFiles.addEventListener('change', async () => {
+    const files = Array.from(pickFiles.files || []).filter(f => isAudio(f.name));
+    clearList();
+    dirHandle = null;
+    files.sort((a,b) => a.name.localeCompare(b.name, 'de'));
+    for (const file of files) addItem({name: file.name, file, handle: null});
+    setStatus(files.length + ' Audiodatei(en) geladen. (Über Dateiauswahl ist kein echtes Löschen möglich, nur Entfernen aus der Liste.)');
+  });
+})();
+</script>
+</body>
+</html>

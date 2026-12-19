@@ -3718,11 +3718,13 @@
       stats.bonus = { speed: 0, endurance: 0, strength: 0 };
     }
     if (isZorroCat) {
+      const mult = statusMultiplier(stats.status);
+      const bonus = stats.bonus || { speed: 0, endurance: 0, strength: 0 };
+      stats.base = { speed: 8.5, endurance: 8.5, strength: 8.5 };
       stats.gewicht = 5.0;
-      stats.speed = 8.5;
-      stats.endurance = 8.5;
-      stats.strength = 8.5;
-      stats.bonus = { speed: 0, endurance: 0, strength: 0 };
+      stats.speed = Math.round((stats.base.speed * mult + (bonus.speed || 0)) * 10) / 10;
+      stats.endurance = Math.round((stats.base.endurance * mult + (bonus.endurance || 0)) * 10) / 10;
+      stats.strength = Math.round((stats.base.strength * mult + (bonus.strength || 0)) * 10) / 10;
       stats.zeroSpeed = false;
       stats.weightOnlyDefense = true; // 5 kg -> kein Geschwindigkeits-Cap
     }
@@ -4751,9 +4753,16 @@
     lfo2.stop(now + dur + 0.05);
   }
 
-  // Miau-Samples (7 Sounds, ca. 1.5s; Wikimedia Commons; Quellen/Lizenzen siehe README)
+  // Miau-Samples (eigene Aufnahmen, getrimmt)
   // Auswahl nach Alter/Gewicht, nicht nach Wesen.
   const MEOW_SOUND_DEFS = {
+    custom1:    { srcs: ["sounds/meow-custom-1.wav"], baseRate: 1.0, baseVol: 0.9 },
+    custom2:    { srcs: ["sounds/meow-custom-2.wav"], baseRate: 1.0, baseVol: 0.9 },
+    custom3:    { srcs: ["sounds/meow-custom-3.wav"], baseRate: 1.0, baseVol: 0.9 },
+    custom4:    { srcs: ["sounds/meow-custom-4.wav"], baseRate: 1.0, baseVol: 0.9 },
+    custom5:    { srcs: ["sounds/meow-custom-5.wav"], baseRate: 1.0, baseVol: 0.9 },
+    custom6:    { srcs: ["sounds/meow-custom-6.wav"], baseRate: 1.0, baseVol: 0.9 },
+    // alte Fallbacks
     domestic:   { srcs: ["sounds/meow-domestic.ogg"], baseRate: 1.0, baseVol: 0.84 },
     felis:      { srcs: ["sounds/meow-felis.ogg"], baseRate: 1.0, baseVol: 0.86 },
     siamese:    { srcs: ["sounds/meow-siamese.wav", "sounds/meow-felis.ogg"], baseRate: 1.0, baseVol: 0.88 },
@@ -4766,23 +4775,23 @@
   function pickMeowSound({ age = 4, gewicht = 4, stage = "adult" }) {
     const a = Number(age) || 0;
     const g = Number(gewicht) || 4;
-    // Jung/leicht: hellere, kürzere Sounds. Alt/schwer: tiefere, kräftigere Sounds.
-    if (a < 1 || (stage === "kitten")) return { sound: "siamese", rate: 1.12, vol: 0.80, dur: 1400 };
-    if (a < 3) return { sound: g < 3.5 ? "miaulement" : "siamese", rate: 1.05, vol: 0.84, dur: 1450 };
+    // Alte + neue Aufnahmen (neu nur dazugekommen), verteilt nach Alter/Gewicht
+    if (a < 1 || (stage === "kitten")) return { sound: pick(["siamese", "custom1", "custom2"]), rate: 1.10, vol: 0.84, dur: 1450 };
+    if (a < 3) return { sound: pick([g < 3.5 ? "miaulement" : "siamese", "custom2", "custom3"]), rate: 1.04, vol: 0.86, dur: 1500 };
     if (a < 8) {
-      if (g < 3.5) return { sound: "miaulement", rate: 1.0, vol: 0.86, dur: 1500 };
-      if (g < 6) return { sound: "domestic", rate: 1.0, vol: 0.88, dur: 1500 };
-      return { sound: "felis", rate: 0.96, vol: 0.92, dur: 1500 };
+      if (g < 3.5) return { sound: pick(["miaulement", "custom1"]), rate: 1.0, vol: 0.88, dur: 1500 };
+      if (g < 6) return { sound: pick(["domestic", "custom3"]), rate: 1.0, vol: 0.90, dur: 1500 };
+      return { sound: pick(["felis", "custom4"]), rate: 0.96, vol: 0.92, dur: 1500 };
     }
     if (a < 12) {
-      if (g < 4.5) return { sound: "pleading", rate: 0.96, vol: 0.84, dur: 1500 };
-      if (g < 7) return { sound: "notrip", rate: 0.94, vol: 0.88, dur: 1500 };
-      return { sound: "britisch", rate: 0.93, vol: 0.92, dur: 1500 };
+      if (g < 4.5) return { sound: pick(["pleading", "custom2"]), rate: 0.96, vol: 0.86, dur: 1500 };
+      if (g < 7) return { sound: pick(["notrip", "custom5"]), rate: 0.94, vol: 0.89, dur: 1500 };
+      return { sound: pick(["britisch", "custom6"]), rate: 0.92, vol: 0.92, dur: 1500 };
     }
     // Senior
-    if (g < 4.5) return { sound: "pleading", rate: 0.90, vol: 0.80, dur: 1550 };
-    if (g < 7) return { sound: "notrip", rate: 0.88, vol: 0.86, dur: 1550 };
-    return { sound: "britisch", rate: 0.86, vol: 0.92, dur: 1550 };
+    if (g < 4.5) return { sound: pick(["pleading", "custom4"]), rate: 0.91, vol: 0.84, dur: 1550 };
+    if (g < 7) return { sound: pick(["notrip", "custom5"]), rate: 0.89, vol: 0.88, dur: 1550 };
+    return { sound: pick(["britisch", "custom6"]), rate: 0.87, vol: 0.92, dur: 1550 };
   }
   const meowSamples = {};
   function getMeowSample(key) {

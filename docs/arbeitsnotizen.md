@@ -27,7 +27,7 @@
 - Normale: Power-Pfote, Super-Schnurren, Straßenweisheit (alle Gegner sofort Stärke −2 bis −4), Ninja-Sprung, Turbo-Zoomies, Ausweichen, Standhaft, Unfairer Angriff, Guter Stoffwechsel, Chaos-Sprung.
 - Pflicht: Verfressen, Weltraumkatze.
 - Goldhalsband (selten): ersetzt Spezialfähigkeit; Bestechung (Katze setzt Runde aus).
-- Dreckig/verwahrlost: höchste Schmutzstufe = verwahrlost (sichtbar). Stinkt nur bei dreckig/verwahrlost (nicht bei „weniger sauber“, nicht bei Goldhalsband, nicht bei Weltraumkatzen). Stinkt ersetzt Spezialfähigkeit, optional. Wirkung: alle Katzen mit Ausdauer < 5 scheiden aus. Comic-Stinklinien um Katze (steigen auf/lösen sich). Chance verwahrlost höher als dreckig.
+- Dreckig/verwahrlost: höchste Schmutzstufe = verwahrlost (sichtbar). Stinkt nur bei dreckig/verwahrlost (nicht bei „weniger sauber“, nicht bei Goldhalsband, nicht bei Weltraumkatzen). Stinkt ersetzt Spezialfähigkeit, optional. Wirkung: alle Katzen mit Ausdauer < 6 scheiden aus. Comic-Stinklinien um Katze (steigen auf/lösen sich). Chance verwahrlost höher als dreckig.
 - Kacke-Attacke: selten bei dreckigen Katzen.
 
 ## Sonstige Hinweise
@@ -36,3 +36,7 @@
 - Dreckflecken bewegen mit Kopf/Schnurren.
 - QR-Menü im Online-Modus ausgeblendet.
 - Straßenlaterne in Gasse sichtbar.
+
+## Counter/Statistik
+- Zugriffs-Counter (Badge im UI, nur für dich sichtbar): https://hits.sh/couchpotatoegames.github.io/MightyCats.svg?view=today-total&style=flat-square&label=Zugriffe&color=ff9fca&labelColor=fff0f7
+- Einbau-Stelle: `index.html` (statsBadge, hits.sh)

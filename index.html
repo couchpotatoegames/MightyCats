@@ -490,6 +490,29 @@
       color: #6b5678;
       box-shadow: 0 8px 18px -10px rgba(60,40,80,0.28);
     }
+    .len-picker { margin: 10px 0 4px; text-align: center; }
+    .len-label { font-size: 0.85rem; color: #6f607a; margin-bottom: 8px; font-weight: 700; }
+    .len-options { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .len-btn {
+      flex: 1 1 120px;
+      border: 1px solid #dccfe4;
+      background: #fff9fd;
+      color: #6b5678;
+      border-radius: 12px;
+      padding: 9px 10px;
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: none;
+    }
+    .len-btn:hover { transform: translateY(-1px); border-color: #cbb7d8; }
+    .len-btn.active {
+      background: linear-gradient(135deg, #ffe6f2, #f3e4ff);
+      color: #5a3f67;
+      border-color: #d1a9d8;
+      box-shadow: 0 6px 14px -10px rgba(60,40,80,0.35);
+    }
     body.test-mode-active #form { display: none !important; }
     body.test-mode-active .top-menu { display: none !important; }
     body.test-mode-active .toolbar { display: none !important; }
@@ -791,7 +814,7 @@
     const n = name.toLowerCase();
     const rules = [
       { keys:["white","silver"], cues:["winter","schnee","snow","eis","frost","weiß","weiss","white","ivory","perle","pearl","wolke","cloud","zucker","milch","milk","kristall","crystal","polar","blanca","bianca","luna"] },
-      { keys:["black"],          cues:["schwarz","black","nacht","night","midnight","shadow","schatten","onyx","ebony","kohle","coal","pfeffer","pepper","rabe","raven","noir","dunkel","salem","panther","tinte","ink","ruß","russ"] },
+      { keys:["black"],          cues:["schwarz","black","nacht","night","midnight","shadow","schatten","onyx","ebony","kohle","coal","pfeffer","pepper","rabe","raven","noir","dunkel","salem","panther","tinte","ink","ruß","russ","zorro"] },
       { keys:["grey","silver"],  cues:["grau","grey","gray","silber","silver","ash","asche","smoky","smoke","rauch","nebel","mist","fog","stahl","steel","stein","stone","wolf"] },
       { keys:["rose","red"],     cues:["rose","rosa","pink","rosie","rosen","rubin","ruby","rot","red","kirsch","cherry","erdbeer","strawberry","himbeer","raspberry","koralle","coral","mohn","scarlet","flame","feuer","blush","blüte"] },
       { keys:["orange","gold"],  cues:["orange","ginger","fuchs","fox","aprikose","apricot","pfirsich","peach","gold","sonne","sunny","sun","honig","honey","bernstein","amber","safran","mango","mandarin","löwe","leo"] },
@@ -865,6 +888,7 @@
   function wesenLook(wesen) {
     switch (wesen) {
       case "schüchtern": return { eyeOpen:0.95, pupilDx:-0.10, pupilDy:0.12, blush:1.5, earTilt:-2, sleepy:0, scar:false, notch:false, scruffy:false, mouth:"soft", alert:0, blackEye:null, missingEar:null };
+      case "gechillt":   return { eyeOpen:0.82, pupilDx:0,     pupilDy:0.03,  blush:0.6, earTilt:-1, sleepy:0.15, scar:false, notch:false, scruffy:false, mouth:"soft", alert:0, blackEye:null, missingEar:null };
       case "frech":      return { eyeOpen:1.0,  pupilDx:0.08,  pupilDy:-0.05, blush:0.9, earTilt:3,  sleepy:0, scar:false, notch:false, scruffy:false, mouth:"smirk", alert:0.2, blackEye:null, missingEar:null };
       case "trollig":    return { eyeOpen:1.05, pupilDx:0,     pupilDy:-0.08, blush:1.1, earTilt:0,  sleepy:0, scar:false, notch:false, scruffy:false, mouth:"play", alert:0, blackEye:null, missingEar:null };
       case "faul":       return { eyeOpen:0.55, pupilDx:0,     pupilDy:0.08,  blush:0.8, earTilt:-3, sleepy:0.7, scar:false, notch:false, scruffy:false, mouth:"soft", alert:0, blackEye:null, missingEar:null };
@@ -1095,12 +1119,14 @@
 
     // Schnurrhaare
     const whiskerY = headCY + 0.32 * headR;
+    const isZorroName = (name || "").toLowerCase().includes("zorro");
+    const whiskerColor = isZorroName ? "#b5b8bf" : "#7a6a78";
     const whiskers = [-1, 1].map((s) => {
       const x0 = cx + s * 0.30 * headR;
       const x1 = cx + s * 1.02 * headR;
       return [0, 1, 2].map((i) => {
         const dy = (i - 1) * 0.13 * headR;
-        return `<path d="M ${x0} ${whiskerY + dy * 0.5} Q ${(x0 + x1) / 2} ${whiskerY + dy - 4} ${x1} ${whiskerY + dy * 1.9}" fill="none" stroke="#7a6a78" stroke-width="1.8" stroke-linecap="round" opacity=".48"/>`;
+        return `<path d="M ${x0} ${whiskerY + dy * 0.5} Q ${(x0 + x1) / 2} ${whiskerY + dy - 4} ${x1} ${whiskerY + dy * 1.9}" fill="none" stroke="${whiskerColor}" stroke-width="1.8" stroke-linecap="round" opacity=".48"/>`;
       }).join("");
     }).join("");
 
@@ -2627,7 +2653,7 @@
       </g>`;
     }
 
-    const collarVisible = !(acc.neck === "scarf" || acc.neck === "rosaSeide" || acc.neck === "bandana" || acc.head === "bandana");
+    const collarVisible = !((name || "").toLowerCase().includes("zorro")) && !(acc.neck === "scarf" || acc.neck === "rosaSeide" || acc.neck === "bandana" || acc.head === "bandana");
     const eyeClipRX = spaceCat ? eyeRX * 1.18 : eyeRX;
     const eyeClipRY = spaceCat ? eyeRY * 1.22 : eyeRY;
     const eyeClip = (ex) => `<ellipse cx="${ex}" cy="${eyeY}" rx="${eyeClipRX}" ry="${eyeClipRY}"/>`;
@@ -3017,7 +3043,7 @@
 
   function rollVisuals(base, overrides = null) {
     const activeEvents = getActiveEvents(new Date());
-    const event = pickEventCat();
+    let event = pickEventCat();
     let pal = pickPaletteForName(base.name);
     let pattern = pick(["tabby", "patch", "tuxedo", "plain", "socks", "tabby"]);
     let eyeColor = pick(EYES);
@@ -3025,7 +3051,11 @@
     let accent = pick(contrastAccents.length ? contrastAccents : ACCENTS);
     let accentDark = shade(accent, -22);
     let look = wesenLook(base.wesen);
+    const isZorroLook = (base.name || "").toLowerCase().includes("zorro");
     let accessories = (overrides && overrides.accessories) ? overrides.accessories : pickAccessories(base.wesen, look);
+    if (isZorroLook) {
+      accessories = { head: "none", neck: "none", body: "none", hand: "none", face: "none", leg: "none", extras: [] };
+    }
     const tattoo = (base.wesen === "Straßenstreuner" || base.wesen === "Haudegen") && Math.random() < 0.45
       ? pick(["star", "bolt", "heart", "skull", "stripe"]) : null;
     const gewicht = (base.stats && base.stats.gewicht) || 4;
@@ -3046,7 +3076,7 @@
     const goldCollar = !!base.goldCollar;
     let spaceCat = !!(base.stats && base.stats.ability && base.stats.ability.id === "weltraumkatze");
     let background = spaceCat ? "weltraum" : pickBackground(base.wesen);
-    const christmasTree = activeEvents.includes("weihnachten");
+    let christmasTree = activeEvents.includes("weihnachten");
 
     // Event-Varianten (nur Aussehen, Werte bleiben gleich)
     let eventVariant = null;
@@ -3074,6 +3104,21 @@
       accent = "#f2a7c2";
       accentDark = "#d97aa0";
       background = spaceCat ? "weltraum" : pick(["wohnzimmer", "kueche", "buero", "gasse"]);
+    }
+
+    if (isZorroLook) {
+      pal = { key:"black", label:"Schwarz", adj:"Tiefschwarze", fur:"#1a1a1f", dark:"#0f0f13", light:"#1a1a1f", patch:"#0a0a0d" };
+      pattern = "plain";
+      eyeColor = "#8eea7a";
+      accessories = { head: "none", neck: "none", body: "none", hand: "none", face: "none", leg: "none", extras: [] };
+      eventVariant = null;
+      christmasTree = false;
+      // kein Saison-Kostüm/keine Verkleidung
+      if (event === "halloween") {
+        look = wesenLook(base.wesen);
+      }
+      background = spaceCat ? "weltraum" : pickBackground(base.wesen);
+      event = null;
     }
 
     return { pal, pattern, eyeColor, accent, accentDark, accessories, tattoo, look, poop, puddle, goldCollar, background, spaceCat, event, eventVariant, christmasTree };
@@ -3126,7 +3171,7 @@
     const patternLabel = {
       tabby: "getigert", patch: "gefleckt", tuxedo: "Smoking", plain: "einfarbig", socks: "mit Söckchen"
     }[visuals.pattern];
-    const genderLabel = base.gender === "m" ? "Kater" : base.gender === "d" ? "Katze" : "Katze";
+    const genderLabel = base.gender === "m" ? "m" : base.gender === "d" ? "d" : "w";
     const years = catYears(base.age);
     const fact = pick(FACTS);
     const yearsText = years === 0 ? "noch kein Katzenjahr" : `ca. ${years} Katzenjahre`;
@@ -3233,27 +3278,28 @@
       gewicht = round1(clamp(Math.max(gewicht, 10.6), stage === "kitten" ? 0.6 : 1.2, stageMaxWeight));
     }
 
-    // Basiswerte (Summe exakt 17), Tendenzen: jung schnell+ausdauernd, wenig Stärke
-    const pref = { speed: 5, endurance: 5, strength: 5 };
-    if (stage === "kitten") { pref.speed += 2.2; pref.endurance += 2.0; pref.strength -= 3.6; }
-    else if (stage === "young") { pref.speed += 1.8; pref.endurance += 1.6; pref.strength -= 2.4; }
-    else if (stage === "adult") { pref.speed += 0.2; pref.endurance += 0.4; pref.strength += 0.4; }
-    else if (stage === "mature") { pref.speed -= 0.8; pref.endurance += 0.2; pref.strength += 0.8; }
-    else if (stage === "senior") { pref.speed -= 1.8; pref.endurance -= 0.6; pref.strength += 0.4; }
+    // Basiswerte (Summe exakt 17), Tendenzen: jung eher schnell, Ausdauer im Mittel um ~5 (hoch nur ausnahmsweise)
+    const pref = { speed: 5.2, endurance: 4.2, strength: 5.1 };
+    if (stage === "kitten") { pref.speed += 2.2; pref.endurance += 0.8; pref.strength -= 3.6; }
+    else if (stage === "young") { pref.speed += 1.8; pref.endurance += 0.6; pref.strength -= 2.4; }
+    else if (stage === "adult") { pref.speed += 0.2; pref.endurance -= 0.1; pref.strength += 0.4; }
+    else if (stage === "mature") { pref.speed -= 0.8; pref.endurance -= 0.2; pref.strength += 0.8; }
+    else if (stage === "senior") { pref.speed -= 1.8; pref.endurance -= 0.8; pref.strength += 0.4; }
 
-    if (build.key === "drahtig") { pref.speed += 1.6; pref.endurance += 0.8; pref.strength -= 0.8; }
-    if (build.key === "schlank") { pref.speed += 1.2; pref.endurance += 0.4; pref.strength -= 0.8; }
-    if (build.key === "klein") { pref.speed += 0.8; pref.endurance += 0.2; pref.strength -= 1.2; }
-    if (build.key === "dick") { pref.speed -= 1.4; pref.endurance -= 0.2; pref.strength += 1.0; }
-    if (build.key === "groß") { pref.speed -= 0.4; pref.endurance += 0.4; pref.strength += 1.2; }
+    if (build.key === "drahtig") { pref.speed += 1.6; pref.endurance += 0.2; pref.strength -= 0.8; }
+    if (build.key === "schlank") { pref.speed += 1.2; pref.endurance += 0.0; pref.strength -= 0.8; }
+    if (build.key === "klein") { pref.speed += 0.8; pref.endurance += 0.0; pref.strength -= 1.2; }
+    if (build.key === "dick") { pref.speed -= 1.4; pref.endurance -= 0.4; pref.strength += 1.0; }
+    if (build.key === "groß") { pref.speed -= 0.4; pref.endurance += 0.0; pref.strength += 1.2; }
 
-    if (wesen === "unruhig") { pref.speed += 1.4; pref.endurance += 0.6; pref.strength -= 0.4; }
-    if (wesen === "frech" || wesen === "trollig") { pref.speed += 0.8; pref.endurance += 0.2; pref.strength -= 0.1; }
-    if (wesen === "faul") { pref.speed -= 1.8; pref.endurance -= 1.6; pref.strength += 0.2; }
-    if (wesen === "ängstlich") { pref.speed += 0.4; pref.endurance -= 0.2; pref.strength -= 0.4; }
-    if (wesen === "schüchtern") { pref.speed -= 0.1; pref.endurance += 0.1; pref.strength -= 0.2; }
-    if (wesen === "Haudegen") { pref.speed -= 0.1; pref.endurance += 0.4; pref.strength += 1.4; }
-    if (wesen === "Straßenstreuner") { pref.speed += 0.4; pref.endurance += 0.4; pref.strength += 0.8; }
+    if (wesen === "unruhig") { pref.speed += 1.4; pref.endurance += 0.2; pref.strength -= 0.4; }
+    if (wesen === "frech" || wesen === "trollig") { pref.speed += 0.8; pref.endurance += 0.0; pref.strength -= 0.1; }
+    if (wesen === "faul") { pref.speed -= 1.8; pref.endurance -= 1.2; pref.strength += 0.2; }
+    if (wesen === "ängstlich") { pref.speed += 0.4; pref.endurance -= 0.3; pref.strength -= 0.4; }
+    if (wesen === "schüchtern") { pref.speed -= 0.1; pref.endurance += 0.0; pref.strength -= 0.2; }
+    if (wesen === "Haudegen") { pref.speed -= 0.1; pref.endurance += 0.0; pref.strength += 1.4; }
+    if (wesen === "Straßenstreuner") { pref.speed += 0.4; pref.endurance += 0.1; pref.strength += 0.8; }
+    if (wesen === "gechillt") { pref.speed -= 0.2; pref.endurance += 0.1; pref.strength += 0.0; }
     if (clean.dirt >= 2) { pref.endurance -= 0.3; }
 
     Object.keys(pref).forEach((k) => pref[k] = Math.max(0.2, pref[k]));
@@ -3285,8 +3331,13 @@
     }
     let sum = base.speed + base.endurance + base.strength;
     while (sum !== 17) {
-      if (sum < 17) { base.endurance += 1; sum++; }
-      else { const k = ["strength","endurance","speed"].find(x=>base[x]>1); base[k]-=1; sum--; }
+      if (sum < 17) {
+        const k = ["speed", "strength", "endurance"].sort((a, b) => (pref[b] - pref[a]) || (base[a] - base[b]))[0];
+        base[k] += 1; sum++;
+      } else {
+        const k = ["endurance", "strength", "speed"].sort((a, b) => base[b] - base[a]).find((x) => base[x] > 1);
+        base[k] -= 1; sum--;
+      }
     }
 
     // Sonderfähigkeit (danach, eingerechnet & markiert); Goldhalsband ersetzt Spezialfähigkeit
@@ -3376,7 +3427,7 @@
       stinks = !goldCollar && !isSpaceCatAbility && isReallyDirty && Math.random() < stinkChance;
     }
     if (stinks) {
-      ability = { id:"stinkt", name:"Stinkt", type:"special", mod:null, effect:"Alle Katzen mit Ausdauer < 5 scheiden aus (optional)." };
+      ability = { id:"stinkt", name:"Stinkt", type:"special", mod:null, effect:"Alle Katzen mit Ausdauer < 6 scheiden aus (optional)." };
       bonusVals = { speed:0, endurance:0, strength:0 };
     }
 
@@ -3500,9 +3551,12 @@
       const bonus = stats.bonus ? (stats.bonus[key] || 0) : 0;
       const value = stats[key];
       const calc = [];
-      if (base != null) calc.push(`Basis ${base}`);
-      if (statusTxt) calc.push(statusTxt);
-      if (bonus) calc.push(`+${bonus} SF`);
+      const changedByStatus = (status === "silver" || status === "gold");
+      const changedByAbility = !!bonus;
+      const changed = changedByStatus || changedByAbility;
+      if (changed && base != null && value !== base) calc.push(`Basis ${base}`);
+      if (changedByStatus && statusTxt) calc.push(statusTxt);
+      if (changedByAbility) calc.push(`+${bonus} SF`);
 
       const valText = `<strong>${fmtStat(value)}</strong>${calc.length ? ` <span class="stat-note">(${calc.join(", ")})</span>` : ""}`;
       const pct = clamp((value / barMax) * 100, 3, 100);
@@ -3607,9 +3661,10 @@
 
   function generate(input, overrides = null) {
     let name = (input.name || "").trim().slice(0, 24) || "Mimi";
-    const age = Math.min(25, Math.max(0, Number((overrides && overrides.age != null) ? overrides.age : input.age) || 0));
-    const gender = input.gender || "w";
-    const wesen = WESEN.includes(input.wesen) ? input.wesen : pick(WESEN);
+    const isZorroCat = (name || "").toLowerCase().includes("zorro");
+    const age = isZorroCat ? 13 : Math.min(25, Math.max(0, Number((overrides && overrides.age != null) ? overrides.age : input.age) || 0));
+    const gender = isZorroCat ? "m" : (input.gender || "w");
+    const wesen = isZorroCat ? "gechillt" : (WESEN.includes(input.wesen) ? input.wesen : pick(WESEN));
     const ageInfo = ageLook(age);
     const stage = ageInfo.stage;
 
@@ -3617,11 +3672,14 @@
     if ((name || "").toLowerCase().includes("catleone") || (name || "").toLowerCase().includes("don cat")) {
       build = { key:"dick", label:"dick", size:1.06, w:1.30, h:1.14 };
     }
-    const clean = (overrides && overrides.clean) ? overrides.clean : pickCleanliness(wesen);
+    if (isZorroCat) {
+      build = { key:"drahtig", label:"drahtig", size:1.02, w:0.78, h:1.12 };
+    }
+    const clean = isZorroCat ? CLEAN[0] : ((overrides && overrides.clean) ? overrides.clean : pickCleanliness(wesen));
     const status = (overrides && overrides.status) ? overrides.status : rollStatus();
-    const goldCollar = (overrides && typeof overrides.goldCollar === "boolean")
+    const goldCollar = isZorroCat ? false : ((overrides && typeof overrides.goldCollar === "boolean")
       ? overrides.goldCollar
-      : ((wesen !== "Haudegen" && wesen !== "Straßenstreuner") && Math.random() < 0.06);
+      : ((wesen !== "Haudegen" && wesen !== "Straßenstreuner") && Math.random() < 0.06));
     const stats = computeStats({ age, stage, build, wesen, clean, gender, status, goldCollar, overrides });
     const isNietzscheCat = (name || "").toLowerCase().includes("nietzsche");
     if (isNietzscheCat) {
@@ -3658,6 +3716,15 @@
         effect: "Kann in der Zeit reisen: Marty darf alleine weiter würfeln. Seine Katze bleibt dann für 2 Fights."
       };
       stats.bonus = { speed: 0, endurance: 0, strength: 0 };
+    }
+    if (isZorroCat) {
+      stats.gewicht = 5.0;
+      stats.speed = 8.5;
+      stats.endurance = 8.5;
+      stats.strength = 8.5;
+      stats.bonus = { speed: 0, endurance: 0, strength: 0 };
+      stats.zeroSpeed = false;
+      stats.weightOnlyDefense = true; // 5 kg -> kein Geschwindigkeits-Cap
     }
     const isErnoldCat = (name || "").toLowerCase().includes("ernold") || (name || "").toLowerCase().includes("arnold");
     if (isErnoldCat) {
@@ -3840,11 +3907,42 @@
 
   // ---------- Formular & Spielmodus ----------
   const form = $("#form");
+  function clearCatDisplay() {
+    currentCat = null;
+    currentName = "";
+    const sceneEl = document.getElementById("scene");
+    if (sceneEl) {
+      sceneEl.innerHTML = `
+          <div class="card-plaque gold" id="cardPlaque" hidden>GOLD</div>
+          <div class="placeholder" id="placeholder">
+            <div class="ring">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><ellipse cx="7.2" cy="7.8" rx="2.5" ry="3"/><ellipse cx="12" cy="6.2" rx="2.6" ry="3.2"/><ellipse cx="16.8" cy="7.8" rx="2.5" ry="3"/><ellipse cx="4.4" cy="13" rx="2" ry="2.4" transform="rotate(-28 4.4 13)"/><ellipse cx="19.6" cy="13" rx="2" ry="2.4" transform="rotate(28 19.6 13)"/><path d="M12 11.2c3.3 0 5.9 2.4 5.9 5.1 0 2.2-1.6 3.4-3.6 3.4-.9 0-1.6-.3-2.3-.3-.7 0-1.4.3-2.3.3-2 0-3.6-1.2-3.6-3.4 0-2.7 2.6-5.1 5.9-5.1z"/></g></svg>
+            </div>
+            <div>Hier erscheint deine Katze.</div>
+          </div>`;
+    }
+    const plaqueEl = document.getElementById("cardPlaque");
+    if (plaqueEl) { plaqueEl.hidden = true; plaqueEl.className = "card-plaque gold"; plaqueEl.textContent = "GOLD"; }
+    const captionEl = document.getElementById("caption");
+    if (captionEl) captionEl.innerHTML = "";
+    const steckbriefEl = document.getElementById("steckbrief");
+    if (steckbriefEl) { steckbriefEl.hidden = true; steckbriefEl.innerHTML = ""; }
+    const toolbarEl = document.getElementById("toolbar");
+    if (toolbarEl) toolbarEl.hidden = true;
+    const factEl = document.getElementById("catFact");
+    if (factEl) factEl.textContent = "";
+    const stage = document.getElementById("stageCard");
+    if (stage) stage.classList.remove("gold", "silver");
+  }
+
   function isGameMode() { return !!(stageCard && stageCard.classList.contains("game-mode")); }
   function setGameModeUI(active, scroll = true) {
     document.body.classList.toggle("game-mode-active", !!active);
     if (gameModeBtn) gameModeBtn.setAttribute("aria-pressed", active ? "true" : "false");
     if (active) {
+      if (typeof fightState !== "undefined" && !fightState.begun) {
+        clearCatDisplay();
+      }
       const uc = document.getElementById("updateCard");
       const ul = document.getElementById("updateLink");
       if (uc) uc.classList.remove("open");
@@ -3897,7 +3995,7 @@
   });
 
   const SIMPLE_CAT_NAMES = ["Mimi", "Momo", "Krümel", "Nala", "Simba", "Pünktchen", "Flocke", "Kalle", "Zimt", "Oreo", "Luna", "Balu", "Winter", "Rose", "Schnee", "Ruby", "Shadow", "Goldie", "Pfeffer", "Lavendel", "Minty", "Sunny", "Loki", "Mila", "Findus", "Susi", "Leo", "Cleo", "Tiger", "Wolke", "Nougat", "Cookie", "Mokka", "Pixel", "Gizmo", "Lilo", "Nino", "Mausi", "Fritzi", "Bella", "Tapsi", "Otto", "Bismark", "Freddy", "Paulchen"];
-  const RARE_CAT_NAMES = ["Depp", "Joni Depp", "Blechschädel", "Doofes Vieh", "Drecksvieh", "Dödel", "Muschi", "Dicker", "Stinker", "Cat Stevens", "Catharina die Große", "The Queen", "Marty", "The Ernold", "Don Catleone", "Michael Catson", "John CatLain", "Cat Gruber", "Cat Sinatra", "Catdonna", "Catney Spears", "Falco"];
+  const RARE_CAT_NAMES = ["Depp", "Joni Depp", "Blechschädel", "Doofes Vieh", "Drecksvieh", "Dödel", "Muschi", "Dicker", "Stinker", "Cat Stevens", "Catharina die Große", "The Queen", "Marty", "The Ernold", "Don Catleone", "Michael Catson", "John CatLain", "Cat Gruber", "Cat Sinatra", "Catdonna", "Catney Spears", "Falco", "Zorro"];
   const COMPOUND_TITLES = ["Herr", "Frau", "Tante", "Onkel", "Prinz", "Prinzessin", "Käpt’n", "Professor", "Doktor", "Baron", "Gräfin"];
   const COMPOUND_CORES = ["Schnurri", "Tatze", "Pfötchen", "Flauschi", "Kratz", "Mauzi", "Schnurrbert", "Fellchen", "Brummi", "Naseweis", "Schmuse", "Wuschel", "Funkel", "Stupsi", "Murrli", "Otto", "Bismark"];
   function randomCatName() {
@@ -3920,13 +4018,13 @@
     generate({ name, age, gender, wesen });
   });
 
-  // Zähler (Spielmodus): 3 Sets x 4 Runden x 4 Fights
-  const fightState = { set: 1, round: 1, fight: 1, started: false, begun: false };
+  // Zähler (Spielmodus): 1-3 Sätze (wählbar) x 4 Runden x 4 Fights
+  const fightState = { set: 1, round: 1, fight: 1, started: false, begun: false, totalSets: 3 };
   function updateFightCounterUI() {
     const s = document.getElementById("fcSet");
     const r = document.getElementById("fcRound");
     const f = document.getElementById("fcFight");
-    if (s) s.textContent = fightState.set + "/3";
+    if (s) s.textContent = fightState.set + "/" + (fightState.totalSets || 3);
     if (r) r.textContent = fightState.round + "/4";
     if (f) f.textContent = fightState.fight + "/4";
   }
@@ -3971,10 +4069,22 @@
   function showStartPlayerOverlay() {
     let current = rollStartNumber();
     const render = () => {
+      const ts = fightState.totalSets || 3;
+      const opt = (n, label) => `<button type="button" class="len-btn${ts === n ? " active" : ""}" data-sets="${n}">${label}</button>`;
       showOverlay({
         title: "Startspieler ermitteln",
         text: "Jeder würfelt eine Zahl (1–100). Der höchste Wert beginnt. Bei Gleichstand (gleicher höchster Wert) bitte neu würfeln.",
-        extraHTML: `<div class="modal-num" aria-live="polite">${current}</div><div class="modal-sub">Gewürfelte Zahl</div>`,
+        extraHTML: `
+          <div class="modal-num" aria-live="polite">${current}</div>
+          <div class="modal-sub">Gewürfelte Zahl</div>
+          <div class="len-picker" aria-label="Spieldauer wählen">
+            <div class="len-label">Spieldauer</div>
+            <div class="len-options">
+              ${opt(1, "Kurz (1 Satz)")}
+              ${opt(2, "Mittel (2 Sätze)")}
+              ${opt(3, "Lang (3 Sätze)")}
+            </div>
+          </div>`,
         actions: [
           { label: "Neu würfeln", secondary: true, onClick: () => { current = rollStartNumber(); render(); } },
           { label: "Spiel beginnen", secondary: false, onClick: () => {
@@ -3983,6 +4093,15 @@
               updateFightCounterUI();
             } }
         ]
+      });
+      gameOverlayExtra.querySelectorAll(".len-btn[data-sets]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          fightState.totalSets = Number(btn.dataset.sets) || 3;
+          gameOverlayExtra.querySelectorAll(".len-btn[data-sets]").forEach((b) => {
+            b.classList.toggle("active", Number(b.dataset.sets) === fightState.totalSets);
+          });
+          updateFightCounterUI();
+        });
       });
     };
     render();
@@ -4008,7 +4127,7 @@
       if (fightState.round > 4) {
         fightState.round = 1;
         fightState.set += 1;
-        if (fightState.set > 3) {
+        if (fightState.set > (fightState.totalSets || 3)) {
           // kompletter Durchlauf fertig -> von vorn
           fightState.set = 1; fightState.round = 1; fightState.fight = 1;
           runCompleted = true;
@@ -4016,12 +4135,13 @@
       }
       updateFightCounterUI();
       if (runCompleted) {
-        showGameEndOverlay("Alle Sets sind gespielt. Match-Ende!", "Match-Ende", "Neues Spiel", () => {
+        showGameEndOverlay("Alle Sätze sind gespielt. Match-Ende!", "Match-Ende", "Neues Spiel", () => {
           resetFightCounter();
+          clearCatDisplay();
           if (isGameMode()) showStartPlayerOverlay();
         });
       } else {
-        showGameEndOverlay(`Spieler mit den wenigsten Punkten beginnt die nächste Runde. (Als Nächstes: Set ${fightState.set} · Runde ${fightState.round} · Fight ${fightState.fight})`);
+        showGameEndOverlay(`Spieler mit den wenigsten Punkten beginnt die nächste Runde. (Als Nächstes: Satz ${fightState.set} · Runde ${fightState.round} · Fight ${fightState.fight})`);
       }
       return;
     }
@@ -4030,8 +4150,9 @@
   updateFightCounterUI();
   const fightCounterBtn = document.getElementById("fightCounter");
   if (fightCounterBtn) fightCounterBtn.addEventListener("click", () => {
-    if (confirm("Zähler zurücksetzen (Set 1 · Runde 1 · Fight 1)?")) {
+    if (confirm("Zähler zurücksetzen (Satz 1 · Runde 1 · Fight 1)?")) {
       resetFightCounter();
+      clearCatDisplay();
       if (isGameMode()) showStartPlayerOverlay();
     }
   });
@@ -4681,18 +4802,21 @@
     return a;
   }
 
-  function playMeow(profile, base) {
+  function playMeow(profile, baseOrWesen) {
     const m = (profile && profile.meow) || { base: 520, gain: 0.11 };
-    const b = base || {};
+    const b = (baseOrWesen && typeof baseOrWesen === "object") ? baseOrWesen : ((currentCat && currentCat.base) || {});
     const stats = b.stats || {};
-    const cfg = pickMeowSound({ age: b.age, gewicht: stats.gewicht, stage: b.stage });
+    const isZorro = ((b.name || "").toLowerCase().includes("zorro"));
+    const cfg = isZorro
+      ? { sound: "felis", rate: 0.82, vol: 0.92, dur: 1500 }
+      : pickMeowSound({ age: b.age, gewicht: stats.gewicht, stage: b.stage });
     const sample = getMeowSample(cfg.sound);
     const profileRate = clamp((m.base || 520) / 520, 0.75, 1.45);
     const genderRate = b.gender === "w" ? 1.10 : b.gender === "m" ? 0.93 : 1.0;
     const age = Number(b.age) || 0;
     const ageRate = age < 1 ? 1.10 : age < 3 ? 1.05 : 1.0;
-    const rate = clamp(profileRate * (cfg.rate || 1) * genderRate * ageRate, 0.6, 1.9);
-    const vol = clamp((((m.gain || 0.11) / 0.11) * 0.85) * (cfg.vol || 0.85), 0.18, 1);
+    const rate = isZorro ? (cfg.rate || 0.92) : clamp(profileRate * (cfg.rate || 1) * genderRate * ageRate, 0.6, 1.9);
+    const vol = isZorro ? (cfg.vol || 0.88) : clamp((((m.gain || 0.11) / 0.11) * 0.85) * (cfg.vol || 0.85), 0.18, 1);
     const durMs = clamp((cfg.dur || 1500) / Math.max(rate, 0.7), 900, 1800);
     const svg = scene.querySelector("svg");
     if (svg) {

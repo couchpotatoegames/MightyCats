@@ -546,11 +546,11 @@
   .corner-help-btn:hover{filter:brightness(.98)}
   .help-modal{position:fixed;inset:0;background:rgba(40,30,50,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:1300}
   .help-modal.show{display:flex}
-  .help-card{width:min(900px,100%);max-height:min(88vh,900px);background:#fffafc;border:1px solid #eadceb;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.2);overflow:hidden;display:flex;flex-direction:column}
-  .help-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid #eadceb;background:linear-gradient(180deg,#fff7fb,#fbf4ff)}
+  .help-card{width:min(1200px,96vw);max-height:min(92vh,940px);background:#fffafc;border:1px solid #eadceb;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.2);overflow:hidden;display:flex;flex-direction:column}
+  .help-card-head{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:10px 14px;border-bottom:1px solid #eadceb;background:linear-gradient(180deg,#fff7fb,#fbf4ff)}
   .help-card-head h2{margin:0;font:700 1.1rem Fredoka,cursive;color:#8a63c9}
   .help-close-btn{border:1px solid #dccce2;background:#fff;color:#6a5678;border-radius:10px;padding:8px 12px;font:700 .9rem Nunito,sans-serif;cursor:pointer}
-  .help-frame{width:100%;height:min(76vh,760px);border:0;background:#fff}
+  .help-frame{width:100%;height:min(82vh,860px);border:0;background:#fff}
 </style>
 </head>
 <body>
@@ -558,7 +558,6 @@
 <div id="helpModal" class="help-modal" aria-hidden="true">
   <div class="help-card" role="dialog" aria-modal="true" aria-label="Anleitung">
     <div class="help-card-head">
-      <h2>Anleitung</h2>
       <button type="button" class="help-close-btn" id="helpCloseBtn">Schließen</button>
     </div>
     <iframe class="help-frame" id="helpFrame" src="about:blank" title="Mighty Cats Anleitung"></iframe>

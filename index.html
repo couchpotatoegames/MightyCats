@@ -200,9 +200,11 @@
     100%{transform:translateX(320%) rotate(0.001deg)}
   }
   .card-info{width:100%}
-  .card-info-row{display:flex;align-items:center;gap:10px;width:100%}
-  .card-info-row .fight-counter{margin-top:0}
-  .card-info-row .caption{flex:1 1 auto;min-width:0;text-align:left}
+  .card-info-row{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;position:relative;min-height:0}
+  .stage.game-mode .card-info-row{min-height:48px}
+  .card-info-row .fight-counter{margin-top:0;position:absolute;left:0;top:50%;transform:translateY(-50%)}
+  .card-info-row .caption{flex:0 1 auto;min-width:0;text-align:center;width:100%;box-sizing:border-box}
+  .stage.game-mode .card-info-row .caption{padding:0 62px}
   #scene{position:relative;z-index:1;width:100%;max-width:320px;margin:0 auto 4px;aspect-ratio:320/340;display:grid;place-items:center;overflow:hidden;border-radius:14px;touch-action:auto}
   #scene svg{width:100%;height:100%;overflow:hidden;display:block;filter:drop-shadow(0 14px 18px rgba(150,110,160,.18));cursor:pointer;touch-action:auto}
   #scene svg.petting{animation:pet .45s ease-in-out}

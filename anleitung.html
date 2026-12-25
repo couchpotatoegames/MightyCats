@@ -47,9 +47,10 @@
     <div class="card">
       <h1><span style="color:#ff6f95;">MightyCats</span> <svg style="width:1em;height:1em;vertical-align:-0.1em;display:inline-block" viewBox="0 0 24 24" aria-hidden="true"><g fill="#ff8fb1"><ellipse cx="7.2" cy="7.8" rx="2.5" ry="3"/><ellipse cx="12" cy="6.2" rx="2.6" ry="3.2"/><ellipse cx="16.8" cy="7.8" rx="2.5" ry="3"/><ellipse cx="4.4" cy="13" rx="2" ry="2.4" transform="rotate(-28 4.4 13)"/><ellipse cx="19.6" cy="13" rx="2" ry="2.4" transform="rotate(28 19.6 13)"/><path d="M12 11.2c3.3 0 5.9 2.4 5.9 5.1 0 2.2-1.6 3.4-3.6 3.4-.9 0-1.6-.3-2.3-.3-.7 0-1.4.3-2.3.3-2 0-3.6-1.2-3.6-3.4 0-2.7 2.6-5.1 5.9-5.1z"/></g></svg> <span style="font-size:.7em;color:#8a7a96;font-weight:700;">Anleitung</span></h1>
       <p class="big">MightyCats ist ein Katzen-Generator im Browser. Erzeuge lustige Katzen, vergleiche Werte und spiele das Trumpf-Spiel – am besten auf dem Smartphone.</p>
-      <div class="toplinks">
+      <div class="toplinks" id="toplinks">
         <a class="btn" href="./">Zum Spiel</a>
       </div>
+      <script>if(window.self!==window.top){var t=document.getElementById('toplinks'); if(t) t.remove();}</script>
     </div>
 
     <div class="card" id="spielen">

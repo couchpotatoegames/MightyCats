@@ -535,9 +535,35 @@
     .game-mode-btn{min-height:44px;padding:6px 12px}
     .menu-btn,.hint-toggle{min-height:44px;display:inline-flex;align-items:center}
   }
+  .corner-help-btn{
+    position:fixed;top:10px;right:10px;width:42px;height:42px;border-radius:999px;
+    border:1px solid rgba(140,110,160,.35);background:rgba(255,255,255,.92);color:#7a5a8a;
+    display:inline-flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 14px rgba(122,95,140,.18);text-decoration:none;
+    font:700 20px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    -webkit-tap-highlight-color:transparent;cursor:pointer;padding:0;z-index:1200;
+  }
+  .corner-help-btn:hover{filter:brightness(.98)}
+  .help-modal{position:fixed;inset:0;background:rgba(40,30,50,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:1300}
+  .help-modal.show{display:flex}
+  .help-card{width:min(900px,100%);max-height:min(88vh,900px);background:#fffafc;border:1px solid #eadceb;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.2);overflow:hidden;display:flex;flex-direction:column}
+  .help-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid #eadceb;background:linear-gradient(180deg,#fff7fb,#fbf4ff)}
+  .help-card-head h2{margin:0;font:700 1.1rem Fredoka,cursive;color:#8a63c9}
+  .help-close-btn{border:1px solid #dccce2;background:#fff;color:#6a5678;border-radius:10px;padding:8px 12px;font:700 .9rem Nunito,sans-serif;cursor:pointer}
+  .help-frame{width:100%;height:min(76vh,760px);border:0;background:#fff}
 </style>
 </head>
 <body>
+<button id="helpCornerBtn" class="corner-help-btn" type="button" aria-label="Anleitung" title="Anleitung">?</button>
+<div id="helpModal" class="help-modal" aria-hidden="true">
+  <div class="help-card" role="dialog" aria-modal="true" aria-label="Anleitung">
+    <div class="help-card-head">
+      <h2>Anleitung</h2>
+      <button type="button" class="help-close-btn" id="helpCloseBtn">Schließen</button>
+    </div>
+    <iframe class="help-frame" id="helpFrame" src="about:blank" title="Mighty Cats Anleitung"></iframe>
+  </div>
+</div>
 <div id="gate" style="display:none;position:fixed;inset:0;z-index:99999;background:linear-gradient(180deg,#fff7fb,#f7f1ff 55%,#fff9f2);padding:24px;font-family:Nunito,system-ui,sans-serif;color:#5b4b66;">
   <div style="max-width:420px;margin:10vh auto;background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.9);border-radius:22px;padding:22px;box-shadow:0 10px 28px rgba(122,95,140,.12);text-align:center;">
     <div style="font-size:2rem;line-height:1;margin-bottom:10px;">🐾</div>
@@ -550,8 +576,6 @@
     <h1><span class="grad">Mighty Cats</span> <svg class="ico paw" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><ellipse cx="7.2" cy="7.8" rx="2.5" ry="3"/><ellipse cx="12" cy="6.2" rx="2.6" ry="3.2"/><ellipse cx="16.8" cy="7.8" rx="2.5" ry="3"/><ellipse cx="4.4" cy="13" rx="2" ry="2.4" transform="rotate(-28 4.4 13)"/><ellipse cx="19.6" cy="13" rx="2" ry="2.4" transform="rotate(28 19.6 13)"/><path d="M12 11.2c3.3 0 5.9 2.4 5.9 5.1 0 2.2-1.6 3.4-3.6 3.4-.9 0-1.6-.3-2.3-.3-.7 0-1.4.3-2.3.3-2 0-3.6-1.2-3.6-3.4 0-2.7 2.6-5.1 5.9-5.1z"/></g></svg> <button type="button" id="gameModeBtn" class="game-mode-btn" aria-pressed="false" title="Spielmodus ein/aus"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="5" y="3.5" width="11" height="15" rx="2.2"/><rect x="8" y="5.5" width="11" height="15" rx="2.2" fill="currentColor" fill-opacity=".08"/></g></svg><span>Spielmodus</span></button></h1>
     <div id="editionBanner" class="edition-banner" aria-live="polite"></div>
     <nav class="top-menu" aria-label="Hauptmenü">
-      <a class="qr-link" href="anleitung.html">Anleitung</a>
-      <a class="qr-link" href="qr.html">QR-Codes zum Teilen</a>
       <span id="statsBadge" class="qr-link" style="border-bottom:0;padding-bottom:0;display:none" title="Online-Zugriffe (seit Zähler-Einbau, nur für dich sichtbar)"><img alt="Zugriffe" src="https://hits.sh/couchpotatoegames.github.io/MightyCats.svg?view=today-total&style=flat-square&label=Zugriffe&color=ff9fca&labelColor=fff0f7" style="height:18px;vertical-align:middle"></span>
     </nav>
   </header>
@@ -713,8 +737,6 @@
         throw new Error("MightyCats: mobile only");
       }
       // Kein Speichern des Tokens: Reload soll nicht ohne QR/Token funktionieren.
-      const qrLink = document.querySelector('a[href="qr.html"]');
-      if (qrLink) qrLink.style.display = "none";
     }
     if (isTestToken) {
       TEST_MODE.enabled = true;
@@ -5182,6 +5204,29 @@
       if (sp.get('stats') === '1') localStorage.setItem('mc_stats','1');
     }
   } catch(e) {}
+</script>
+
+<script>
+(function(){
+  var btn = document.getElementById('helpCornerBtn');
+  var modal = document.getElementById('helpModal');
+  var closeBtn = document.getElementById('helpCloseBtn');
+  var frame = document.getElementById('helpFrame');
+  if (!btn || !modal || !closeBtn || !frame) return;
+  function openHelp(){
+    if (!frame.getAttribute('src') || frame.getAttribute('src') === 'about:blank') frame.setAttribute('src', 'anleitung.html');
+    modal.classList.add('show');
+    modal.setAttribute('aria-hidden','false');
+  }
+  function closeHelp(){
+    modal.classList.remove('show');
+    modal.setAttribute('aria-hidden','true');
+  }
+  btn.addEventListener('click', openHelp);
+  closeBtn.addEventListener('click', closeHelp);
+  modal.addEventListener('click', function(e){ if (e.target === modal) closeHelp(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeHelp(); });
+})();
 </script>
 </body>
 </html>

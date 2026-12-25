@@ -1,7 +1,7 @@
 {
   "id": "mightycats",
   "name": "MightyCats",
-  "version": "0.2.15",
+  "version": "0.2.16",
   "type": "web-static",
   "entry": "index.html",
   "description": "Kämpfe mit lustigen Katzen gegeneinander. 3-6 Spieler empfohlen.",

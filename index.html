@@ -200,9 +200,9 @@
     100%{transform:translateX(320%) rotate(0.001deg)}
   }
   .card-info{width:100%}
-  .card-info-row{display:flex;align-items:flex-start;gap:8px;width:100%}
-  .card-info-text{flex:1 1 auto;min-width:0}
-  .card-info-row .fight-counter{margin-top:2px}
+  .card-info-row{display:flex;align-items:center;gap:10px;width:100%}
+  .card-info-row .fight-counter{margin-top:0}
+  .card-info-row .caption{flex:1 1 auto;min-width:0;text-align:left}
   #scene{position:relative;z-index:1;width:100%;max-width:320px;margin:0 auto 4px;aspect-ratio:320/340;display:grid;place-items:center;overflow:hidden;border-radius:14px;touch-action:auto}
   #scene svg{width:100%;height:100%;overflow:hidden;display:block;filter:drop-shadow(0 14px 18px rgba(150,110,160,.18));cursor:pointer;touch-action:auto}
   #scene svg.petting{animation:pet .45s ease-in-out}
@@ -667,16 +667,14 @@
         </div>
         <div class="card-info">
           <div class="card-info-row">
-<button type="button" class="fight-counter" id="fightCounter" title="Zähler (Tippen zum Zurücksetzen)" aria-label="Zähler: Fight, Runde, Set">
+            <button type="button" class="fight-counter" id="fightCounter" title="Zähler (Tippen zum Zurücksetzen)" aria-label="Zähler: Fight, Runde, Set">
           <span class="fc-row"><span class="fc-label">F</span> <span id="fcFight">1/4</span></span>
           <span class="fc-row"><span class="fc-label">R</span> <span id="fcRound">1/4</span></span>
           <span class="fc-row"><span class="fc-label">S</span> <span id="fcSet">1/3</span></span>
         </button>
-            <div class="card-info-text">
-              <div class="caption" id="caption" aria-live="polite"></div>
-              <div class="steckbrief" id="steckbrief" hidden aria-live="polite"></div>
-            </div>
+            <div class="caption" id="caption" aria-live="polite"></div>
           </div>
+          <div class="steckbrief" id="steckbrief" hidden aria-live="polite"></div>
         </div>
       </div>
       <div class="toolbar" id="toolbar" hidden></div>

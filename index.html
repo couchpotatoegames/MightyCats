@@ -200,6 +200,9 @@
     100%{transform:translateX(320%) rotate(0.001deg)}
   }
   .card-info{width:100%}
+  .card-info-row{display:flex;align-items:flex-start;gap:8px;width:100%}
+  .card-info-text{flex:1 1 auto;min-width:0}
+  .card-info-row .fight-counter{margin-top:2px}
   #scene{position:relative;z-index:1;width:100%;max-width:320px;margin:0 auto 4px;aspect-ratio:320/340;display:grid;place-items:center;overflow:hidden;border-radius:14px;touch-action:auto}
   #scene svg{width:100%;height:100%;overflow:hidden;display:block;filter:drop-shadow(0 14px 18px rgba(150,110,160,.18));cursor:pointer;touch-action:auto}
   #scene svg.petting{animation:pet .45s ease-in-out}
@@ -319,7 +322,7 @@
   .game-card-btn:hover{border-color:#bfc6d4;transform:translateY(-1px)}
   .game-card-btn .ico{width:.95em;height:.95em}
   .stage.game-mode .game-card-btn{display:inline-flex}
-  .fight-counter{display:none;position:absolute;top:8px;left:4px;right:auto;z-index:6;border:1px solid #eadcf2;background:rgba(255,255,255,.94);color:#6a5678;border-radius:10px;padding:6px 5px;font:inherit;font-size:.62rem;font-weight:800;line-height:1.1;cursor:pointer;flex-direction:column;align-items:flex-start;gap:4px;box-shadow:0 4px 10px -6px rgba(70,50,90,.35);white-space:nowrap;max-width:52px}
+  .fight-counter{display:none;position:static;border:1px solid #eadcf2;background:rgba(255,255,255,.94);color:#6a5678;border-radius:10px;padding:6px 6px;font:inherit;font-size:.68rem;font-weight:700;line-height:1.1;cursor:pointer;box-shadow:0 4px 10px rgba(122,95,140,.10);transition:transform .1s,border-color .15s;flex-direction:column;align-items:flex-start;gap:4px;max-width:64px;flex:0 0 auto;margin:0}
   .fight-counter:hover{border-color:#d2bde0;transform:translateY(-1px)}
   .fight-counter .fc-row{display:flex;align-items:center;gap:3px}
   .fight-counter .fc-label{color:#8a7a96;font-weight:800;min-width:1em}
@@ -331,7 +334,7 @@
   .card-plaque.silver{background:linear-gradient(160deg,#f7f9fc 0%,#d8dfe9 35%,#b6c2d1 60%,#e8edf4 100%);color:#44576b;border:1px solid #aab6c6}
   .card-plaque.show{display:inline-flex}
   @media(max-width:420px){
-    .fight-counter{font-size:.56rem;padding:5px 4px;gap:3px;left:2px;top:8px;max-width:46px}
+    .fight-counter{font-size:.56rem;padding:5px 4px;gap:3px;max-width:52px}
     .game-card-btn{font-size:.66rem;padding:4px 7px}
     .card-plaque{left:6px;bottom:6px;top:auto;font-size:.56rem;padding:5px 4px;min-width:24px}
   }
@@ -653,11 +656,6 @@
         <button class="game-card-btn" type="button" id="surpriseGame" title="Nächste Katze">nächste Katze
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2Q13.1 9.4 20.8 12 13.1 14.6 12 21.8 10.9 14.6 3.2 12 10.9 9.4 12 2.2Z"/></svg>
         </button>
-        <button type="button" class="fight-counter" id="fightCounter" title="Zähler (Tippen zum Zurücksetzen)" aria-label="Zähler: Fight, Runde, Set">
-          <span class="fc-row"><span class="fc-label">F</span> <span id="fcFight">1/4</span></span>
-          <span class="fc-row"><span class="fc-label">R</span> <span id="fcRound">1/4</span></span>
-          <span class="fc-row"><span class="fc-label">S</span> <span id="fcSet">1/3</span></span>
-        </button>
         <div id="scene">
           <div class="card-plaque gold" id="cardPlaque" hidden>GOLD</div>
           <div class="placeholder" id="placeholder">
@@ -668,8 +666,17 @@
           </div>
         </div>
         <div class="card-info">
-          <div class="caption" id="caption" aria-live="polite"></div>
-          <div class="steckbrief" id="steckbrief" hidden aria-live="polite"></div>
+          <div class="card-info-row">
+<button type="button" class="fight-counter" id="fightCounter" title="Zähler (Tippen zum Zurücksetzen)" aria-label="Zähler: Fight, Runde, Set">
+          <span class="fc-row"><span class="fc-label">F</span> <span id="fcFight">1/4</span></span>
+          <span class="fc-row"><span class="fc-label">R</span> <span id="fcRound">1/4</span></span>
+          <span class="fc-row"><span class="fc-label">S</span> <span id="fcSet">1/3</span></span>
+        </button>
+            <div class="card-info-text">
+              <div class="caption" id="caption" aria-live="polite"></div>
+              <div class="steckbrief" id="steckbrief" hidden aria-live="polite"></div>
+            </div>
+          </div>
         </div>
       </div>
       <div class="toolbar" id="toolbar" hidden></div>
